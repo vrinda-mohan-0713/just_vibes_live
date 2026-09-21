@@ -666,6 +666,7 @@ button{
   padding:7px 14px;border-radius:999px;font-size:12px;font-weight:600;cursor:pointer;
 }
 .jump-btn:hover{border-color:var(--accent);color:var(--accent);}
+#alertsToggleBtn.alerts-on{border-color:var(--accent);color:var(--accent);background:rgba(63,214,184,0.1);}
 
 /* ---------- Screen 2: Hall of Shame badges ---------- */
 .badge-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:14px;}
@@ -673,6 +674,11 @@ button{
   background:var(--surface);border:1px solid var(--border);border-radius:12px;
   padding:16px;text-align:center;
 }
+.hof-card{
+  border-color:rgba(63,214,184,0.35);
+  background:linear-gradient(180deg, rgba(63,214,184,0.07), var(--surface));
+}
+.hof-card .badge-team{color:var(--accent);}
 .badge-icon{font-size:32px;margin-bottom:8px;}
 .badge-title{font-family:var(--font-display);font-size:14px;font-weight:800;margin-bottom:4px;}
 .badge-team{color:var(--accent);font-weight:700;font-size:13px;margin-bottom:8px;}
@@ -872,6 +878,41 @@ button{
   border-radius:10px;
   padding:13px 14px;
   margin-bottom:10px;
+  position:relative;
+}
+.pip-style-select{
+  background:var(--surface) !important;
+  border:1px solid var(--border) !important;
+  color:var(--text-dim) !important;
+  border-radius:6px;
+  font-size:11px !important;
+  font-weight:600 !important;
+  padding:6px 8px !important;
+  cursor:pointer;
+  margin-left:4px;
+}
+.pip-style-select:focus{outline:none;border-color:var(--accent) !important;}
+.pip-btn{
+  background:var(--surface) !important;
+  border:1px solid var(--border) !important;
+  color:var(--text-dim) !important;
+  border-radius:6px;
+  font-size:11.5px !important;
+  font-weight:700 !important;
+  padding:6px 10px !important;
+  cursor:pointer;
+  margin-left:4px;
+  white-space:nowrap;
+}
+.pip-btn:hover{border-color:var(--accent) !important;color:var(--accent) !important;}
+.pip-btn.pip-active{border-color:var(--accent) !important;color:var(--accent) !important;background:rgba(63,214,184,0.12) !important;}
+.gow-card{
+  border-color:rgba(255,159,26,0.5);
+  background:linear-gradient(180deg, rgba(255,159,26,0.08), var(--surface));
+}
+.gow-tag{
+  font-size:10.5px;font-weight:800;letter-spacing:0.4px;text-transform:uppercase;
+  color:var(--amber);margin-bottom:8px;
 }
 .mrow{
   display:flex;
@@ -1016,6 +1057,11 @@ button{
   color:var(--live);background:rgba(255,92,92,0.14);border:1px solid #6b2323;
   border-radius:6px;padding:3px 8px;animation:pulse 1.6s infinite;
 }
+.weather-badge{
+  font-family:var(--font-mono);font-size:10.5px;font-weight:700;letter-spacing:0.2px;
+  color:#ffcf6b;background:rgba(255,159,26,0.12);border:1px solid rgba(255,159,26,0.35);
+  border-radius:6px;padding:3px 8px;max-width:220px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;
+}
 
 .player-row{
   display:flex;
@@ -1024,7 +1070,12 @@ button{
   padding:11px 16px;
   border-bottom:1px solid var(--border);
 }
-.player-row.redzone{background:rgba(255,92,92,0.06);border-left:2px solid var(--live);}
+.player-row.redzone{background:rgba(255,92,92,0.1);border-left:3px solid var(--live);}
+.rz-pill{
+  display:inline-block;font-size:9.5px;font-weight:800;letter-spacing:0.3px;
+  color:var(--live);background:rgba(255,92,92,0.16);border:1px solid #6b2323;
+  border-radius:5px;padding:1px 5px;margin-left:6px;vertical-align:middle;animation:pulse 1.6s infinite;
+}
 .player-row:last-child{border-bottom:none;}
 .jersey{flex:none;}
 .player-id{min-width:0;flex:1;}
@@ -1135,6 +1186,18 @@ button{
   gap:14px;
 }
 /* ---------- Top scorers panel (Live Now, started vs bench) ---------- */
+.bench-regret-ticker{
+  display:flex;align-items:center;gap:10px;
+  background:rgba(255,92,92,0.06);border:1px solid rgba(255,92,92,0.25);border-radius:10px;
+  padding:9px 12px;margin-bottom:12px;overflow:hidden;
+}
+.bench-regret-label{flex:none;font-size:11px;font-weight:800;color:var(--live);white-space:nowrap;}
+.bench-regret-track{display:flex;gap:16px;overflow-x:auto;scrollbar-width:none;}
+.bench-regret-track::-webkit-scrollbar{display:none;}
+.bench-regret-chip{flex:none;display:flex;align-items:center;gap:6px;font-size:11.5px;white-space:nowrap;}
+.brc-team{font-weight:700;color:var(--text);}
+.brc-diff{font-family:var(--font-mono);color:var(--live);font-weight:700;}
+.brc-bench{color:var(--text-dim);}
 .top-scorers-panel{
   display:grid;
   grid-template-columns:repeat(auto-fit,minmax(280px,1fr));
@@ -1385,6 +1448,14 @@ button{
   font-weight:700;
   margin:4px 4px 12px;
 }
+.live-plays-head{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;}
+.live-plays-toggle{display:flex;gap:4px;}
+.live-plays-toggle button{
+  background:var(--surface);border:1px solid var(--border);color:var(--text-dim);
+  padding:3px 8px;border-radius:6px;font-size:10px;font-weight:700;letter-spacing:0.3px;cursor:pointer;
+  text-transform:none;
+}
+.live-plays-toggle button.active{background:var(--accent);color:#04211c;border-color:var(--accent);}
 .feed-card{
   background:var(--surface);
   border:1px solid var(--border);
@@ -1411,6 +1482,8 @@ button{
 .play-item .pi-time{color:var(--text-faint);font-family:var(--font-mono);font-size:10px;white-space:nowrap;margin-left:auto;flex:none;}
 .play-item.injury{border-left:2px solid var(--live);padding-left:8px;margin-left:-2px;}
 .play-item.injury .pi-text b{color:var(--live);}
+.play-item.roast{border-left:2px solid #ffcf6b;padding-left:8px;margin-left:-2px;}
+.play-item.roast .pi-text b{color:#ffcf6b;}
 .play-item .pi-detail{
   display:inline-block;
   margin-top:2px;
@@ -1418,6 +1491,7 @@ button{
   font-size:11px;
   line-height:1.4;
 }
+.pi-mine{color:var(--accent) !important;background:rgba(63,214,184,0.14);padding:0 2px;border-radius:3px;}
 .trend-item{
   display:flex;
   align-items:center;
@@ -1480,7 +1554,7 @@ button{
   position:fixed;
   inset:0;
   pointer-events:none;
-  z-index:1000;
+  z-index:700;
   display:flex;
   align-items:center;
   justify-content:center;
@@ -1513,6 +1587,13 @@ button{
 }
 .drawer-close:hover{color:var(--text);border-color:var(--accent);}
 .drawer-body{flex:1;overflow-y:auto;padding:18px 20px;}
+.winprob-section{margin-bottom:16px;background:var(--surface);border:1px solid var(--border);border-radius:12px;padding:14px 16px;}
+.winprob-title{font-size:12.5px;font-weight:800;margin-bottom:10px;color:var(--text);}
+.winprob-legend{display:flex;justify-content:space-between;font-size:12px;font-weight:700;color:var(--accent);margin-bottom:4px;}
+.winprob-svg{width:100%;height:90px;display:block;}
+.winprob-mid{stroke:var(--border);stroke-width:1;stroke-dasharray:4 3;}
+.winprob-line{stroke:var(--accent);stroke-width:2;}
+.winprob-empty{color:var(--text-faint);font-size:12px;text-align:center;padding:16px 0;}
 .drawer-cols{display:grid;grid-template-columns:1fr 1fr;gap:16px;}
 @media (max-width:600px){ .drawer-cols{grid-template-columns:1fr;} .drawer-panel{width:100%;} }
 .drawer-col{background:var(--surface);border:1px solid var(--border);border-radius:12px;padding:12px;}
@@ -1577,6 +1658,7 @@ button{
 .missed-top5-pts{font-family:var(--font-mono);font-weight:700;font-size:15px;flex:none;}
 .missed-empty{color:var(--text-faint);font-size:12.5px;text-align:center;padding:14px 0;}
 .missed-footer{padding:14px 20px;border-top:1px solid var(--border);flex:none;text-align:right;}
+
 
 .def-rank-badge{
   font-family:var(--font-mono);font-size:10px;font-weight:700;flex:none;white-space:nowrap;
@@ -1706,6 +1788,36 @@ button{
   16%{ transform:scale(1); }
   85%{ opacity:1; transform:scale(1); }
   100%{ opacity:0; transform:scale(1.05); }
+}
+.event-overlay.roast{ animation: injuryPop 4.2s ease forwards; max-width:min(480px, 90vw); }
+.eo-roast-card{
+  background:rgba(18,22,28,0.96);
+  border:1px solid rgba(255,207,107,0.4);
+  border-radius:14px;
+  padding:18px 22px;
+  box-shadow:0 12px 40px rgba(0,0,0,0.5);
+}
+.eo-roast-icon{font-size:26px;display:block;margin-bottom:8px;}
+.eo-roast-title{
+  font-family:var(--font-display);
+  font-weight:800;
+  font-size:16px;
+  line-height:1.35;
+  color:#ffcf6b;
+  text-transform:none;
+  white-space:normal;
+  word-break:break-word;
+  letter-spacing:0.1px;
+}
+.eo-roast-body{
+  margin-top:8px;
+  font-family:var(--font-mono);
+  font-size:12px;
+  line-height:1.5;
+  color:var(--text-dim);
+  text-transform:none;
+  white-space:normal;
+  letter-spacing:0.2px;
 }
 
 @media (max-width:1180px) and (min-width:881px){
@@ -1841,6 +1953,7 @@ button{
         <div class="status-dot" id="liveDot"></div>
         <span id="statusText">Loading…</span>
       </div>
+      <button class="btn-ghost" id="alertsToggleBtn" title="Enable sound &amp; desktop alerts for touchdowns, sacks, injuries and more. Works reliably backgrounded on desktop; on phones, only while this tab stays open.">🔕 Alerts</button>
       <button class="btn" id="refreshBtn">Refresh</button>
       <button class="btn-ghost" id="changeLeagueBtn">Change league</button>
     </div>
@@ -2004,6 +2117,12 @@ button{
         <div class="filters">
           <button id="filterStarters" class="active">Starters</button>
           <button id="filterAll">All rostered</button>
+          <select id="pipStyleSelect" class="pip-style-select" title="Picture-in-Picture layout">
+            <option value="scoreboard">PiP: Scoreboard</option>
+            <option value="ticker">PiP: Big Ticker</option>
+            <option value="minimal">PiP: Minimal</option>
+          </select>
+          <button type="button" id="pipLiveNowBtn" class="pip-btn" title="Float Live Now in a Picture-in-Picture window">🖼️ Float Live Now</button>
         </div>
       </div>
       <div id="mainContent"></div>
@@ -2013,7 +2132,13 @@ button{
       <div class="feed-card">
         <div id="playFeed"><div class="feed-empty">Watching for touchdowns, sacks, INTs &amp; injuries…</div></div>
       </div>
-      <h3>Recent plays — live games</h3>
+      <h3 class="live-plays-head">
+        <span>Recent plays — live games</span>
+        <span class="live-plays-toggle">
+          <button type="button" id="playsFilterMine" class="active">My Players</button>
+          <button type="button" id="playsFilterAll">All Plays</button>
+        </span>
+      </h3>
       <div class="feed-card">
         <div id="livePlaysFeed"><div class="feed-empty">Waiting on live games…</div></div>
       </div>
@@ -2115,6 +2240,9 @@ button{
 <div id="eventOverlayHost"></div>
 <div id="matchupDrawerHost" style="display:none;"></div>
 <div id="missedModalHost" style="display:none;"></div>
+<canvas id="pipCanvas" width="440" height="260" style="display:none;"></canvas>
+<video id="pipVideo" muted playsinline style="display:none;width:1px;height:1px;"></video>
+
 
 <script>
 (function(){
@@ -2247,10 +2375,10 @@ button{
     '<path d="M10 60c0-13 9.8-22 22-22s22 9 22 22" fill="#3A4552"/>' +
     '</svg>'
   );
-  function headshotUrl(pid){ return `https://sleepercdn.com/content/nfl/players/${pid}.jpg`; }
+  function headshotUrl(pid){ return `https://sleepercdn.com/content/nfl/players/${encodeURIComponent(pid)}.jpg`; }
   function headshotHtml(pid, size){
-    return `<img class="hl-headshot" style="width:${size}px;height:${size}px" src="${headshotUrl(pid)}" `+
-      `onerror="this.onerror=null;this.src='${FALLBACK_HEADSHOT}';" alt=""/>`;
+    return `<img class="hl-headshot" style="width:${size}px;height:${size}px" src="${escapeHtml(headshotUrl(pid))}" `+
+      `onerror="this.onerror=null;this.src='${escapeHtml(FALLBACK_HEADSHOT)}';" alt=""/>`;
   }
 
   let state = {
@@ -2276,8 +2404,24 @@ button{
     injuryPrimed:false,    // becomes true after first injury snapshot, so we don't fire alerts on load
     injuryTextSeen:{},     // dedupe key ("player|play text") -> true, so we never double-fire the same play
     livePlaysPrimed:false, // becomes true after the first play-by-play snapshot, so reconnecting mid-game doesn't replay the last play as "new"
+    livePlaysFilter:'mine', // 'mine' | 'all' — My Players Drive Tracker vs. every live play
     activeView:'live',     // 'live' | 'analysis' | 'recaps' | 'playoffs' | 'history'
-    analysisSnapshot:null  // cached weekly league-analysis snapshot (grades, strengths/weaknesses, trade ideas)
+    analysisSnapshot:null, // cached weekly league-analysis snapshot (grades, strengths/weaknesses, trade ideas)
+    gameOfWeek:null,       // cached { matchupId, teamA, teamB, projA, projB, spread } | false, see ensureGameOfWeekFresh
+    gameOfWeekForWeek:null,
+    weatherByTeam:{},       // normalized abbr -> { label, icon, severe }, see loadLiveData
+    matchupLeader:{},       // matchup_id -> roster_id currently leading, for Automated Roast Blasts' lead-flip detection
+    roastBenchFired:new Set(), // "${rosterId}:${week}:${bucket}" already roasted for that role bucket this week — persisted via savePersistedEvents so a reconnect doesn't re-log the same condition
+    roastPrimed:false,      // becomes true after the first detectRoastMoments() pass — mirrors detectStatEvents' wasPrimed, so conditions already true on page load get logged quietly (visible in "what you missed") instead of flashing/notifying as if brand new
+    winProbHistory:{},      // matchup_id -> [{t, probA}], Dynamic Win Probability Graph — see computeWinProbability
+    pipActive:false,        // whether the Live Now Picture-in-Picture float is currently open
+    pipStyle:'scoreboard',  // 'scoreboard' | 'ticker' | 'minimal' — see drawPipFrame
+    pipTickerIndex:0,       // rotation position for the 'ticker' style
+    pipTimer:null,
+    pipFlashEvent:null,     // event currently flashing inside the PiP window, or null for the normal live summary
+    pipFlashTimer:null,
+    notificationsArmed:false, // becomes true once the initial catch-up (missed-modal / backlog) is resolved — see armNotifications()
+    notifyPrefs:{ enabled:false, sound:true, desktop:true }
   };
 
   const $ = (sel)=>document.querySelector(sel);
@@ -2426,6 +2570,8 @@ button{
     // endpoint needed — this is free from the scoreboard fetch already happening every poll.
     state.redZoneTeams = new Set();
     state.scoreboardEvents = (scoreboard && scoreboard.events) || [];
+    state.weatherByTeam = {}; // normalized abbr -> { label, icon, severe } for extreme-conditions badges
+    state.gamePeriodByTeam = {}; // normalized abbr -> { state:'pre'|'in'|'post', period } for Win Probability's time-remaining estimate
     if(scoreboard && scoreboard.events){
       scoreboard.events.forEach(ev=>{
         const comp = ev.competitions && ev.competitions[0];
@@ -2437,6 +2583,7 @@ button{
           const abbr = normAbbr(c.team && c.team.abbreviation);
           if(!abbr) return;
           state.gameStatusByTeam[abbr] = detail;
+          state.gamePeriodByTeam[abbr] = { state: st ? st.state : 'pre', period: (st && st.period) || 0 };
           if(isLive) state.liveTeams.add(abbr);
         });
         const situation = comp.situation;
@@ -2444,6 +2591,28 @@ button{
           const offense = (comp.competitors||[]).find(c=> c.team && c.team.id === situation.possession);
           const abbr = offense && normAbbr(offense.team.abbreviation);
           if(abbr) state.redZoneTeams.add(abbr);
+        }
+        // ESPN's scoreboard carries a `weather` block per event (outdoor stadiums only —
+        // domes simply have none) with a display string, temperature, and wind gust. Extreme
+        // conditions (heavy wind, precip, or temperature extremes) get flagged for both teams
+        // in that game so a warning badge can show up next to their rostered players.
+        const weather = ev.weather;
+        if(weather){
+          const displayValue = (weather.displayValue || '').toLowerCase();
+          const gust = weather.gust || 0;
+          const temp = typeof weather.temperature === 'number' ? weather.temperature : null;
+          const isPrecip = /rain|snow|storm|shower|sleet/.test(displayValue);
+          const isWindy = gust >= 20;
+          const isExtremeTemp = temp !== null && (temp <= 20 || temp >= 95);
+          const severe = isPrecip || isWindy || isExtremeTemp;
+          if(weather.displayValue){
+            const icon = isPrecip ? (displayValue.includes('snow') ? '🌨️' : '🌧️') : isWindy ? '💨' : isExtremeTemp ? (temp <= 20 ? '🥶' : '🥵') : '🌤️';
+            const label = weather.displayValue + (temp !== null ? `, ${temp}°F` : '') + (gust ? `, gusts ${gust}mph` : '');
+            (comp.competitors||[]).forEach(c=>{
+              const abbr = normAbbr(c.team && c.team.abbreviation);
+              if(abbr) state.weatherByTeam[abbr] = { icon, label, severe };
+            });
+          }
         }
       });
       trackLivePlays(scoreboard.events);
@@ -2645,7 +2814,16 @@ button{
       ? `<div class="analysis-note" style="margin:0 0 14px;">Defense-vs-position rankings need at least one completed week of real stats — check back once Week 1 wraps.</div>`
       : `<div class="analysis-note" style="margin:0 0 14px;">Rankings from ${defRanks.weeksCovered} completed week${defRanks.weeksCovered===1?'':'s'} this season (${teamsCovered} teams), using this league's scoring settings. Rank 1 = toughest matchup (fewest fantasy points allowed at that position) — ordinary positions only, not "vs WR1" specifically, since depth-chart/target-share data isn't reliably available from a public source.</div>`;
 
-    body.innerHTML = noteHtml + `<div class="drawer-cols">${teamCol(mA)}${teamCol(mB)}</div>`;
+    const rosterA = rosterForId(mA.roster_id), rosterB = mB ? rosterForId(mB.roster_id) : null;
+    const nameA = rosterA ? ownerLabel(rosterA.owner_id) : 'Team A';
+    const nameB = rosterB ? ownerLabel(rosterB.owner_id) : 'Bye';
+    const winProbHtml = mB ? `
+      <div class="winprob-section">
+        <div class="winprob-title">📈 Win Probability</div>
+        ${buildWinProbSparkline(state.winProbHistory[String(mA.matchup_id)], nameA, nameB)}
+      </div>` : '';
+
+    body.innerHTML = winProbHtml + noteHtml + `<div class="drawer-cols">${teamCol(mA)}${teamCol(mB)}</div>`;
   }
 
   function closeMatchupDrawer(){
@@ -2662,12 +2840,13 @@ button{
   // TD/sack/injury overlay animations — it only reads state that's already been populated by
   // the normal boot sequence (loadPersistedEvents / refresh / backfillInjuriesFromPlayByPlay).
   function missedAlertIcon(type){
-    return type === 'td' ? '🏈' : type === 'sack' ? '💀' : type === 'int' ? '🔁' : '🚑';
+    return type === 'td' ? '🏈' : type === 'sack' ? '💀' : type === 'int' ? '🔁' : type === 'roast' ? '😬' : '🚑';
   }
   function missedAlertVerb(ev){
     if(ev.type === 'td') return 'TOUCHDOWN';
     if(ev.type === 'sack') return 'SACKED';
     if(ev.type === 'int') return 'INTERCEPTED';
+    if(ev.type === 'roast') return '';
     return (ev.status ? ev.status.toUpperCase() : 'INJURY UPDATE');
   }
   function topScorersForMissedModal(n){
@@ -2685,10 +2864,15 @@ button{
     const gamesLive = state.liveTeams ? state.liveTeams.size : 0;
 
     const alertsHtml = alerts.length
-      ? alerts.slice(0, 25).map(ev=> `
+      ? alerts.slice(0, 25).map(ev=> ev.type === 'roast' ? `
+        <div class="missed-alert-row">
+          <span class="missed-alert-icon">😬</span>
+          <span class="missed-alert-text"><b>${escapeHtml(ev.title || ev.name)}</b> <span style="color:var(--text-faint)">${escapeHtml(ev.body || '')}</span></span>
+          <span class="missed-alert-time">${escapeHtml(ev.time || '')}</span>
+        </div>` : `
         <div class="missed-alert-row">
           <span class="missed-alert-icon">${missedAlertIcon(ev.type)}</span>
-          <span class="missed-alert-text"><b>${escapeHtml(ev.name)}</b> — ${escapeHtml(missedAlertVerb(ev))} <span style="color:var(--text-faint)">(${escapeHtml(ev.fantasyTeam)})</span></span>
+          <span class="missed-alert-text"><b>${escapeHtml(ev.name)}</b> — ${escapeHtml(missedAlertVerb(ev))} <span style="color:var(--text-faint)">(${escapeHtml(ev.fantasyTeam)}${ev.benched ? ' · Benched' : ''})</span></span>
           <span class="missed-alert-time">${escapeHtml(ev.time || '')}</span>
         </div>`).join('')
       : '<div class="missed-empty">No touchdown, sack, INT or injury alerts logged yet today.</div>';
@@ -2734,6 +2918,8 @@ button{
   function closeMissedModal(){
     const host = $('#missedModalHost');
     if(host){ host.style.display = 'none'; host.innerHTML = ''; }
+    armNotifications();
+    processEventQueue(); // resume any overlay(s) that queued up while the modal was open
   }
   function showMissedModal(){
     const host = $('#missedModalHost');
@@ -2749,10 +2935,10 @@ button{
   // otherwise this is effectively kickoff and there's nothing to miss.
   function maybeShowMissedModal(){
     const gamesLive = state.liveTeams ? state.liveTeams.size : 0;
-    if(gamesLive === 0) return;
+    if(gamesLive === 0){ armNotifications(); return; }
     const hasAlerts = (state.playFeed || []).length > 0;
     const hasScoring = buildWeekPlayerPool().some(pr=> pr.points > 0);
-    if(!hasAlerts && !hasScoring) return;
+    if(!hasAlerts && !hasScoring){ armNotifications(); return; }
     showMissedModal();
   }
 
@@ -2762,8 +2948,9 @@ button{
     state.matchups.forEach(m=>{
       const roster = rosterForId(m.roster_id);
       const fantasyTeam = roster ? ownerLabel(roster.owner_id) : 'Unknown';
+      const starterSet = new Set(m.starters || []);
       (m.players||[]).forEach(pid=>{
-        if(!map[pid]) map[pid] = { fantasyTeam };
+        if(!map[pid]) map[pid] = { fantasyTeam, isStarter: starterSet.has(pid) };
       });
     });
     return map;
@@ -2790,7 +2977,13 @@ button{
 
     if(wasPrimed && prev){
       // Normal path: compare against the last known snapshot (this session or restored
-      // from storage) and fire an overlay for anything new.
+      // from storage) and fire an overlay for anything new. Collected into a batch first
+      // rather than pushed immediately — if reconnecting after a long idle gap surfaces 5+
+      // genuinely-new events in this single comparison, the whole batch is marked silent
+      // (still shown in the feed/overlay, just no sound/desktop notification) so a stale tab
+      // catching back up doesn't fire a wall of alerts; only new, one-at-a-time events after
+      // this point get sound. See notifyIfArmed().
+      const batch = [];
       Object.keys(weekStats).forEach(pid=>{
         const info = rosteredMap[pid];
         if(!info) return; // only players on one of our fantasy rosters
@@ -2806,20 +2999,22 @@ button{
         const tdDelta = TD_FIELDS.reduce((sum,f)=> sum + Math.max(0, (cur[f]||0) - (old[f]||0)), 0);
         const tdCount = Math.round(tdDelta);
         for(let i=0;i<tdCount;i++){
-          pushEvent({ type:'td', name, fantasyTeam: info.fantasyTeam });
+          batch.push({ type:'td', name, fantasyTeam: info.fantasyTeam, benched: !info.isStarter });
         }
 
         if(p.position === 'QB'){
           const sackDelta = getSackCount(cur) - getSackCount(old);
           for(let i=0;i<Math.round(sackDelta);i++){
-            pushEvent({ type:'sack', name, fantasyTeam: info.fantasyTeam });
+            batch.push({ type:'sack', name, fantasyTeam: info.fantasyTeam, benched: !info.isStarter });
           }
           const intDelta = getIntCount(cur) - getIntCount(old);
           for(let i=0;i<Math.round(intDelta);i++){
-            pushEvent({ type:'int', name, fantasyTeam: info.fantasyTeam });
+            batch.push({ type:'int', name, fantasyTeam: info.fantasyTeam, benched: !info.isStarter });
           }
         }
       });
+      const burst = batch.length >= 5;
+      batch.forEach(ev=>{ ev.silent = burst; pushEvent(ev); });
     }else if(!wasPrimed){
       // First time this browser has ever loaded this league/week: there's no baseline to
       // diff against, so backfill the feed from each player's absolute stat count instead
@@ -2838,16 +3033,16 @@ button{
 
         const tdCount = Math.round(TD_FIELDS.reduce((sum,f)=> sum + (cur[f]||0), 0));
         for(let i=0;i<tdCount;i++){
-          state.playFeed.push({ type:'td', name, fantasyTeam: info.fantasyTeam, time:'Earlier today' });
+          state.playFeed.push({ type:'td', name, fantasyTeam: info.fantasyTeam, benched: !info.isStarter, time:'Earlier today' });
         }
         if(p.position === 'QB'){
           const sackCount = Math.round(getSackCount(cur));
           for(let i=0;i<sackCount;i++){
-            state.playFeed.push({ type:'sack', name, fantasyTeam: info.fantasyTeam, time:'Earlier today' });
+            state.playFeed.push({ type:'sack', name, fantasyTeam: info.fantasyTeam, benched: !info.isStarter, time:'Earlier today' });
           }
           const intCount = Math.round(getIntCount(cur));
           for(let i=0;i<intCount;i++){
-            state.playFeed.push({ type:'int', name, fantasyTeam: info.fantasyTeam, time:'Earlier today' });
+            state.playFeed.push({ type:'int', name, fantasyTeam: info.fantasyTeam, benched: !info.isStarter, time:'Earlier today' });
           }
         }
       });
@@ -2887,6 +3082,7 @@ button{
 
     const rosteredMap = buildRosteredByNameMap();
     const wasPrimed = state.injuryPrimed;
+    const batch = [];
 
     summaries.forEach(summary=>{
       if(!summary || !summary.injuries) return;
@@ -2912,7 +3108,7 @@ button{
           const info = rosteredMap[key];
 
           if(wasPrimed && info && status && prevStatus !== status){
-            pushEvent({
+            batch.push({
               type:'injury',
               name: athleteName,
               fantasyTeam: info.fantasyTeam,
@@ -2924,6 +3120,9 @@ button{
         });
       });
     });
+
+    const burst = batch.length >= 5;
+    batch.forEach(ev=>{ ev.silent = burst; pushEvent(ev); });
 
     state.injuryPrimed = true;
     savePersistedEvents();
@@ -2948,6 +3147,7 @@ button{
         state.recentPlays = Array.isArray(data.recentPlays) ? data.recentPlays : [];
         state.lastPlayByGame = data.lastPlayByGame || {};
         state.livePlaysPrimed = !!state.recentPlays.length;
+        state.roastBenchFired = new Set(Array.isArray(data.roastBenchFired) ? data.roastBenchFired : []);
         renderPlayFeed();
         renderLivePlays();
         return true;
@@ -2964,9 +3164,151 @@ button{
         injuryStatus: state.injuryStatus,
         injuryTextSeen: state.injuryTextSeen,
         recentPlays: state.recentPlays,
-        lastPlayByGame: state.lastPlayByGame
+        lastPlayByGame: state.lastPlayByGame,
+        roastBenchFired: Array.from(state.roastBenchFired)
       }));
     }catch(e){ /* best-effort only */ }
+  }
+
+  // ---------- Sound & desktop notification alerts ----------
+  // Browsers require a real user gesture before they'll grant Notification permission or let
+  // audio play, so this stays fully OFF until the person explicitly clicks the "Alerts" button
+  // in the topbar. From then on, notificationsArmed additionally gates WHEN alerts start firing:
+  // never for the backlog surfaced by "What you missed so far" (see maybeShowMissedModal /
+  // closeMissedModal), and never for a burst of 5+ events detected in a single polling cycle
+  // (a long-idle tab catching back up) — only for genuinely new, one-at-a-time events from that
+  // point forward.
+  const NOTIFY_PREFS_KEY = 'notify-prefs';
+  async function loadNotifyPrefs(){
+    try{
+      const r = await storageGet(NOTIFY_PREFS_KEY);
+      if(r && r.value) state.notifyPrefs = { ...state.notifyPrefs, ...JSON.parse(r.value) };
+    }catch(e){ /* defaults are fine */ }
+    updateAlertsToggleUI();
+  }
+  function saveNotifyPrefs(){
+    storageSet(NOTIFY_PREFS_KEY, JSON.stringify(state.notifyPrefs)).catch(()=>{});
+  }
+  function updateAlertsToggleUI(){
+    const btn = $('#alertsToggleBtn');
+    if(!btn) return;
+    if(state.notifyPrefs.enabled){
+      btn.textContent = '🔔 Alerts On';
+      btn.classList.add('alerts-on');
+    }else{
+      btn.textContent = '🔕 Alerts';
+      btn.classList.remove('alerts-on');
+    }
+  }
+  // A one-time-per-session, silent AudioContext resume — required by browser autoplay policy
+  // before any later sound can actually play — plus the Notification permission prompt, both
+  // triggered from this single real click so neither gets silently blocked.
+  let audioCtx = null;
+  function unlockAudio(){
+    try{
+      if(!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+      if(audioCtx.state === 'suspended') audioCtx.resume();
+    }catch(e){ /* Web Audio unavailable — sound alerts just won't fire */ }
+  }
+  async function enableAlerts(){
+    unlockAudio();
+    if('Notification' in window && Notification.permission === 'default'){
+      try{ await Notification.requestPermission(); }catch(e){}
+    }
+    state.notifyPrefs.enabled = true;
+    saveNotifyPrefs();
+    updateAlertsToggleUI();
+    maybeExplainAlertsScope();
+  }
+  // Sound + desktop notifications only actually fire while this tab is open and running —
+  // there's no real push server behind this, just this page's own live polling. That's solid
+  // on a laptop/desktop browser: a backgrounded or minimized tab keeps polling and OS
+  // notifications still pop up. On a phone it's much less reliable: locking the screen or
+  // switching apps typically suspends the tab's JS entirely (so alerts pause until you reopen
+  // it), and iOS Safari doesn't support the Notification API at all unless this page has been
+  // added to the Home Screen. Shown once, the first time someone turns alerts on, rather than
+  // buried in a tooltip.
+  const ALERTS_EXPLAINER_KEY = 'alerts-explainer-seen';
+  async function maybeExplainAlertsScope(){
+    try{
+      const r = await storageGet(ALERTS_EXPLAINER_KEY);
+      if(r && r.value) return;
+    }catch(e){}
+    alert('Alerts on: sound + notifications fire while this tab is open. On a laptop/desktop browser this works even minimized or in the background. On a phone, locking the screen or switching apps usually pauses it until you reopen the tab — and iOS Safari only supports notifications if this page is added to your Home Screen.');
+    storageSet(ALERTS_EXPLAINER_KEY, '1').catch(()=>{});
+  }
+  function disableAlerts(){
+    state.notifyPrefs.enabled = false;
+    saveNotifyPrefs();
+    updateAlertsToggleUI();
+  }
+  // Marks the boot-time catch-up window as over — called once the "what you missed" modal is
+  // dismissed (or immediately if there was nothing to catch up on), never before.
+  function armNotifications(){
+    state.notificationsArmed = true;
+  }
+
+
+  // Short synthesized stings via Web Audio oscillators — no external audio files, so nothing to
+  // fetch and nothing copyrighted. Each event type gets its own simple, recognizable shape.
+  function playAlertTone(type){
+    if(!audioCtx || !state.notifyPrefs.sound) return;
+    try{
+      const t0 = audioCtx.currentTime;
+      const notes = {
+        td: [[660,0,0.12],[880,0.12,0.16],[1100,0.28,0.22]],       // rising three-note "TOUCHDOWN" sting
+        sack: [[220,0,0.18],[160,0.16,0.22]],                       // low descending thud
+        int: [[500,0,0.1],[380,0.1,0.1],[500,0.2,0.14]],            // quick alternating blip
+        injury: [[440,0,0.28]],                                     // flat, sober single tone
+        redzone: [[700,0,0.09],[0,0.09,0.05],[700,0.14,0.09],[0,0.23,0.05],[700,0.28,0.12]], // siren-ish pulses
+        roast: [[520,0,0.1],[440,0.1,0.1],[360,0.2,0.16]]           // playful descending "womp"
+      };
+      const seq = notes[type] || notes.td;
+      seq.forEach(([freq,start,dur])=>{
+        if(!freq) return;
+        const osc = audioCtx.createOscillator();
+        const gain = audioCtx.createGain();
+        osc.type = type === 'sack' ? 'sawtooth' : 'square';
+        osc.frequency.value = freq;
+        gain.gain.setValueAtTime(0.0001, t0+start);
+        gain.gain.exponentialRampToValueAtTime(0.18, t0+start+0.02);
+        gain.gain.exponentialRampToValueAtTime(0.0001, t0+start+dur);
+        osc.connect(gain).connect(audioCtx.destination);
+        osc.start(t0+start);
+        osc.stop(t0+start+dur+0.02);
+      });
+    }catch(e){ /* best-effort only */ }
+  }
+  function notifyTitleFor(ev){
+    if(ev.type === 'td') return `🏈 TOUCHDOWN — ${ev.name}`;
+    if(ev.type === 'sack') return `💀 Sacked — ${ev.name}`;
+    if(ev.type === 'int') return `🔁 Interception — ${ev.name}`;
+    if(ev.type === 'injury') return `🚑 ${ev.status || 'Injury update'} — ${ev.name}`;
+    if(ev.type === 'redzone') return `🚨 Red zone — ${ev.name}`;
+    if(ev.type === 'roast') return `😬 ${ev.title || 'League moment'}`;
+    return ev.name || 'Fantasy alert';
+  }
+  function notifyBodyFor(ev){
+    if(ev.type === 'injury') return ev.detail || ev.fantasyTeam || '';
+    if(ev.fantasyTeam) return `${ev.fantasyTeam}${ev.benched ? ' (Benched)' : ''}`;
+    return ev.body || '';
+  }
+  function fireBrowserNotification(ev){
+    if(!state.notifyPrefs.desktop) return;
+    if(!('Notification' in window) || Notification.permission !== 'granted') return;
+    try{
+      const n = new Notification(notifyTitleFor(ev), { body: notifyBodyFor(ev), tag: 'sleeper-live-' + (ev.type||'alert') });
+      n.onclick = ()=>{ window.focus(); n.close(); };
+    }catch(e){ /* best-effort only */ }
+  }
+  // Single gate every alert-worthy event passes through: armed, enabled, and not part of a
+  // backlog/burst that was explicitly marked silent when it was created.
+  function notifyIfArmed(ev){
+    if(ev.silent) return;
+    if(!state.notificationsArmed) return;
+    if(!state.notifyPrefs.enabled) return;
+    playAlertTone(ev.type);
+    fireBrowserNotification(ev);
   }
 
   function pushEvent(ev){
@@ -2977,6 +3319,8 @@ button{
     renderPlayFeed();
     state.eventQueue.push(ev);
     processEventQueue();
+    notifyIfArmed(ev);
+    if(state.pipActive && !ev.silent) triggerPipFlash(ev);
   }
 
   function renderPlayFeed(){
@@ -2994,12 +3338,19 @@ button{
       return;
     }
     el.innerHTML = state.playFeed.map((ev, idx)=>{
+      if(ev.type === 'roast'){
+        return `<div class="play-item play-item-clickable roast" data-idx="${idx}" title="Tap to replay">
+          <span class="pi-icon">😬</span>
+          <span class="pi-text"><b>${escapeHtml(ev.title || ev.name)}</b><br><span class="pi-detail">${escapeHtml(ev.body || '')}</span></span>
+          <span class="pi-time">${ev.time}</span>
+        </div>`;
+      }
       const icon = ev.type === 'td' ? '🏈' : ev.type === 'sack' ? '💀' : ev.type === 'int' ? '🔁' : '🚑';
       const verb = ev.type === 'td' ? 'TOUCHDOWN' : ev.type === 'sack' ? 'SACKED' : ev.type === 'int' ? 'INTERCEPTED' : (ev.status ? ev.status.toUpperCase() : 'INJURY UPDATE');
       const cls = ev.type === 'injury' ? 'play-item play-item-clickable injury' : 'play-item play-item-clickable';
       return `<div class="${cls}" data-idx="${idx}" title="Tap to replay">
         <span class="pi-icon">${icon}</span>
-        <span class="pi-text"><b>${escapeHtml(ev.name)}</b> — ${verb} <span style="color:var(--text-faint)">(${escapeHtml(ev.fantasyTeam)})</span>${ev.type==='injury' && ev.detail ? `<br><span class="pi-detail">${escapeHtml(ev.detail)}</span>` : ''}</span>
+        <span class="pi-text"><b>${escapeHtml(ev.name)}</b> — ${verb} <span style="color:var(--text-faint)">(${escapeHtml(ev.fantasyTeam)}${ev.benched ? ' · Benched' : ''})</span>${ev.type==='injury' && ev.detail ? `<br><span class="pi-detail">${escapeHtml(ev.detail)}</span>` : ''}</span>
         <span class="pi-time">${ev.time}</span>
       </div>`;
     }).join('');
@@ -3013,11 +3364,17 @@ button{
 
   function processEventQueue(){
     if(state.overlayShowing) return;
+    // Never pop up a full-screen flash while the "what you missed" catch-up modal is open —
+    // it's a fixed, centered box the person is actively reading, and a flash on top of it is
+    // exactly the visual collision that was happening before. The queue just waits; nothing is
+    // dropped, it resumes the moment the modal closes (see closeMissedModal).
+    const modalHost = $('#missedModalHost');
+    if(modalHost && modalHost.style.display !== 'none') return;
     const ev = state.eventQueue.shift();
     if(!ev) return;
     state.overlayShowing = true;
     showOverlay(ev);
-    const dur = ev.type === 'td' ? 3200 : ev.type === 'sack' ? 2800 : ev.type === 'int' ? 2800 : 3900;
+    const dur = ev.type === 'td' ? 3200 : ev.type === 'sack' ? 2800 : ev.type === 'int' ? 2800 : ev.type === 'roast' ? 4200 : 3900;
     setTimeout(()=>{
       const host = $('#eventOverlayHost');
       if(host) host.innerHTML = '';
@@ -3035,7 +3392,7 @@ button{
       div.className = 'event-overlay td';
       div.innerHTML = `
         <div class="eo-headline">${escapeHtml(ev.name)}</div>
-        <div class="eo-sub">Touchdown · ${escapeHtml(ev.fantasyTeam)}</div>`;
+        <div class="eo-sub">Touchdown · ${escapeHtml(ev.fantasyTeam)}${ev.benched ? ' (Benched)' : ''}</div>`;
     }else if(ev.type === 'sack'){
       div.className = 'event-overlay sack';
       div.innerHTML = `
@@ -3058,6 +3415,14 @@ button{
         <div class="eo-headline">${escapeHtml(ev.name)}</div>
         <div class="eo-sub">${escapeHtml((ev.status||'Injury update').toUpperCase())} · ${escapeHtml(ev.fantasyTeam)}</div>
         ${ev.detail ? `<div class="eo-detail">${escapeHtml(ev.detail)}</div>` : ''}`;
+    }else if(ev.type === 'roast'){
+      div.className = 'event-overlay roast';
+      div.innerHTML = `
+        <div class="eo-roast-card">
+          <span class="eo-roast-icon">😬</span>
+          <div class="eo-roast-title">${escapeHtml(ev.title || ev.name)}</div>
+          ${ev.body ? `<div class="eo-roast-body">${escapeHtml(ev.body)}</div>` : ''}
+        </div>`;
     }
     host.appendChild(div);
   }
@@ -3226,6 +3591,22 @@ button{
   }
 
 
+  // Unified "My Players" Drive Tracker: matches each live play's text against every rostered
+  // player's name (same name map the injury scanner uses) so the feed can be filtered down to
+  // only the carries/targets/sacks/tackles that actually involve someone on a fantasy roster in
+  // this league, instead of every snap of NFL-wide noise.
+  function matchRosteredPlayersInText(text){
+    if(!text) return [];
+    const lower = text.toLowerCase();
+    const rosteredMap = buildRosteredByNameMap();
+    const matches = [];
+    Object.keys(rosteredMap).forEach(key=>{
+      if(key.length < 4) return; // skip degenerate/empty names
+      if(lower.includes(key)) matches.push({ name: key, fantasyTeam: rosteredMap[key].fantasyTeam });
+    });
+    return matches;
+  }
+
   function trackLivePlays(events){
     if(!events || !events.length) return;
     if(!state.lastPlayByGame) state.lastPlayByGame = {};
@@ -3259,6 +3640,7 @@ button{
         text,
         matchup,
         clock,
+        matches: matchRosteredPlayersInText(text),
         time: `${String(now.getHours()).padStart(2,'0')}:${String(now.getMinutes()).padStart(2,'0')}`
       });
 
@@ -3274,20 +3656,44 @@ button{
     savePersistedEvents();
   }
 
+  // Bolds every rostered-player name match inside a play's text (case-insensitively) so a
+  // filtered "My Players" row makes it obvious at a glance who triggered the match, without
+  // reformatting the rest of ESPN's own play description.
+  function highlightRosteredNames(text, matches){
+    if(!matches || !matches.length) return escapeHtml(text);
+    let escaped = escapeHtml(text);
+    // Longest names first so a name that's a substring of another doesn't get partially wrapped.
+    const names = matches.map(m=> m.name).sort((a,b)=> b.length - a.length);
+    names.forEach(name=>{
+      const escapedName = escapeHtml(name);
+      const re = new RegExp('(' + escapedName.replace(/[.*+?^${}()|[\]\\]/g, '\\$&') + ')', 'ig');
+      escaped = escaped.replace(re, '<b class="pi-mine">$1</b>');
+    });
+    return escaped;
+  }
+
   function renderLivePlays(){
     const el = $('#livePlaysFeed');
     if(!el) return;
-    const plays = state.recentPlays || [];
-    if(!plays.length){
+    const all = state.recentPlays || [];
+    const plays = state.livePlaysFilter === 'mine' ? all.filter(pl=> pl.matches && pl.matches.length) : all;
+    if(!all.length){
       el.innerHTML = '<div class="feed-empty">Waiting on live games…</div>';
       return;
     }
-    el.innerHTML = plays.map(pl=>`
+    if(!plays.length){
+      el.innerHTML = '<div class="feed-empty">No plays involving a rostered player yet — switch to "All Plays" to see everything live.</div>';
+      return;
+    }
+    el.innerHTML = plays.map(pl=>{
+      const teams = pl.matches && pl.matches.length ? [...new Set(pl.matches.map(m=> m.fantasyTeam))].join(', ') : '';
+      return `
       <div class="play-item">
-        <span class="pi-icon">🏟️</span>
-        <span class="pi-text"><b>${escapeHtml(pl.matchup)}</b> ${escapeHtml(pl.clock)} — ${escapeHtml(pl.text)}</span>
+        <span class="pi-icon">${pl.matches && pl.matches.length ? '🎯' : '🏟️'}</span>
+        <span class="pi-text"><b>${escapeHtml(pl.matchup)}</b> ${escapeHtml(pl.clock)} — ${highlightRosteredNames(pl.text, pl.matches)}${teams ? `<br><span class="pi-detail">${escapeHtml(teams)}</span>` : ''}</span>
         <span class="pi-time">${pl.time}</span>
-      </div>`).join('');
+      </div>`;
+    }).join('');
   }
 
   // ---------- Top-bar scoreboard strip ----------
@@ -3367,9 +3773,11 @@ button{
       const sum = totalA + totalB;
       const pct = sum > 0 ? (totalA / sum) * 100 : 50;
 
-      card.innerHTML = rowsHtml + `
+      const isGameOfWeek = state.gameOfWeek && state.gameOfWeek.matchupId === a.matchup_id;
+      card.innerHTML = (isGameOfWeek ? '<div class="gow-tag">🔥 Game of the Week</div>' : '') + rowsHtml + `
         <div class="mbar"><div class="fill" style="width:${pct}%"></div></div>
         <div class="matchup-card-hint">Tap for opponent matchup breakdown →</div>`;
+      if(isGameOfWeek) card.classList.add('gow-card');
       list.appendChild(card);
     });
   }
@@ -3534,6 +3942,537 @@ button{
   // bench game mid-flight (e.g. Jalen Coker) never counted as "left on bench" until his game
   // finished. Callers should now pass the FULL week pool (buildWeekPlayerPool()); Sleeper's
   // points update live, so in-progress players' current point totals are already meaningful.
+  // ---------- Automated League Roast Blasts ----------
+  // Two dramatic, game-day-only conditions, checked every live poll: a bench player badly
+  // outscoring one of that team's own starters IN A COMPARABLE ROLE, and a live matchup lead
+  // changing hands. Both route through the normal pushEvent → feed/overlay/notification
+  // pipeline (type 'roast'), so they respect the same missed-modal / burst-suppression guards
+  // as every other alert — no separate spam path.
+  const ROAST_BENCH_THRESHOLD = 15;
+  // "Like for like" comparison buckets: a bench WR outscoring the starting kicker or defense
+  // isn't a real lineup decision anyone would face, so K and DEF never enter this roast at all.
+  // QB is its own bucket (mainly meaningful in superflex/2-QB leagues); RB/WR/TE share one
+  // bucket since they're the positions an actual FLEX slot could swap between.
+  const ROAST_BUCKETS = { QB: ['QB'], FLEX: ['RB','WR','TE'] };
+  function detectRoastMoments(){
+    if(!state.liveTeams || state.liveTeams.size === 0) return;
+    const wasPrimed = state.roastPrimed;
+
+    // Bench player outscoring a starter by 15+, within the same role bucket.
+    const pool = buildWeekPlayerPool();
+    const byRoster = {};
+    pool.forEach(pr=>{
+      if(!byRoster[pr.rosterId]) byRoster[pr.rosterId] = { starters:[], bench:[], fantasyTeam: pr.fantasyTeam };
+      (pr.isStarter ? byRoster[pr.rosterId].starters : byRoster[pr.rosterId].bench).push(pr);
+    });
+    Object.keys(byRoster).forEach(rid=>{
+      const { starters, bench, fantasyTeam } = byRoster[rid];
+      if(!starters.length || !bench.length) return;
+
+      Object.keys(ROAST_BUCKETS).forEach(bucketName=>{
+        const key = `${rid}:${state.week}:${bucketName}`;
+        if(state.roastBenchFired.has(key)) return;
+        const positions = ROAST_BUCKETS[bucketName];
+        const bucketStarters = starters.filter(pr=> positions.includes(pr.player.position));
+        const bucketBench = bench.filter(pr=> positions.includes(pr.player.position));
+        if(!bucketStarters.length || !bucketBench.length) return;
+        // Only compare against starters whose NFL game has actually kicked off — a starter
+        // showing 0.0 because their game hasn't started yet (Sunday starters during the
+        // Thursday night game, for instance) isn't "getting outscored," they just haven't had
+        // a chance to play.
+        const startersInPlay = bucketStarters.filter(pr=>{
+          const abbr = normAbbr(pr.player.team);
+          const g = abbr && state.gamePeriodByTeam && state.gamePeriodByTeam[abbr];
+          return g && g.state !== 'pre';
+        });
+        if(!startersInPlay.length) return;
+        const worstStarter = startersInPlay.reduce((min,pr)=> pr.points < min.points ? pr : min, startersInPlay[0]);
+        const bestBench = bucketBench.reduce((max,pr)=> pr.points > max.points ? pr : max, bucketBench[0]);
+        const diff = bestBench.points - worstStarter.points;
+        if(diff < ROAST_BENCH_THRESHOLD) return;
+
+        state.roastBenchFired.add(key);
+        savePersistedEvents();
+        const ev = {
+          type:'roast', name: fantasyTeam, fantasyTeam,
+          title: `Benched ${playerDisplayName(bestBench.player)} outscored starter ${playerDisplayName(worstStarter.player)}`,
+          body: `${bestBench.points.toFixed(1)} pts on the bench vs ${worstStarter.points.toFixed(1)} pts starting — ${diff.toFixed(1)} pt gap.`
+        };
+        if(wasPrimed){
+          // Genuinely new since the last poll: flash it and notify like any other live alert.
+          pushEvent(ev);
+        }else{
+          // First-ever pass this session: this condition may already be old news (true since
+          // before the page was even opened). Log it quietly into the feed — exactly like
+          // detectStatEvents' own backfill branch — so it's covered once, in "What you missed
+          // so far," instead of also flashing a duplicate overlay right after that modal closes.
+          const now = new Date();
+          ev.time = `${String(now.getHours()).padStart(2,'0')}:${String(now.getMinutes()).padStart(2,'0')}`;
+          state.playFeed.unshift(ev);
+          if(state.playFeed.length > MAX_FANTASY_FEED) state.playFeed.length = MAX_FANTASY_FEED;
+        }
+      });
+    });
+    if(!wasPrimed){ renderPlayFeed(); savePersistedEvents(); }
+
+    // Live matchup lead flips. No priming needed here: the very first pass just records each
+    // matchup's current leader as a baseline (prev is undefined), so a flip can only ever fire
+    // once there's a real, later change to compare against.
+    buildMatchupGroups().forEach(pair=>{
+      if(pair.length !== 2) return;
+      const [a,b] = pair;
+      const ptsA = a.points || 0, ptsB = b.points || 0;
+      if(ptsA === ptsB) return; // tied — no leader to compare yet
+      const leader = ptsA > ptsB ? a.roster_id : b.roster_id;
+      const prev = state.matchupLeader[a.matchup_id];
+      if(prev !== undefined && prev !== null && prev !== leader){
+        const leaderRoster = rosterForId(leader);
+        const teamA = rosterForId(a.roster_id), teamB = rosterForId(b.roster_id);
+        const nameA = teamA ? ownerLabel(teamA.owner_id) : 'Team A';
+        const nameB = teamB ? ownerLabel(teamB.owner_id) : 'Team B';
+        const newLeaderName = leaderRoster ? ownerLabel(leaderRoster.owner_id) : 'Unknown';
+        pushEvent({
+          type:'roast', name: `${nameA} vs ${nameB}`, fantasyTeam: newLeaderName,
+          title: `Lead flip! ${nameA} vs ${nameB}`,
+          body: `${newLeaderName} just took the lead — ${Math.max(ptsA,ptsB).toFixed(1)} to ${Math.min(ptsA,ptsB).toFixed(1)}.`
+        });
+      }
+      state.matchupLeader[a.matchup_id] = leader;
+    });
+
+    state.roastPrimed = true;
+  }
+
+  // ---------- Dynamic Win Probability Graph ----------
+  // A lightweight, self-contained approximation (no external model/API): projects each team's
+  // final score as its current live points plus each not-yet-finished starter's remaining
+  // expected value (a rank-based per-game estimate, scaled down by how much of their own NFL
+  // game is left — pregame counts the full estimate, a final game counts none), then converts
+  // the projected final margin into a win probability with a normal-distribution assumption
+  // (points remaining in play widen the uncertainty band; a game that's mostly over narrows it).
+  // Recomputed every live poll and appended to a per-matchup history so it can be drawn as a
+  // line chart — literally "recalculates your odds after every drive" at this dashboard's own
+  // ~30s live-polling resolution, without needing a paid odds/props API.
+  const WIN_PROB_HISTORY_MAX = 240; // ~2 hours of 30s polls — plenty for a single NFL Sunday window
+  function remainingFractionForAbbr(abbr){
+    const g = state.gamePeriodByTeam && state.gamePeriodByTeam[abbr];
+    if(!g || g.state === 'pre') return 1;
+    if(g.state === 'post') return 0;
+    const period = g.period || 1;
+    if(period <= 1) return 0.85;
+    if(period === 2) return 0.6;
+    if(period === 3) return 0.35;
+    if(period === 4) return 0.12;
+    return 0.05; // overtime
+  }
+  function teamRemainingProjection(m){
+    if(!m || !m.starters) return 0;
+    let total = 0;
+    m.starters.forEach(pid=>{
+      const p = state.players[pid];
+      if(!p || isUnavailable(p)) return;
+      const abbr = normAbbr(p.team);
+      const frac = abbr ? remainingFractionForAbbr(abbr) : 0;
+      if(frac <= 0) return;
+      total += rankFallbackPoints(p) * frac;
+    });
+    return total;
+  }
+  // Abramowitz-Stegun style erf approximation — good enough for a rough win-probability curve,
+  // no external math library needed.
+  function normalCdf(x){
+    const t = 1 / (1 + 0.2316419 * Math.abs(x));
+    const d = 0.3989423 * Math.exp(-x*x/2);
+    let p = d * t * (0.3193815 + t*(-0.3565638 + t*(1.781478 + t*(-1.821256 + t*1.330274))));
+    if(x > 0) p = 1 - p;
+    return 1 - p;
+  }
+  function computeWinProbability(mA, mB){
+    const ptsA = (mA && mA.points) || 0, ptsB = (mB && mB.points) || 0;
+    const remA = teamRemainingProjection(mA), remB = teamRemainingProjection(mB);
+    const projA = ptsA + remA, projB = ptsB + remB;
+    // Uncertainty shrinks as both teams' remaining upside shrinks (later in the day); floored
+    // so it never collapses to a false 100%/0% while any player is still mid-game.
+    const sigma = Math.max(4, 0.55 * Math.sqrt(remA + remB + 6));
+    const probA = normalCdf((projA - projB) / sigma);
+    return { probA, projA, projB };
+  }
+  // Called once per live poll for every real (2-team) matchup; records history keyed by
+  // matchup_id so the drawer can chart it. No-ops once nothing is live for that pairing.
+  function updateWinProbabilityHistory(){
+    if(!state.liveTeams || state.liveTeams.size === 0) return;
+    buildMatchupGroups().forEach(pair=>{
+      if(pair.length !== 2) return;
+      const [mA, mB] = pair;
+      const anyLive = (m)=> (m.starters||[]).some(pid=>{
+        const p = state.players[pid];
+        const abbr = p && normAbbr(p.team);
+        return abbr && state.liveTeams.has(abbr);
+      });
+      if(!anyLive(mA) && !anyLive(mB)) return;
+      const { probA } = computeWinProbability(mA, mB);
+      const key = String(mA.matchup_id);
+      if(!state.winProbHistory[key]) state.winProbHistory[key] = [];
+      const hist = state.winProbHistory[key];
+      hist.push({ t: Date.now(), probA });
+      if(hist.length > WIN_PROB_HISTORY_MAX) hist.splice(0, hist.length - WIN_PROB_HISTORY_MAX);
+    });
+  }
+  // Small inline SVG line chart — no charting library needed for a single win-probability
+  // line. probA is Team A's win probability: 0 at the bottom of the chart, 1 at the top; a
+  // dashed midline marks the 50/50 coin-flip line.
+  function buildWinProbSparkline(history, teamAName, teamBName){
+    const w = 320, h = 90, pad = 4;
+    if(!history || history.length < 2){
+      return `<div class="winprob-empty">Win probability graph will start filling in once this matchup is live.</div>`;
+    }
+    const innerH = h - pad*2;
+    const path = history.map((pt,i)=>{
+      const x = pad + (i / (history.length - 1)) * (w - pad*2);
+      const y = pad + (1 - pt.probA) * innerH;
+      return `${i===0?'M':'L'}${x.toFixed(1)},${y.toFixed(1)}`;
+    }).join(' ');
+    const last = history[history.length-1];
+    const lastPct = Math.round(last.probA * 100);
+    return `<div class="winprob-chart-wrap">
+      <div class="winprob-legend"><span>${escapeHtml(teamAName)} ${lastPct}%</span><span>${escapeHtml(teamBName)} ${100-lastPct}%</span></div>
+      <svg viewBox="0 0 ${w} ${h}" class="winprob-svg" preserveAspectRatio="none">
+        <line x1="${pad}" y1="${h/2}" x2="${w-pad}" y2="${h/2}" class="winprob-mid"/>
+        <path d="${path}" class="winprob-line" fill="none"/>
+      </svg>
+    </div>`;
+  }
+
+  // ---------- Picture-in-Picture Floating Widget ----------
+  // Draws the score onto a hidden <canvas>, streams that canvas into a hidden <video> via
+  // canvas.captureStream(), then asks the browser to pop that video out as a real always-on-top
+  // PiP window (Document Picture-in-Picture isn't used here on purpose — the plain
+  // HTMLVideoElement requestPictureInPicture() path has far broader browser support and needs
+  // no extra permission prompt). Redrawing the canvas on an interval updates the floating
+  // window's contents live without ever needing to re-request PiP.
+  // PiP window (Document Picture-in-Picture isn't used here on purpose — the plain
+  // HTMLVideoElement requestPictureInPicture() path has far broader browser support and needs
+  // no extra permission prompt). Redrawing the canvas on an interval updates the floating
+  // window's contents live without ever needing to re-request PiP. Floats the whole Live Now
+  // view (not one matchup): total live players/games, current red-zone teams, and the top
+  // currently-scoring rostered players league-wide — the same summary the Live Now tab itself
+  // is built around.
+  function pipSupported(){
+    return typeof document !== 'undefined' && 'pictureInPictureEnabled' in document
+      && typeof HTMLCanvasElement !== 'undefined' && HTMLCanvasElement.prototype.captureStream;
+  }
+  const PIP_STYLE_KEY = 'pip-style';
+  async function loadPipStyle(){
+    try{
+      const r = await storageGet(PIP_STYLE_KEY);
+      if(r && r.value && ['scoreboard','ticker','minimal'].includes(r.value)) state.pipStyle = r.value;
+    }catch(e){}
+    const sel = $('#pipStyleSelect');
+    if(sel) sel.value = state.pipStyle;
+  }
+  function savePipStyle(){
+    storageSet(PIP_STYLE_KEY, state.pipStyle).catch(()=>{});
+  }
+  function drawPipFrame(){
+    const canvas = $('#pipCanvas');
+    if(!canvas || !state.pipActive) return;
+    const ctx = canvas.getContext('2d');
+    const w = canvas.width, h = canvas.height;
+
+    if(state.pipFlashEvent){ drawPipFlashFrame(ctx, w, h, state.pipFlashEvent); return; }
+
+    // Background
+    const grad = ctx.createLinearGradient(0,0,0,h);
+    grad.addColorStop(0, '#12181f');
+    grad.addColorStop(1, '#0a0e13');
+    ctx.fillStyle = grad;
+    ctx.fillRect(0,0,w,h);
+
+    if(state.pipStyle === 'ticker') drawPipTicker(ctx, w, h);
+    else if(state.pipStyle === 'minimal') drawPipMinimal(ctx, w, h);
+    else drawPipScoreboard(ctx, w, h);
+  }
+
+  // Style 1 — Scoreboard: a short ranked list of the top live scorers, closest to a compact
+  // version of the Live Now tab itself.
+  function drawPipScoreboard(ctx, w, h){
+    const liveGames = state.liveTeams ? state.liveTeams.size : 0;
+    const redZoneCount = state.redZoneTeams ? state.redZoneTeams.size : 0;
+    const MAX_ROWS = 4; // fixed at 4, not 5 — leaves guaranteed room for two lines per row plus the footer, at this canvas size
+    const top = buildWeekPlayerPool()
+      .filter(pr=>{
+        const abbr = normAbbr(pr.player.team);
+        return abbr && state.liveTeams && state.liveTeams.has(abbr);
+      })
+      .sort((a,b)=> b.points - a.points)
+      .slice(0, MAX_ROWS);
+
+    ctx.textAlign = 'left';
+    ctx.font = '700 16px sans-serif';
+    ctx.fillStyle = '#e8ecf1';
+    ctx.fillText('🏈 Live Now', 18, 28);
+    ctx.textAlign = 'right';
+    ctx.font = '600 12px sans-serif';
+    ctx.fillStyle = '#8a94a3';
+    ctx.fillText(`${liveGames} team${liveGames===1?'':'s'} live${redZoneCount ? ` · ${redZoneCount} in red zone 🔴` : ''}`, w-18, 28);
+
+    ctx.strokeStyle = 'rgba(255,255,255,0.12)';
+    ctx.beginPath(); ctx.moveTo(18, 38); ctx.lineTo(w-18, 38); ctx.stroke();
+
+    const topArea = { start: 50, end: h - 26 }; // reserved bottom strip for the footer, never shared with row text
+    if(!top.length){
+      ctx.textAlign = 'center';
+      ctx.font = '14px sans-serif';
+      ctx.fillStyle = '#8a94a3';
+      ctx.fillText(liveGames ? 'Waiting on the first live stats…' : 'No live games right now', w/2, (topArea.start+topArea.end)/2);
+    }else{
+      const rowH = (topArea.end - topArea.start) / top.length;
+      top.forEach((pr,i)=>{
+        const rowTop = topArea.start + i*rowH;
+        const nameY = rowTop + Math.min(18, rowH*0.45);
+        const subY = nameY + 15;
+        const abbr = normAbbr(pr.player.team) || '';
+        ctx.textAlign = 'left';
+        ctx.font = '700 13.5px sans-serif';
+        ctx.fillStyle = '#e8ecf1';
+        ctx.fillText(truncateForCanvas(ctx, `${i+1}. ${playerDisplayName(pr.player)}`, w-140), 18, nameY);
+        ctx.font = '400 11px sans-serif';
+        ctx.fillStyle = '#8a94a3';
+        ctx.fillText(`${pr.player.position||''} · ${abbr} · ${truncateForCanvas(ctx, pr.fantasyTeam, 90)}`, 18, subY);
+        ctx.textAlign = 'right';
+        ctx.font = '700 18px monospace';
+        ctx.fillStyle = '#3FD6B8';
+        ctx.fillText(pr.points.toFixed(1), w-18, nameY);
+      });
+    }
+
+    ctx.textAlign = 'center';
+    ctx.font = '500 10px sans-serif';
+    ctx.fillStyle = '#5b6472';
+    ctx.fillText('League Dashboard · Live Now', w/2, h-10);
+  }
+
+  // Style 2 — Big Ticker: one player at a time, large and legible even at a tiny PiP window
+  // size, auto-advancing through the current top scorers each redraw (every 5s).
+  function drawPipTicker(ctx, w, h){
+    const top = buildWeekPlayerPool()
+      .filter(pr=>{
+        const abbr = normAbbr(pr.player.team);
+        return abbr && state.liveTeams && state.liveTeams.has(abbr);
+      })
+      .sort((a,b)=> b.points - a.points)
+      .slice(0, 6);
+
+    if(!top.length){
+      ctx.textAlign = 'center';
+      ctx.font = '16px sans-serif';
+      ctx.fillStyle = '#8a94a3';
+      ctx.fillText(state.liveTeams && state.liveTeams.size ? 'Waiting on the first live stats…' : 'No live games right now', w/2, h/2);
+      return;
+    }
+    state.pipTickerIndex = state.pipTickerIndex % top.length;
+    const pr = top[state.pipTickerIndex];
+    state.pipTickerIndex++;
+    const abbr = normAbbr(pr.player.team) || '';
+
+    ctx.textAlign = 'center';
+    ctx.font = '700 11px sans-serif';
+    ctx.fillStyle = '#8a94a3';
+    ctx.fillText(`TOP SCORER · LIVE NOW  ·  ${state.pipTickerIndex} of ${top.length}`, w/2, 26);
+
+    ctx.font = '800 30px sans-serif';
+    ctx.fillStyle = '#e8ecf1';
+    const nameLines = wrapTextForCanvas(ctx, playerDisplayName(pr.player), w-50, 2);
+    nameLines.forEach((line,i)=> ctx.fillText(line, w/2, 90 + i*36));
+
+    ctx.font = '600 14px sans-serif';
+    ctx.fillStyle = '#8a94a3';
+    ctx.fillText(`${pr.player.position||''} · ${abbr} · ${pr.fantasyTeam}${pr.isStarter ? '' : ' (Benched)'}`, w/2, 90 + nameLines.length*36 + 16);
+
+    ctx.font = '800 56px monospace';
+    ctx.fillStyle = '#3FD6B8';
+    ctx.fillText(pr.points.toFixed(1), w/2, h - 34);
+    ctx.font = '600 11px sans-serif';
+    ctx.fillStyle = '#5b6472';
+    ctx.fillText('PTS', w/2, h - 14);
+  }
+
+  // Style 3 — Minimal: no player list at all, just the headline numbers glanceable from across
+  // the room — live game count, red-zone count, and the single current top scorer.
+  function drawPipMinimal(ctx, w, h){
+    const liveGames = state.liveTeams ? state.liveTeams.size : 0;
+    const redZoneCount = state.redZoneTeams ? state.redZoneTeams.size : 0;
+    const top = buildWeekPlayerPool()
+      .filter(pr=>{
+        const abbr = normAbbr(pr.player.team);
+        return abbr && state.liveTeams && state.liveTeams.has(abbr);
+      })
+      .sort((a,b)=> b.points - a.points)[0];
+
+    ctx.textAlign = 'center';
+    ctx.font = '700 14px sans-serif';
+    ctx.fillStyle = '#8a94a3';
+    ctx.fillText('🏈 LIVE NOW', w/2, 34);
+
+    ctx.font = '800 46px sans-serif';
+    ctx.fillStyle = '#e8ecf1';
+    ctx.fillText(`${liveGames} team${liveGames===1?'':'s'} live`, w/2, 90);
+
+    if(redZoneCount){
+      ctx.font = '700 16px sans-serif';
+      ctx.fillStyle = '#FF5C5C';
+      ctx.fillText(`🔴 ${redZoneCount} in the red zone`, w/2, 122);
+    }
+
+    ctx.strokeStyle = 'rgba(255,255,255,0.12)';
+    ctx.beginPath(); ctx.moveTo(40, 145); ctx.lineTo(w-40, 145); ctx.stroke();
+
+    if(top){
+      const abbr = normAbbr(top.player.team) || '';
+      ctx.font = '600 11px sans-serif';
+      ctx.fillStyle = '#8a94a3';
+      ctx.fillText('TOP SCORER', w/2, 170);
+      ctx.font = '700 20px sans-serif';
+      ctx.fillStyle = '#e8ecf1';
+      ctx.fillText(truncateForCanvas(ctx, `${playerDisplayName(top.player)} — ${abbr}`, w-50), w/2, 198);
+      ctx.font = '800 30px monospace';
+      ctx.fillStyle = '#3FD6B8';
+      ctx.fillText(`${top.points.toFixed(1)} pts`, w/2, 232);
+    }else{
+      ctx.font = '13px sans-serif';
+      ctx.fillStyle = '#5b6472';
+      ctx.fillText('No live scoring yet', w/2, 190);
+    }
+  }
+
+  // Same flash the main full-screen overlay shows (TD/sack/INT/injury/roast), scaled down to
+  // fit inside the floating PiP window so anyone watching the pop-out window — not the tab
+  // itself — still catches the moment, not just the static score.
+  function pipFlashTheme(type){
+    if(type === 'td') return { bg: '#1a1204', accent: '#FFD447', icon: '🏈', label: 'TOUCHDOWN' };
+    if(type === 'sack') return { bg: '#1a0c0c', accent: '#ff8a8a', icon: '💀', label: 'SACKED' };
+    if(type === 'int') return { bg: '#1a0c0c', accent: '#ff8a8a', icon: '🔁', label: 'INTERCEPTED' };
+    if(type === 'injury') return { bg: '#1a0c0c', accent: '#FF5C5C', icon: '🚑', label: 'INJURY' };
+    return { bg: '#1a1508', accent: '#ffcf6b', icon: '😬', label: 'ROAST' };
+  }
+  function wrapTextForCanvas(ctx, text, maxWidth, maxLines){
+    const words = text.split(' ');
+    const lines = [];
+    let line = '';
+    words.forEach(word=>{
+      const test = line ? line + ' ' + word : word;
+      if(ctx.measureText(test).width > maxWidth && line){
+        lines.push(line);
+        line = word;
+      }else{
+        line = test;
+      }
+    });
+    if(line) lines.push(line);
+    if(maxLines && lines.length > maxLines){
+      const kept = lines.slice(0, maxLines);
+      kept[maxLines-1] = kept[maxLines-1].replace(/\s*\S*$/, '') + '…';
+      return kept;
+    }
+    return lines;
+  }
+  function drawPipFlashFrame(ctx, w, h, ev){
+    const theme = pipFlashTheme(ev.type);
+    ctx.fillStyle = theme.bg;
+    ctx.fillRect(0,0,w,h);
+    ctx.strokeStyle = theme.accent;
+    ctx.lineWidth = 3;
+    ctx.strokeRect(3,3,w-6,h-6);
+
+    ctx.textAlign = 'center';
+    ctx.font = '32px sans-serif';
+    ctx.fillText(theme.icon, w/2, 48);
+
+    ctx.font = '700 11px sans-serif';
+    ctx.fillStyle = theme.accent;
+    ctx.fillText(theme.label, w/2, 68);
+
+    const headline = ev.type === 'roast' ? (ev.title || ev.name) : ev.name;
+    ctx.font = '700 20px sans-serif';
+    ctx.fillStyle = '#f4f6f8';
+    const lines = wrapTextForCanvas(ctx, headline || '', w-60, 2);
+    lines.forEach((line,i)=> ctx.fillText(line, w/2, 100 + i*26));
+
+    const sub = ev.type === 'roast' ? (ev.body || '') : (ev.fantasyTeam || '') + (ev.benched ? ' (Benched)' : '');
+    if(sub){
+      ctx.font = '400 12px sans-serif';
+      ctx.fillStyle = '#b7bfc9';
+      const subLines = wrapTextForCanvas(ctx, sub, w-60, 2);
+      const subStartY = 100 + lines.length*26 + 18;
+      subLines.forEach((line,i)=> ctx.fillText(line, w/2, subStartY + i*16));
+    }
+  }
+  // Called from pushEvent whenever PiP is open and the event isn't a suppressed backlog/burst
+  // item — flashes for a few seconds, then falls back to the normal live summary automatically.
+  function triggerPipFlash(ev){
+    if(!state.pipActive) return;
+    state.pipFlashEvent = ev;
+    drawPipFrame();
+    if(state.pipFlashTimer) clearTimeout(state.pipFlashTimer);
+    state.pipFlashTimer = setTimeout(()=>{
+      state.pipFlashEvent = null;
+      state.pipFlashTimer = null;
+      drawPipFrame();
+    }, 4000);
+  }
+  function truncateForCanvas(ctx, text, maxWidth){
+    if(ctx.measureText(text).width <= maxWidth) return text;
+    let t = text;
+    while(t.length > 1 && ctx.measureText(t + '…').width > maxWidth) t = t.slice(0, -1);
+    return t + '…';
+  }
+  async function startPip(){
+    if(!pipSupported()){
+      alert('Picture-in-Picture isn\'t supported in this browser. It works in current Chrome, Edge, and most Chromium-based browsers.');
+      return;
+    }
+    const canvas = $('#pipCanvas');
+    const video = $('#pipVideo');
+    if(!canvas || !video) return;
+    state.pipActive = true;
+    drawPipFrame();
+    try{
+      if(video.readyState < 2 || !video.srcObject){
+        const stream = canvas.captureStream(2); // 2fps — a scoreboard doesn't need more
+        video.srcObject = stream;
+        await video.play();
+      }
+      if(document.pictureInPictureElement !== video){
+        await video.requestPictureInPicture();
+      }
+      if(state.pipTimer) clearInterval(state.pipTimer);
+      state.pipTimer = setInterval(drawPipFrame, 5000);
+      video.addEventListener('leavepictureinpicture', stopPip, { once:true });
+      updatePipButtons();
+    }catch(e){
+      console.error(e);
+      alert('Could not open the floating score window — your browser may have blocked it.');
+      state.pipActive = false;
+    }
+  }
+  function stopPip(){
+    state.pipActive = false;
+    if(state.pipTimer){ clearInterval(state.pipTimer); state.pipTimer = null; }
+    if(state.pipFlashTimer){ clearTimeout(state.pipFlashTimer); state.pipFlashTimer = null; }
+    state.pipFlashEvent = null;
+    const video = $('#pipVideo');
+    if(video && document.pictureInPictureElement === video){
+      document.exitPictureInPicture().catch(()=>{});
+    }
+    updatePipButtons();
+  }
+  function updatePipButtons(){
+    const btn = $('#pipLiveNowBtn');
+    if(!btn) return;
+    btn.classList.toggle('pip-active', !!state.pipActive);
+    btn.textContent = state.pipActive ? '⏹️ Stop Float' : '🖼️ Float Live Now';
+  }
+
   function computeBenchDiffsByTeam(pool){
     const byRoster = {};
     pool.forEach(pr=>{
@@ -3800,10 +4739,41 @@ button{
   // Top 3 started scorers and top 3 bench scorers for the week so far, shown just below
   // the "N players across N teams" subline on Live Now. Uses the full week pool (not just
   // currently-live players) so it still means something once some games have finished.
+  // Only players who have actually posted points show up here — early in the week (e.g. a
+  // Thursday-only slate) that can genuinely be fewer than 3 on either side, and a 0.0 entry
+  // for someone who simply hasn't played yet would be misleading, not informative.
+  // Live "Bench Regret" Ticker: every team's current optimal-lineup-vs-actual-lineup gap,
+  // live, ranked worst-first — the league-wide equivalent of "your" bench regret, since this
+  // dashboard has no single-user login/identity. Reuses the exact same greedy optimal-lineup
+  // solver as Hall of Shame's Mangenius badge and the analysis engine's lineup-efficiency metric,
+  // just evaluated against this week's live/in-progress points instead of a completed week.
+  function renderBenchRegretTicker(){
+    const pool = buildWeekPlayerPool();
+    const diffs = computeBenchDiffsByTeam(pool)
+      .filter(d=> d.diff > 0.5 && d.benchStar)
+      .sort((a,b)=> b.diff - a.diff)
+      .slice(0, 8);
+
+    const wrap = document.createElement('div');
+    wrap.className = 'bench-regret-ticker';
+    if(!diffs.length) return wrap;
+
+    wrap.innerHTML = `<div class="bench-regret-label">😬 Bench Regret</div><div class="bench-regret-track">` +
+      diffs.map(d=>{
+        const bench = d.benchStar;
+        return `<div class="bench-regret-chip">
+          <span class="brc-team">${escapeHtml(d.fantasyTeam)}</span>
+          <span class="brc-diff">-${d.diff.toFixed(1)} pts</span>
+          <span class="brc-bench">${escapeHtml(playerDisplayName(bench.player))} (${bench.points.toFixed(1)}) unused</span>
+        </div>`;
+      }).join('') + `</div>`;
+    return wrap;
+  }
+
   function renderTopScorersPanel(){
     const pool = buildWeekPlayerPool();
-    const started = pool.filter(pr=>pr.isStarter).sort((a,b)=> b.points - a.points).slice(0,3);
-    const bench = pool.filter(pr=>!pr.isStarter).sort((a,b)=> b.points - a.points).slice(0,3);
+    const started = pool.filter(pr=>pr.isStarter && pr.points > 0).sort((a,b)=> b.points - a.points).slice(0,3);
+    const bench = pool.filter(pr=>!pr.isStarter && pr.points > 0).sort((a,b)=> b.points - a.points).slice(0,3);
 
     const wrap = document.createElement('div');
     wrap.className = 'top-scorers-panel';
@@ -3897,6 +4867,7 @@ button{
       return a.localeCompare(b);
     });
 
+    content.appendChild(renderBenchRegretTicker());
     content.appendChild(renderTopScorersPanel());
 
     teamAbbrs.forEach(abbr=>{
@@ -3905,6 +4876,7 @@ button{
       const color2 = TEAM_COLORS_SECONDARY[abbr] || color;
       const statusText = state.gameStatusByTeam[abbr] || 'Live';
       const inRedZone = state.redZoneTeams && state.redZoneTeams.has(abbr);
+      const weather = state.weatherByTeam && state.weatherByTeam[abbr];
 
       const section = document.createElement('div');
       section.className = 'team-section';
@@ -3916,6 +4888,7 @@ button{
           <span class="team-abbr">${abbr}</span>
           <span class="team-game-status"><span class="d"></span>${escapeHtml(statusText)}</span>
           ${inRedZone ? '<span class="redzone-badge">🔴 IN THE RED ZONE</span>' : ''}
+          ${weather && weather.severe ? `<span class="weather-badge" title="${escapeHtml(weather.label)}">${weather.icon} ${escapeHtml(weather.label)}</span>` : ''}
           <span class="team-meta">${rows.length} player${rows.length===1?'':'s'}</span>
         </div>
         <div class="rows"></div>`;
@@ -3927,16 +4900,19 @@ button{
         const row = document.createElement('div');
         row.className = 'player-row' + (inRedZone && ['QB','RB','WR','TE'].includes(p.position) ? ' redzone' : '');
         const meta = physicalMetaLine(p);
+        const rowInRedZone = inRedZone && ['QB','RB','WR','TE'].includes(p.position);
         // "Start/rostered" status plus a live stat line where Sleeper's week stats have it —
         // starters get the amber STARTER tag (existing), bench/rostered players now get an
         // explicit ROSTERED tag instead of no tag at all, and both get whatever real box-score
         // production is available (rushing/receiving/passing lines, sacks, etc.) so the Live Now
-        // list isn't just a bare fantasy-point number.
+        // list isn't just a bare fantasy-point number. A player currently on the field for a
+        // red-zone drive also gets an explicit 🔴 RZ pill right on their name, not just the
+        // subtler row tint, so it's unmissable while scanning the list.
         const statLine = compactStatLine(pr.playerId, p.position);
         row.innerHTML = `
           <div class="jersey">${jerseySVG(color, color2, p.number)}</div>
           <div class="player-id">
-            <div class="player-name">${escapeHtml(name)}</div>
+            <div class="player-name">${escapeHtml(name)}${rowInRedZone ? ' <span class="rz-pill">🔴 RZ</span>' : ''}</div>
             <div class="player-sub">
               <span class="pos-chip">${escapeHtml(p.position||'')}</span>
               ${pr.isStarter ? '<span class="starter-tag">STARTER</span>' : '<span class="starter-tag bench-tag">ROSTERED</span>'}
@@ -5297,10 +6273,10 @@ button{
     const wrap = $('#newsCarousel');
     if(!wrap || !newsCarouselItems.length) return;
     const n = newsCarouselItems[newsCarouselIndex % newsCarouselItems.length];
-    const img = n.image ? `<img class="news-item-img" src="${escapeHtml(n.image)}" alt="" loading="lazy" onerror="this.remove();"/>` : '';
+    const img = n.image ? `<img class="news-item-img" src="${escapeHtml(safeUrl(n.image))}" alt="" loading="lazy" onerror="this.remove();"/>` : '';
     const tags = (n.teams || []).slice(0,2).map(t=> `<span class="news-item-tag">${escapeHtml(t)}</span>`).join('');
     const dots = newsCarouselItems.map((_,i)=> `<span class="news-dot ${i === (newsCarouselIndex % newsCarouselItems.length) ? 'active' : ''}"></span>`).join('');
-    wrap.innerHTML = `<a class="news-item" href="${escapeHtml(n.link)}" target="_blank" rel="noopener">
+    wrap.innerHTML = `<a class="news-item" href="${escapeHtml(safeUrl(n.link))}" target="_blank" rel="noopener">
         ${img}
         <div class="news-item-headline">${escapeHtml(n.headline)}</div>
         <div class="news-item-meta"><span>${timeAgoShort(n.published)}</span>${tags}</div>
@@ -5421,6 +6397,11 @@ button{
       plain: 'Everything here is forward-looking, not who has scored the most so far, so a trade or waiver move is judged on what each player is expected to do from here, which is what actually matters.',
       science: 'Player values use this-week and rest-of-season (through Week 17) projected points under this league scoring settings, never actual season points. Trade fairness = min(value received by A, value received by B) / max(value received by A, value received by B), computed on rest-of-season totals. Ratio 0.85+ is Fair, 0.6-0.85 Slightly lopsided, below 0.6 Lopsided.'
     },
+    hof: {
+      title: 'Hall of Fame',
+      plain: 'Four feel-good conditions, checked against the most recently completed week — the positive counterpart to Hall of Shame below. A badge only appears when its condition genuinely fires.',
+      science: 'Perfectionist: smallest gap between optimal-lineup points and actual points. Juggernaut: highest score of the week. Clutch Gene: smallest margin of victory among teams that won. Giant Slayer: beat the team that had the week\'s #1 score. Optimal lineup uses the same greedy solver (Out/IR/Doubtful excluded) as the rest of this dashboard.'
+    },
     recaps: {
       title: 'Hall of Shame',
       plain: 'Four roast-worthy conditions, checked against the most recently completed week. A badge only appears when its condition genuinely fires — nothing is forced.',
@@ -5428,8 +6409,8 @@ button{
     },
     gamestowatch: {
       title: 'Games to Watch',
-      plain: 'Flags this week\'s closest projected matchup, plus any matchup where a team traded with its opponent earlier this season and one of the traded players is starting today.',
-      science: 'Game of the Week = smallest |projected total A - projected total B| among this week\'s matchups, using this league\'s scoring settings on Sleeper\'s raw stat projections. Trade Revenge Game = a real trade transaction exists this season between the two rosters in a matchup (via Sleeper\'s transactions endpoint), and at least one traded player is in either team\'s current starting lineup.'
+      plain: 'Flags any matchup where a team traded with its opponent earlier this season and one of the traded players is starting today. Game of the Week now lives on the live dashboard, tagging the matching matchup card directly.',
+      science: 'Trade Revenge Game = a real trade transaction exists this season between the two rosters in a matchup (via Sleeper\'s transactions endpoint), and at least one traded player is in either team\'s current starting lineup.'
     },
     playoffs: {
       title: 'Playoff Calculator',
@@ -6146,9 +7127,70 @@ button{
     return badges;
   }
 
+  // Positive counterpart to Hall of Shame — same weekly data, four conditions that celebrate
+  // good process and good fortune instead of roasting bad decisions.
+  function computeHallOfFame(teams){
+    if(!teams.length) return [];
+    const n = teams.length;
+    const ranked = teams.slice().sort((a,b)=> b.actual - a.actual);
+    ranked.forEach((t,i)=>{ t.scoreRank = i + 1; });
+    const badges = [];
+
+    // The Perfectionist: closest to a perfect optimal lineup (smallest points left on bench).
+    let perfectionist = null;
+    teams.forEach(t=>{
+      const diff = t.optimal - t.actual;
+      if(!perfectionist || diff < perfectionist.diff) perfectionist = { ...t, diff };
+    });
+    if(perfectionist){
+      badges.push({
+        key: 'perfectionist', icon: '🎯', title: 'The "Perfectionist"', team: perfectionist.fantasyTeam,
+        roast: perfectionist.diff <= 0.05
+          ? `Started the exact optimal lineup — ${perfectionist.actual.toFixed(1)} points, nothing left on the bench. Flawless.`
+          : `Left only ${perfectionist.diff.toFixed(1)} points on the bench — ${perfectionist.actual.toFixed(1)} of a possible ${perfectionist.optimal.toFixed(1)}. About as sharp as lineup-setting gets.`
+      });
+    }
+
+    // The Juggernaut: highest score of the week, period.
+    const top = ranked[0];
+    if(top){
+      badges.push({
+        key: 'juggernaut', icon: '👑', title: 'The "Juggernaut"', team: top.fantasyTeam,
+        roast: `Led the league with ${top.actual.toFixed(1)} points this week — nobody else was close.`
+      });
+    }
+
+    // The Clutch Gene: smallest margin of victory — won the nail-biter.
+    let clutch = null;
+    teams.forEach(t=>{
+      if(t.won === true && t.opponentScore !== null){
+        const margin = t.actual - t.opponentScore;
+        if(!clutch || margin < clutch.margin) clutch = { ...t, margin };
+      }
+    });
+    if(clutch){
+      badges.push({
+        key: 'clutch', icon: '🫡', title: 'The "Clutch Gene"', team: clutch.fantasyTeam,
+        roast: `Won by just ${clutch.margin.toFixed(1)} points over ${escapeHtml(clutch.opponent)}. A win's a win — and that one had no business being that close.`
+      });
+    }
+
+    // The Giant Slayer: beat the team that scored the most points in the league this week.
+    const second = ranked[1];
+    if(top && second && second.won === true && second.opponent === top.fantasyTeam){
+      badges.push({
+        key: 'giantslayer', icon: '⚔️', title: 'The "Giant Slayer"', team: second.fantasyTeam,
+        roast: `Went up against the week's top scorer (${escapeHtml(top.fantasyTeam)}, ${top.actual.toFixed(1)} pts) and still walked away with the win. Ice in the veins.`
+      });
+    }
+
+    return badges;
+  }
+
   // Game of the Week: smallest projected spread among this week's matchups, using this
   // league's own scoring settings applied to Sleeper's raw stat projections (same approach as
-  // the analysis engine's swap alerts / positional math).
+  // the analysis engine's swap alerts / positional math). Lives on the live dashboard now,
+  // tagging the actual matchup card in the sidebar list rather than a separate callout.
   async function computeGameOfWeek(){
     try{
       const scoring = leagueScoring();
@@ -6165,18 +7207,28 @@ button{
           return s + (player ? rankFallbackPoints(player) : 0);
         }, 0);
         if(!byMatchup[m.matchup_id]) byMatchup[m.matchup_id] = [];
-        byMatchup[m.matchup_id].push({ fantasyTeam, proj });
+        byMatchup[m.matchup_id].push({ fantasyTeam, proj, matchupId: m.matchup_id });
       });
       let best = null;
       Object.values(byMatchup).forEach(pair=>{
         if(pair.length !== 2) return;
         const spread = Math.abs(pair[0].proj - pair[1].proj);
         if(!best || spread < best.spread){
-          best = { teamA: pair[0].fantasyTeam, teamB: pair[1].fantasyTeam, projA: pair[0].proj, projB: pair[1].proj, spread };
+          best = { matchupId: pair[0].matchupId, teamA: pair[0].fantasyTeam, teamB: pair[1].fantasyTeam, projA: pair[0].proj, projB: pair[1].proj, spread };
         }
       });
       return best;
     }catch(e){ return null; }
+  }
+
+  // Fetched once per week and cached on state so the sidebar can tag the matching card;
+  // re-fetches automatically if the viewed week changes mid-session.
+  async function ensureGameOfWeekFresh(){
+    if(state.gameOfWeek !== null && state.gameOfWeekForWeek === state.week) return;
+    state.gameOfWeekForWeek = state.week;
+    state.gameOfWeek = await computeGameOfWeek() || false;
+    renderSidebar();
+    updatePipButtons();
   }
 
   // Real Sleeper trade data (not a guess): caches every completed trade transaction from every
@@ -6252,25 +7304,23 @@ button{
 
   async function computeRecapsSnapshot(){
     const recapWeek = state.week - 1;
-    let badges = [], recapTeams = [];
+    let badges = [], hallOfFame = [], recapTeams = [];
     if(recapWeek >= 1){
       const hist = await loadSeasonHistory().catch(()=> ({ weeks: [], weekly: {} }));
       const weekData = hist.weekly[recapWeek];
       if(weekData && weekData.length){
         recapTeams = buildWeekRecapData(weekData);
         badges = computeHallOfShame(recapTeams);
+        hallOfFame = computeHallOfFame(recapTeams);
       }
     }
-    const [gameOfWeek, trades] = await Promise.all([
-      computeGameOfWeek(),
-      loadSeasonTrades().catch(()=> [])
-    ]);
+    const trades = await loadSeasonTrades().catch(()=> []);
     const revengeGames = computeTradeRevengeGames(trades);
-    return { recapWeek, badges, recapTeams, gameOfWeek, revengeGames };
+    return { recapWeek, badges, hallOfFame, recapTeams, revengeGames };
   }
 
   function recapsStorageKey(){ return 'league-recaps:' + state.leagueId; }
-  const RECAPS_SCHEMA_VERSION = 1;
+  const RECAPS_SCHEMA_VERSION = 2;
 
   async function ensureRecapsFresh(force){
     if(!state.leagueId || !state.matchups || !state.matchups.length) return;
@@ -6308,17 +7358,26 @@ button{
       </div>`).join('') + '</div>';
   }
 
+  function renderHallOfFame(badges, recapWeek){
+    if(!recapWeek || recapWeek < 1){
+      return '<div class="empty-state"><div class="mark"></div><h3>Nothing to recap yet</h3><p>Badges appear once Week 1 wraps.</p></div>';
+    }
+    if(!badges.length){
+      return `<div class="analysis-note" style="margin:0;">No standout performances for Week ${recapWeek}.</div>`;
+    }
+    return '<div class="badge-grid hof-grid">' + badges.map(b=> `
+      <div class="badge-card hof-card">
+        <div class="badge-icon">${b.icon}</div>
+        <div class="badge-title">${escapeHtml(b.title)}</div>
+        <div class="badge-team">${escapeHtml(b.team)}</div>
+        <div class="badge-roast">${b.roast}</div>
+      </div>`).join('') + '</div>';
+  }
+
+  // Games to Watch: Trade Revenge Games only now — Game of the Week moved to the live
+  // dashboard, where it tags the matching matchup card directly (see ensureGameOfWeekFresh).
   function renderGamesToWatch(snapshot){
     let html = '';
-    if(snapshot.gameOfWeek){
-      const g = snapshot.gameOfWeek;
-      html += `
-        <div class="watch-card">
-          <div class="watch-tag">🔥 Game of the Week</div>
-          <div class="watch-teams"><b>${escapeHtml(g.teamA)}</b> vs <b>${escapeHtml(g.teamB)}</b></div>
-          <div class="watch-meta">Projected spread: ${g.spread.toFixed(1)} pts (${g.projA.toFixed(1)} – ${g.projB.toFixed(1)})</div>
-        </div>`;
-    }
     if(snapshot.revengeGames && snapshot.revengeGames.length){
       snapshot.revengeGames.forEach(r=>{
         html += `
@@ -6349,8 +7408,10 @@ button{
       ? `Week ${snapshot.recapWeek} recap · Week ${state.week} preview · generated ${genStr} ET`
       : `Week ${state.week} preview · generated ${genStr} ET`;
 
-    let html = renderSectionHead('Hall of Shame', snapshot.recapWeek >= 1 ? `Week ${snapshot.recapWeek} badges` : '', 'recaps');
-    html = `<div class="analysis-section">${html}${renderHallOfShame(snapshot.badges, snapshot.recapWeek)}</div>`;
+    let html = renderSectionHead('Hall of Fame', snapshot.recapWeek >= 1 ? `Week ${snapshot.recapWeek} standouts` : '', 'hof');
+    html = `<div class="analysis-section">${html}${renderHallOfFame(snapshot.hallOfFame || [], snapshot.recapWeek)}</div>`;
+
+    html += `<div class="analysis-section">${renderSectionHead('Hall of Shame', snapshot.recapWeek >= 1 ? `Week ${snapshot.recapWeek} badges` : '', 'recaps')}${renderHallOfShame(snapshot.badges, snapshot.recapWeek)}</div>`;
 
     html += `<div class="analysis-section">${renderSectionHead('Games to Watch', `Week ${state.week} preview`, 'gamestowatch')}${renderGamesToWatch(snapshot)}</div>`;
 
@@ -6923,6 +7984,17 @@ button{
     }[c]));
   }
 
+  // Defense-in-depth for any href/src built from an external API (ESPN news links/images):
+  // only ever emit an actual http(s) URL, never let a javascript:/data: scheme (or a malformed
+  // string) reach the DOM, regardless of what the upstream feed returns.
+  function safeUrl(u){
+    try{
+      const url = new URL(String(u), window.location.href);
+      if(url.protocol === 'http:' || url.protocol === 'https:') return url.href;
+    }catch(e){ /* fall through */ }
+    return '#';
+  }
+
   function setStatus(text, live){
     $('#statusText').textContent = text;
     $('#liveDot').classList.toggle('live', !!live);
@@ -6942,8 +8014,12 @@ button{
       setStatus('Updating…', false);
       await loadLiveData();
       renderSidebar();
+      updatePipButtons();
       renderMain();
       renderScoreboardStrip();
+      updateWinProbabilityHistory();
+      detectRoastMoments();
+      if(state.pipActive) drawPipFrame();
       stampRefreshTime();
       const teamsPlaying = state.liveTeams.size;
       setStatus(teamsPlaying ? `${teamsPlaying} team${teamsPlaying===1?'':'s'} playing` : 'No teams playing', teamsPlaying>0);
@@ -6987,6 +8063,7 @@ button{
     errEl.style.display = 'none';
     $('#connectBtn').textContent = 'Connecting…';
     $('#connectBtn').disabled = true;
+    if(state.pipActive) stopPip(); // switching leagues invalidates whatever was floating
     try{
       state.leagueId = leagueId;
       state.playFeed = [];
@@ -7009,9 +8086,12 @@ button{
       await rememberLeague(leagueId);
       await refresh(true);
       await backfillInjuriesFromPlayByPlay();
+      loadNotifyPrefs();
+      loadPipStyle();
       maybeShowMissedModal();
       ensureAnalysisFresh(false);
       ensureNewsFresh(false);
+      ensureGameOfWeekFresh().catch(()=>{});
       startPolling();
     }catch(e){
       console.error(e);
@@ -7040,6 +8120,31 @@ button{
     }
   });
   $('#refreshBtn').addEventListener('click', ()=>refresh(false));
+  $('#alertsToggleBtn').addEventListener('click', ()=>{
+    if(state.notifyPrefs.enabled) disableAlerts();
+    else enableAlerts();
+  });
+  $('#playsFilterMine').addEventListener('click', ()=>{
+    state.livePlaysFilter = 'mine';
+    $('#playsFilterMine').classList.add('active');
+    $('#playsFilterAll').classList.remove('active');
+    renderLivePlays();
+  });
+  $('#playsFilterAll').addEventListener('click', ()=>{
+    state.livePlaysFilter = 'all';
+    $('#playsFilterAll').classList.add('active');
+    $('#playsFilterMine').classList.remove('active');
+    renderLivePlays();
+  });
+  $('#pipLiveNowBtn').addEventListener('click', ()=>{
+    if(state.pipActive) stopPip();
+    else startPip();
+  });
+  $('#pipStyleSelect').addEventListener('change', (e)=>{
+    state.pipStyle = e.target.value;
+    savePipStyle();
+    if(state.pipActive && !state.pipFlashEvent) drawPipFrame();
+  });
   document.addEventListener('keydown', (e)=>{
     if(e.key === 'Escape'){
       const host = $('#missedModalHost');
