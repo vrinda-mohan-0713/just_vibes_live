@@ -3006,17 +3006,17 @@ button{
         const tdDelta = TD_FIELDS.reduce((sum,f)=> sum + Math.max(0, (cur[f]||0) - (old[f]||0)), 0);
         const tdCount = Math.round(tdDelta);
         for(let i=0;i<tdCount;i++){
-          batch.push({ type:'td', name, fantasyTeam: info.fantasyTeam, benched: !info.isStarter });
+          batch.push({ type:'td', name, fantasyTeam: info.fantasyTeam, benched: !info.isStarter, team: abbr });
         }
 
         if(p.position === 'QB'){
           const sackDelta = getSackCount(cur) - getSackCount(old);
           for(let i=0;i<Math.round(sackDelta);i++){
-            batch.push({ type:'sack', name, fantasyTeam: info.fantasyTeam, benched: !info.isStarter });
+            batch.push({ type:'sack', name, fantasyTeam: info.fantasyTeam, benched: !info.isStarter, team: abbr });
           }
           const intDelta = getIntCount(cur) - getIntCount(old);
           for(let i=0;i<Math.round(intDelta);i++){
-            batch.push({ type:'int', name, fantasyTeam: info.fantasyTeam, benched: !info.isStarter });
+            batch.push({ type:'int', name, fantasyTeam: info.fantasyTeam, benched: !info.isStarter, team: abbr });
           }
         }
       });
@@ -3040,16 +3040,16 @@ button{
 
         const tdCount = Math.round(TD_FIELDS.reduce((sum,f)=> sum + (cur[f]||0), 0));
         for(let i=0;i<tdCount;i++){
-          state.playFeed.push({ type:'td', name, fantasyTeam: info.fantasyTeam, benched: !info.isStarter, time:'Earlier today' });
+          state.playFeed.push({ type:'td', name, fantasyTeam: info.fantasyTeam, benched: !info.isStarter, team: abbr, time:'Earlier today', date: localDateKey() });
         }
         if(p.position === 'QB'){
           const sackCount = Math.round(getSackCount(cur));
           for(let i=0;i<sackCount;i++){
-            state.playFeed.push({ type:'sack', name, fantasyTeam: info.fantasyTeam, benched: !info.isStarter, time:'Earlier today' });
+            state.playFeed.push({ type:'sack', name, fantasyTeam: info.fantasyTeam, benched: !info.isStarter, team: abbr, time:'Earlier today', date: localDateKey() });
           }
           const intCount = Math.round(getIntCount(cur));
           for(let i=0;i<intCount;i++){
-            state.playFeed.push({ type:'int', name, fantasyTeam: info.fantasyTeam, benched: !info.isStarter, time:'Earlier today' });
+            state.playFeed.push({ type:'int', name, fantasyTeam: info.fantasyTeam, benched: !info.isStarter, team: abbr, time:'Earlier today', date: localDateKey() });
           }
         }
       });
@@ -3074,7 +3074,7 @@ button{
         const name = p.first_name ? `${p.first_name} ${p.last_name}` : (p.full_name || '');
         if(!name) return;
         const key = name.toLowerCase();
-        if(!map[key]) map[key] = { fantasyTeam };
+        if(!map[key]) map[key] = { fantasyTeam, team: normAbbr(p.team) };
       });
     });
     return map;
@@ -3119,6 +3119,7 @@ button{
               type:'injury',
               name: athleteName,
               fantasyTeam: info.fantasyTeam,
+              team: info.team,
               status: status || 'Injury update',
               detail
             });
@@ -3318,9 +3319,52 @@ button{
     fireBrowserNotification(ev);
   }
 
+  // Local (viewer's own timezone) calendar-day key, e.g. "2026-09-22" — used to tell a fresh
+  // Monday Night alert apart from Sunday's, since the Fantasy Alerts feed is otherwise scoped
+  // to the whole NFL week (Thu-Mon) and would otherwise keep piling up game-day after game-day.
+  function localDateKey(d){
+    d = d || new Date();
+    return `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`;
+  }
+  // An NFL team's game counts as "done" once ESPN reports it final. Teams with no game today
+  // at all (bye, or simply not in state.gamePeriodByTeam yet) are treated as done too, so an
+  // alert never gets stuck forever because of missing data rather than a still-live game.
+  function isTeamGameFinal(abbr){
+    if(!abbr) return true;
+    const g = state.gamePeriodByTeam && state.gamePeriodByTeam[abbr];
+    return !g || g.state === 'post';
+  }
+  // Drops Fantasy Alerts entries once the game(s) behind them have actually finished — not on
+  // a calendar-day timer, so a Sunday 1pm alert clears once that specific game goes final
+  // (even though it's still "today"), while a still-in-progress Sunday Night or Monday Night
+  // alert correctly stays put. Called after loading persisted events and again at the top of
+  // every live refresh, so a tab left open through a game ending self-cleans without a reload.
+  function pruneStaleFeedEntries(){
+    const before = state.playFeed.length;
+    state.playFeed = state.playFeed.filter(ev=>{
+      // Lead-flip roasts aren't tied to a single NFL team — they clear once nothing at all is
+      // still live (the day's whole slate is done), rather than per individual game.
+      if(ev.type === 'roast' && !ev.team) return (state.liveTeams && state.liveTeams.size > 0);
+      // A bench-vs-starter roast involves two players, possibly two different games — keep it
+      // until BOTH are final, since the "regret" isn't fully locked in until both are.
+      if(ev.type === 'roast' && ev.team2) return !(isTeamGameFinal(ev.team) && isTeamGameFinal(ev.team2));
+      // Everything else (td/sack/int/injury, or a roast we do have a team for) is tied to one
+      // specific player's game.
+      if(ev.team) return !isTeamGameFinal(ev.team);
+      // No team on record at all (entries saved before this fix existed) — fall back to same-day,
+      // so genuinely ancient leftovers still get swept out rather than lingering forever.
+      return ev.date === localDateKey();
+    });
+    if(state.playFeed.length !== before){
+      renderPlayFeed();
+      savePersistedEvents();
+    }
+  }
+
   function pushEvent(ev){
     const now = new Date();
     ev.time = `${String(now.getHours()).padStart(2,'0')}:${String(now.getMinutes()).padStart(2,'0')}`;
+    ev.date = localDateKey(now);
     state.playFeed.unshift(ev);
     if(state.playFeed.length > MAX_FANTASY_FEED) state.playFeed.length = MAX_FANTASY_FEED;
     renderPlayFeed();
@@ -3454,7 +3498,8 @@ button{
         map[key].push({
           firstInitial: first.charAt(0).toLowerCase(),
           fullName: (first ? `${first} ${last}` : last).trim(),
-          fantasyTeam
+          fantasyTeam,
+          team: normAbbr(p.team)
         });
       });
     });
@@ -3497,6 +3542,7 @@ button{
         type:'injury',
         name: info.fullName,
         fantasyTeam: info.fantasyTeam,
+        team: info.team,
         status: 'Injured on the play',
         detail: matchup ? `${matchup} · ${text}` : text
       });
@@ -3572,9 +3618,11 @@ button{
                 type:'injury',
                 name: info.fullName,
                 fantasyTeam: info.fantasyTeam,
+                team: info.team,
                 status: 'Injured on the play',
                 detail: matchup ? `${matchup} · ${text}` : text,
-                time: clockLabel
+                time: clockLabel,
+                date: localDateKey()
               });
             }
           });
@@ -3983,14 +4031,15 @@ button{
         const bucketStarters = starters.filter(pr=> positions.includes(pr.player.position));
         const bucketBench = bench.filter(pr=> positions.includes(pr.player.position));
         if(!bucketStarters.length || !bucketBench.length) return;
-        // Only compare against starters whose NFL game has actually kicked off — a starter
-        // showing 0.0 because their game hasn't started yet (Sunday starters during the
-        // Thursday night game, for instance) isn't "getting outscored," they just haven't had
-        // a chance to play.
+        // Only compare against starters whose NFL game has gone FINAL — not just started. A
+        // starter with 0.2 pts in the 1st quarter hasn't "lost" to the bench yet, they've just
+        // barely played; the whole rest of their game could still close the gap. Requiring
+        // 'post' makes this roast a settled, no-longer-changeable verdict instead of a
+        // premature mid-game guess that might look silly an hour later.
         const startersInPlay = bucketStarters.filter(pr=>{
           const abbr = normAbbr(pr.player.team);
           const g = abbr && state.gamePeriodByTeam && state.gamePeriodByTeam[abbr];
-          return g && g.state !== 'pre';
+          return g && g.state === 'post';
         });
         if(!startersInPlay.length) return;
         const worstStarter = startersInPlay.reduce((min,pr)=> pr.points < min.points ? pr : min, startersInPlay[0]);
@@ -4002,6 +4051,7 @@ button{
         savePersistedEvents();
         const ev = {
           type:'roast', name: fantasyTeam, fantasyTeam,
+          team: normAbbr(bestBench.player.team), team2: normAbbr(worstStarter.player.team),
           title: `Benched ${playerDisplayName(bestBench.player)} outscored starter ${playerDisplayName(worstStarter.player)}`,
           body: `${bestBench.points.toFixed(1)} pts on the bench vs ${worstStarter.points.toFixed(1)} pts starting — ${diff.toFixed(1)} pt gap.`
         };
@@ -4015,6 +4065,7 @@ button{
           // so far," instead of also flashing a duplicate overlay right after that modal closes.
           const now = new Date();
           ev.time = `${String(now.getHours()).padStart(2,'0')}:${String(now.getMinutes()).padStart(2,'0')}`;
+          ev.date = localDateKey(now);
           state.playFeed.unshift(ev);
           if(state.playFeed.length > MAX_FANTASY_FEED) state.playFeed.length = MAX_FANTASY_FEED;
         }
@@ -8019,6 +8070,7 @@ button{
   async function refresh(showLoading){
     try{
       setStatus('Updating…', false);
+      pruneStaleFeedEntries(); // catches a tab left open across midnight into a new game day
       await loadLiveData();
       renderSidebar();
       updatePipButtons();
@@ -8083,6 +8135,7 @@ button{
       state.lastPlayByGame = {};
       await loadLeagueStatic(leagueId);
       await loadPersistedEvents(); // restore today's TD/sack feed for this league+week, if any
+      pruneStaleFeedEntries(); // ...then immediately drop anything left over from a previous game day
       $('#mainContent').innerHTML = '<div class="loader"><div class="spin"></div>Loading player database…</div>';
       $('#bootLoader').style.display = 'none';
       $('#setupScreen').style.display = 'none';
