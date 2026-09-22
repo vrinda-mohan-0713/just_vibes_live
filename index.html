@@ -8070,8 +8070,8 @@ button{
   async function refresh(showLoading){
     try{
       setStatus('Updating…', false);
-      pruneStaleFeedEntries(); // catches a tab left open across midnight into a new game day
       await loadLiveData();
+      pruneStaleFeedEntries(); // now that state.gamePeriodByTeam is fresh, safe to check what's actually final
       renderSidebar();
       updatePipButtons();
       renderMain();
@@ -8135,7 +8135,10 @@ button{
       state.lastPlayByGame = {};
       await loadLeagueStatic(leagueId);
       await loadPersistedEvents(); // restore today's TD/sack feed for this league+week, if any
-      pruneStaleFeedEntries(); // ...then immediately drop anything left over from a previous game day
+      // Not pruned here — state.gamePeriodByTeam (which game finality checks depend on) isn't
+      // populated until loadLiveData() runs inside refresh(true) below. Pruning before that
+      // would treat every game as "no data yet" = final, wiping out anything still genuinely
+      // in progress (that was the actual bug: a still-live injury alert disappearing on load).
       $('#mainContent').innerHTML = '<div class="loader"><div class="spin"></div>Loading player database…</div>';
       $('#bootLoader').style.display = 'none';
       $('#setupScreen').style.display = 'none';
