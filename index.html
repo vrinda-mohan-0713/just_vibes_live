@@ -3337,6 +3337,8 @@ body{padding-left:env(safe-area-inset-left);padding-right:env(safe-area-inset-ri
 .wr-certrophy{width:min(38vw,190px);height:min(49vw,247px);filter:drop-shadow(0 0 30px rgba(255,210,80,.7));}
 .wr-certros.n2 .wr-certrophy{width:min(34vw,168px);height:min(44vw,218px);}
 .wr-certros.n3 .wr-certrophy{width:min(28vw,148px);height:min(36.4vw,192px);}
+.wr-cerdesc{font:600 clamp(11px,2.4vw,14px) var(--font-body);color:#fff;opacity:.82;max-width:min(30vw,200px);line-height:1.3;margin-top:4px;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden;text-shadow:0 2px 6px rgba(0,0,0,.6);}
+.wr-certros.n1 .wr-cerdesc{max-width:min(80vw,420px);}
 .wr-cerlabel{font:800 clamp(12px,2.8vw,17px) var(--font-body);color:#FFE27A;max-width:min(30vw,180px);line-height:1.15;margin-top:6px;text-shadow:0 2px 6px rgba(0,0,0,.6);}
 .wr-certrophy .tw-svg{width:100%;height:100%;}
 .wr-ceraward{font:900 clamp(26px,6.4vw,52px) var(--font-display);white-space:nowrap;padding:0 10px;box-sizing:border-box;text-shadow:0 0 24px rgba(255,200,80,.55);margin-top:6px;color:#FFE27A;opacity:0;transform:scale(1.6);transition:all .45s cubic-bezier(.2,1.4,.4,1);}
@@ -3370,6 +3372,35 @@ body{padding-left:env(safe-area-inset-left);padding-right:env(safe-area-inset-ri
 .wr-cvfull li span{flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
 .wr-cvfull li em{font-style:normal;font-weight:700;font-size:3.2cqw;flex:none;}
 .wr-cv.v1 .wr-cvbody,.wr-cv.v2 .wr-cvbody{gap:4cqw;}
+/* ---- Night game theme ---- */
+.wr-cv.ng{background:#0B1220 !important;}
+.wr-cv.ng .wr-cvart{background:linear-gradient(180deg,#04070d 0,#0d1830 60%,#0B1220 100%);}
+.wr-cv.ng .wr-cvart.a0{height:48.5%;} .wr-cv.ng .wr-cvart.a1{height:34%;} .wr-cv.ng .wr-cvart.a2{height:39%;}
+.wr-cv.ng .wr-cvart::after{background:linear-gradient(180deg,transparent 82%,#0B1220);z-index:4;}
+.wr-nglow{position:absolute;inset:0;background:radial-gradient(38% 30% at 12% 6%,rgba(255,255,255,.55),transparent 60%),radial-gradient(38% 30% at 88% 6%,rgba(255,255,255,.55),transparent 60%),radial-gradient(70% 45% at 50% 82%,var(--hue),transparent 70%);}
+.wr-nglights{position:absolute;top:2.6cqw;left:3.2cqw;right:3.2cqw;display:flex;justify-content:space-between;}
+.wr-nglights i{display:grid;grid-template-columns:repeat(5,1.85cqw);gap:1.05cqw;}
+.wr-nglights b{width:1.85cqw;height:1.85cqw;border-radius:50%;background:#fff;box-shadow:0 0 2cqw .8cqw rgba(220,245,255,.8);}
+.wr-nghelm{position:absolute;opacity:.5;filter:drop-shadow(0 0 7cqw rgba(0,206,184,.35));}
+.wr-nghelm svg{display:block;width:100%;height:auto;}
+.wr-ngpic{position:absolute;z-index:2;border-radius:2.6cqw;box-shadow:0 0 0 1.3cqw #fff,0 5cqw 8cqw rgba(0,0,0,.6);overflow:hidden;}
+.wr-ngpic.round{border-radius:50%;}
+.wr-ngpic > .wr-cvsq,.wr-ngpic > .wr-cvphoto{position:absolute !important;inset:0 !important;left:0 !important;top:0 !important;width:100% !important;height:100% !important;transform:none !important;border-radius:inherit;box-shadow:none !important;background:linear-gradient(160deg,#2c3854,#141b2b);}
+.wr-ngpic > .wr-cvphoto.emo{background:radial-gradient(circle at 40% 35%,#24304a,#0d1424);}
+.wr-ngpic > .wr-cvsq.def,.wr-ngpic > .wr-cvphoto.def{background:#fff;}
+.wr-ngmvp{position:absolute;z-index:3;font-weight:900;font-style:italic;font-family:var(--font-display);letter-spacing:-.02em;line-height:1;color:#00CEB8;-webkit-text-stroke:.5cqw #04211C;text-shadow:.8cqw .8cqw 0 #04211C,0 0 6cqw rgba(0,206,184,.6);transform:rotate(-8deg);}
+.wr-ngmvp small{display:block;font:900 italic 3.2cqw var(--font-body);letter-spacing:.14em;-webkit-text-stroke:0;color:#fff;text-shadow:0 .5cqw 1cqw #000;margin:.2cqw 0 0 1cqw;}
+.wr-ngslash{position:absolute;z-index:3;left:-8cqw;right:-8cqw;height:9cqw;background:#00CEB8;display:flex;align-items:center;padding-left:12cqw;font:900 italic 3.7cqw var(--font-body);letter-spacing:.1em;color:#04211C;white-space:nowrap;overflow:hidden;}
+.wr-cv.ng .wr-cvteam{color:#fff;}
+.wr-cv.ng .wr-cvlbl{color:#00CEB8;}
+.wr-cv.ng .wr-cvval,.wr-cv.ng .wr-cvbig{color:#fff;}
+.wr-cv.ng .wr-cvpers{color:#00CEB8;}
+.wr-cv.ng .wr-cvsub{color:#8FA3C0;}
+.wr-cv.ng .wr-cvfull li{color:#fff;}
+.wr-cv.ng .wr-cvfull li i{color:#00CEB8;}
+.wr-cv.ng .wr-cvfull li em{color:#8FA3C0;}
+.wr-cv.ng .wr-cvfoot span:last-child{color:#00CEB8;}
+.wr-cv.ng .wr-cvlogo{background:#00CEB8;}
 </style>
 </head>
 <body>
@@ -11667,7 +11698,7 @@ body{padding-left:env(safe-area-inset-left);padding-right:env(safe-area-inset-ri
             mv ? `<span><b>${esc(mv.name)}</b>team MVP</span>` : '',
             `<span><b>${cnt}</b>${cnt === 1 ? 'trophy' : 'trophies'} this season</span>`
           ].join('');
-          slides.push({ key: 'cer', cerTeam: n, manual: true, level: 3, bg: 'radial-gradient(circle at 50% 18%,#6b0d1a,#1a0306 72%)', html: `<div class="wr-carpet rolled"></div><div class="wr-beams"><i></i><i></i></div><div class="wr-kicker">Award ${i + 1} of ${presented.length} · now presenting</div><div class="wr-certeam">${esc(n)}</div><div class="wr-cerstats">${chips}</div><div class="wr-certros n${tros.length}">${tros.map((tro, j)=> `<div class="wr-certro"><div class="wr-certrophy">${trophySvg(tro)}</div>${labels ? `<div class="wr-cerlabel">${esc(list[j])}</div>` : ''}</div>`).join('')}</div>${big ? `<div class="wr-ceraward">${esc(big)}</div>` : ''}${e.note ? `<div class="wr-cernote">“${esc(e.note)}”</div>` : ''}<p class="wr-taphint">${i + 1 < presented.length ? 'Tap for the next award' : 'Tap to finish'}</p>`,
+          slides.push({ key: 'cer', cerTeam: n, manual: true, level: 3, bg: 'radial-gradient(circle at 50% 18%,#6b0d1a,#1a0306 72%)', html: `<div class="wr-carpet rolled"></div><div class="wr-beams"><i></i><i></i></div><div class="wr-kicker">Award ${i + 1} of ${presented.length} · now presenting</div><div class="wr-certeam">${esc(n)}</div><div class="wr-cerstats">${chips}</div><div class="wr-certros n${tros.length}">${tros.map((tro, j)=> `<div class="wr-certro"><div class="wr-certrophy">${trophySvg(tro)}</div>${labels ? `<div class="wr-cerlabel">${esc(list[j])}</div>` : ''}${tro.blurb ? `<div class="wr-cerdesc">${esc(wrOneLiner(tro.blurb))}</div>` : ''}</div>`).join('')}</div>${big ? `<div class="wr-ceraward">${esc(big)}</div>` : ''}${e.note ? `<div class="wr-cernote">“${esc(e.note)}”</div>` : ''}<p class="wr-taphint">${i + 1 < presented.length ? 'Tap for the next award' : 'Tap to finish'}</p>`,
             mount: st=>{
               if(i === 0) wrMusicRestart();
               wrSfx('crash');
@@ -11937,6 +11968,23 @@ body{padding-left:env(safe-area-inset-left);padding-right:env(safe-area-inset-ri
   const WR_ACCENTS = ['#F59B8B', '#A6A8F8', '#D4EF7B', '#7FE0D3', '#F7C873'];
   const WR_SWIRLS = [['#ff4d3d', '#22c55e', '#3b82f6', '#f59e0b'], ['#6366f1', '#a3e635', '#f472b6', '#22d3ee'], ['#22d3ee', '#ef4444', '#84cc16', '#8b5cf6'], ['#14b8a6', '#f97316', '#6366f1', '#eab308'], ['#f43f5e', '#06b6d4', '#facc15', '#7c3aed']];
   const WR_CARD_NAMES = ['Top Moments', 'Top Lists', 'Manager Self'];
+  // "Night game" card theme: Sleeper-style navy + teal, stadium lights, a faded helmet and a slanted teal banner.
+  const WR_NG = { navy: '#0B1220', teal: '#00CEB8', dim: '#8FA3C0', hue: ['rgba(0,206,184,.30)', 'rgba(70,140,255,.32)', 'rgba(150,110,255,.34)'] };
+  const WR_HELMET = `<svg viewBox="0 0 420 320" xmlns="http://www.w3.org/2000/svg"><defs><linearGradient id="wrhS" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3a4660"/><stop offset=".45" stop-color="#151c2c"/><stop offset="1" stop-color="#05080f"/></linearGradient><linearGradient id="wrhH" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".55"/><stop offset=".5" stop-color="#fff" stop-opacity="0"/></linearGradient></defs><path d="M40 200 C25 120 80 40 185 28 C280 18 350 70 362 150 L366 182 C366 196 356 204 344 204 L300 204 C286 204 278 214 280 228 L286 262 C288 276 278 286 264 286 L150 286 C110 286 70 266 54 240 C46 228 42 214 40 200 Z" fill="url(#wrhS)" stroke="#0a0f1a" stroke-width="3"/><path d="M150 34 C220 26 300 48 340 110 L328 116 C292 62 222 44 154 50 Z" fill="#00CEB8"/><path d="M80 110 C100 60 160 40 220 40 C170 56 120 90 100 140 Z" fill="url(#wrhH)"/><circle cx="190" cy="190" r="16" fill="#05080f" stroke="#2c3650" stroke-width="4"/><path d="M232 206 C252 206 266 220 266 240 L266 270 L222 270 C212 250 212 220 232 206 Z" fill="#0b1220" stroke="#2c3650" stroke-width="2"/><g fill="none" stroke="#c9d3e3" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"><path d="M344 176 C380 182 402 200 404 226 C406 258 390 284 360 292"/><path d="M296 210 L404 214"/><path d="M290 248 L400 252"/><path d="M340 178 L350 292"/><path d="M296 210 L300 286 L362 292"/></g></svg>`;
+  // Where things sit on each card, in % of card width (cqw); the download uses the same numbers × 10.8px.
+  const WR_NGPOS = [
+    { helm: { off: -21, y: 14.7, w: 95, flip: false }, pic: { x: 9, y: 24, s: 45, rot: -4, round: false }, mvp: { x: 44.7, y: 54, s: 12 }, slash: { y: 72, rot: -6 } },
+    { helm: { off: -23.7, y: 10.5, w: 95, flip: true }, pic: { x: 49.5, y: 10.5, s: 34.7, rot: 0, round: true }, mvp: { x: 26, y: 33, s: 10.5 }, slash: { y: 49, rot: 5 } },
+    { helm: { off: -18.4, y: 18.4, w: 95, flip: false }, pic: { x: 11.6, y: 13.7, s: 39.5, rot: 0, round: true }, mvp: null, slash: { y: 55.8, rot: -6 } }
+  ];
+  function wrNgBanner(c, v){
+    const X = wrCardStats(c);
+    const parts = v === 0 ? ['Top Moments', c.rec, X.bestVal !== '—' ? `${X.bestVal} best week` : '', c.count ? `${c.count} ${c.count === 1 ? 'trophy' : 'trophies'}` : '']
+      : v === 1 ? ['Top 5 players', 'Top 5 trophies', c.mvp ? `MVP ${c.mvp.name}` : '']
+      : [c.persona.replace(/^The /, ''), X.eff !== '—' ? `${X.eff} efficient` : '', X.moves !== '—' ? `${X.moves} moves` : ''];
+    const t = parts.filter(Boolean).join(' ★ ').toUpperCase() + ' ★ ';
+    return t + t + t;
+  }
   function wrCardSources(c){
     const m = c && c.mvp; if(!m) return [];
     if(m.def){ const ab = String(m.pid).toLowerCase(); return [`https://sleepercdn.com/images/team_logos/nfl/${encodeURIComponent(ab)}.png`, `https://a.espncdn.com/i/teamlogos/nfl/500/${encodeURIComponent(ab)}.png`]; }
@@ -11968,6 +12016,21 @@ body{padding-left:env(safe-area-inset-left);padding-right:env(safe-area-inset-ri
       bestSub: c.best ? `Week ${c.best.w} vs ${c.best.opp}` : ''
     };
   }
+  // First sentence (or clause) of an award description, cut at a word if it's still long.
+  function wrOneLiner(t){
+    let s = String(t || '').trim().split(/(?<=[.!?])\s+|\s+[—–]\s+|[;:]\s+/)[0].replace(/[.!?]+$/, '');
+    if(s.length > 100){ s = s.slice(0, 100); s = s.slice(0, s.lastIndexOf(' ')) + '…'; }
+    return s;
+  }
+  function wrNgArt(c, v, picHtml){
+    const P = WR_NGPOS[v], esc = escapeHtml, lights = `<i>${'<b></b>'.repeat(10)}</i>`;
+    const top = c.topPlayers && c.topPlayers[0];
+    const mvp = P.mvp && c.mvp ? `<div class="wr-ngmvp" style="left:${P.mvp.x}cqw;top:${P.mvp.y}cqw;font-size:${P.mvp.s}cqw">MVP<small>${top && top.pts !== '' ? `${esc(top.pts.toLocaleString('en-US'))} PTS` : esc(c.mvp.name)}</small></div>` : '';
+    return `<div class="wr-cvart a${v}"><div class="wr-nglow"></div><div class="wr-nglights">${lights}${lights}</div>
+      <div class="wr-nghelm" style="${P.helm.flip ? 'left' : 'right'}:${P.helm.off}cqw;top:${P.helm.y}cqw;width:${P.helm.w}cqw${P.helm.flip ? ';transform:scaleX(-1)' : ''}">${WR_HELMET}</div>
+      <div class="wr-ngpic${P.pic.round ? ' round' : ''}" style="left:${P.pic.x}cqw;top:${P.pic.y}cqw;width:${P.pic.s}cqw;height:${P.pic.s}cqw;transform:rotate(${P.pic.rot}deg)">${picHtml}</div>
+      ${mvp}<div class="wr-ngslash" style="top:${P.slash.y}cqw;transform:rotate(${P.slash.rot}deg)">${esc(wrNgBanner(c, v))}</div></div>`;
+  }
   function wrCardHtml(c, v){
     const esc = escapeHtml, srcs = wrCardSources(c), k = (c.ai + v) % WR_SWIRLS.length, sw = WR_SWIRLS[k], acc = WR_ACCENTS[k], X = wrCardStats(c);
     const img = srcs.length ? `<img alt="" src="${esc(srcs[0])}" data-srcs="${esc(JSON.stringify(srcs))}">` : '';
@@ -11976,7 +12039,7 @@ body{padding-left:env(safe-area-inset-left);padding-right:env(safe-area-inset-ri
     const top = c.topPlayers && c.topPlayers[0];
     let art = '', body = '';
     if(v === 0){
-      art = `<div class="wr-cvart a0"><div class="wr-cvswirl"></div><div class="wr-cvgrain"></div><div class="wr-cvsq${c.mvp && c.mvp.def ? ' def' : ''}"><span>${init}</span>${img}</div></div>`;
+      art = wrNgArt(c, v, `<div class="wr-cvsq${c.mvp && c.mvp.def ? ' def' : ''}"><span>${init}</span>${img}</div>`);
       body = `<div class="wr-cvteam">${esc(c.name)}</div>
         <div class="wr-cvgrid">
           <div><span class="wr-cvlbl">Top Player</span><b class="wr-cvval">${esc(top ? top.name : '—')}</b><span class="wr-cvsub">${top ? `${top.pts.toLocaleString('en-US')} pts · team MVP` : ''}</span></div>
@@ -11985,12 +12048,12 @@ body{padding-left:env(safe-area-inset-left);padding-right:env(safe-area-inset-ri
           <div><span class="wr-cvlbl">Record</span><b class="wr-cvbig">${esc(c.rec || '—')}</b><span class="wr-cvsub">${esc(c.rank)}</span></div>
         </div>`;
     }else if(v === 1){
-      art = `<div class="wr-cvart a1"><div class="wr-cvswirl"></div><div class="wr-cvgrain"></div><div class="wr-cvphoto sm${c.mvp && c.mvp.def ? ' def' : ''}"><span>${init}</span>${img}</div></div>`;
+      art = wrNgArt(c, v, `<div class="wr-cvphoto sm${c.mvp && c.mvp.def ? ' def' : ''}"><span>${init}</span>${img}</div>`);
       body = `<div class="wr-cvteam">${esc(c.name)}</div>
         <div><span class="wr-cvlbl">Top Players</span><ol class="wr-cvfull">${(c.topPlayers.length ? c.topPlayers : [{ name: '—', pts: '' }]).map((p, i)=> `<li><i>${i + 1}</i><span>${esc(p.name)}</span><em>${p.pts !== '' ? p.pts.toLocaleString('en-US') : ''}</em></li>`).join('')}</ol></div>
         <div><span class="wr-cvlbl">Trophy Case</span><ol class="wr-cvfull">${(c.topTrophies.length ? c.topTrophies : ['—']).map((t, i)=> `<li><i>${i + 1}</i><span>${esc(t)}</span></li>`).join('')}</ol></div>`;
     }else{
-      art = `<div class="wr-cvart a2"><div class="wr-cvswirl"></div><div class="wr-cvgrain"></div><div class="wr-cvphoto emo"><span>${esc(c.topIcon || '🏆')}</span></div></div>`;
+      art = wrNgArt(c, v, `<div class="wr-cvphoto emo"><span>${esc(c.topIcon || '🏆')}</span></div>`);
       body = `<div class="wr-cvteam">${esc(c.name)}</div>
         <div><span class="wr-cvlbl">Manager Personality</span><b class="wr-cvpers">${esc(c.persona.replace(/^The /, ''))}</b></div>
         <div class="wr-cvgrid">
@@ -12000,7 +12063,7 @@ body{padding-left:env(safe-area-inset-left);padding-right:env(safe-area-inset-ri
           <div><span class="wr-cvlbl">All-Play</span><b class="wr-cvbig">${esc(X.ap)}</b><span class="wr-cvsub">wins vs every team, every week</span></div>
         </div>`;
     }
-    return `<div class="wr-cv v${v}" style="--acc:${acc};--s1:${sw[0]};--s2:${sw[1]};--s3:${sw[2]};--s4:${sw[3]}" role="img" aria-label="${esc(c.name)} ${WR_CARD_NAMES[v]} card">${art}<div class="wr-cvbody">${body}${foot}</div></div>`;
+    return `<div class="wr-cv ng v${v}" style="--acc:${WR_NG.teal};--hue:${WR_NG.hue[v]}" role="img" aria-label="${esc(c.name)} ${WR_CARD_NAMES[v]} card">${art}<div class="wr-cvbody">${body}${foot}</div></div>`;
   }
   function openWrappedCard(name){
     const c = WRAP.cards && WRAP.cards[name], host = document.getElementById('wrappedHost');
@@ -12044,7 +12107,7 @@ body{padding-left:env(safe-area-inset-left);padding-right:env(safe-area-inset-ri
     const btn = host && host.querySelector('[data-wr-cvdl]'), note = host && host.querySelector('.wr-cvnote');
     if(btn){ btn.textContent = 'Making image…'; btn.disabled = true; }
     try{
-      const W = 1080, H = 1920, ART = [880, 640, 760][v], cv = document.createElement('canvas'); cv.width = W; cv.height = H;
+      const W = 1080, H = 1920, ART = [931, 653, 749][v], cv = document.createElement('canvas'); cv.width = W; cv.height = H;
       const g = cv.getContext('2d');
       const cs = getComputedStyle(document.body);
       const disp = (cs.getPropertyValue('--font-display') || '').trim() || 'system-ui, sans-serif';
@@ -12059,39 +12122,71 @@ body{padding-left:env(safe-area-inset-left);padding-right:env(safe-area-inset-ri
         const out = lines.slice(0, maxLines); if(lines.length > maxLines) out[maxLines - 1] = ell(out[maxLines - 1] + ' ' + lines.slice(maxLines).join(' '), maxW);
         out.forEach((l, i)=> g.fillText(l, x, y + i * lh)); return out.length;
       };
-      const k = (c.ai + v) % WR_SWIRLS.length, acc = WR_ACCENTS[k], sw = WR_SWIRLS[k], X = wrCardStats(c);
-      g.fillStyle = '#1c1c1e'; g.fillRect(0, 0, W, H);
-      // swirl artwork
+      const acc = WR_NG.teal, X = wrCardStats(c), P = WR_NGPOS[v], U = W / 100, NAVY = WR_NG.navy;
+      g.fillStyle = NAVY; g.fillRect(0, 0, W, H);
+      // sky, stadium glow and the light banks
       g.save(); g.beginPath(); g.rect(0, 0, W, ART); g.clip();
-      g.fillStyle = '#121214'; g.fillRect(0, 0, W, ART);
-      try{ g.filter = 'blur(16px)'; }catch(e){}
-      g.globalCompositeOperation = 'screen';
-      [[W * .15, ART * .2, sw[0]], [W * .9, ART * .3, sw[1]], [W * .5, ART * .95, sw[2]], [W * .05, ART * .85, sw[3]], [W * .75, ART * .75, sw[0]]].forEach(([x, y, col], i)=>{
-        for(let q = 0; q < 4; q++){ g.strokeStyle = col; g.globalAlpha = .9 - q * .15; g.lineWidth = 64 - q * 10; g.beginPath(); g.ellipse(x, y, 160 + q * 110 + i * 20, 110 + q * 80, (i * .7) % Math.PI, 0, Math.PI * 2); g.stroke(); }
-      });
-      g.globalAlpha = 1; g.globalCompositeOperation = 'source-over'; try{ g.filter = 'none'; }catch(e){}
-      const fade = g.createLinearGradient(0, ART * .55, 0, ART); fade.addColorStop(0, 'rgba(28,28,30,0)'); fade.addColorStop(1, '#1c1c1e');
-      g.fillStyle = fade; g.fillRect(0, 0, W, ART);
+      { const sky = g.createLinearGradient(0, 0, 0, ART); sky.addColorStop(0, '#04070d'); sky.addColorStop(.6, '#0d1830'); sky.addColorStop(1, NAVY); g.fillStyle = sky; g.fillRect(0, 0, W, ART); }
+      const blob2 = (x, y, rx, ry, col)=>{ g.save(); g.translate(x, y); g.scale(1, ry / rx); const gr = g.createRadialGradient(0, 0, 0, 0, 0, rx); gr.addColorStop(0, col); gr.addColorStop(1, 'rgba(0,0,0,0)'); g.fillStyle = gr; g.beginPath(); g.arc(0, 0, rx, 0, Math.PI * 2); g.fill(); g.restore(); };
+      blob2(W * .12, ART * .06, W * .38, ART * .3, 'rgba(255,255,255,.55)'); blob2(W * .88, ART * .06, W * .38, ART * .3, 'rgba(255,255,255,.55)');
+      blob2(W * .5, ART * .82, W * .7, ART * .45, WR_NG.hue[v]);
+      // helmet (drawn from the same SVG)
+      try{
+        const hi = await wrLoadImg('data:image/svg+xml;charset=utf-8,' + encodeURIComponent(WR_HELMET), false);
+        if(hi){ const hw = P.helm.w * U, hh = hw * 320 / 420, hx = P.helm.flip ? P.helm.off * U : W - P.helm.off * U - hw, hy = P.helm.y * U;
+          g.save(); g.globalAlpha = .5; g.shadowColor = 'rgba(0,206,184,.35)'; g.shadowBlur = 60;
+          if(P.helm.flip){ g.translate(hx + hw, hy); g.scale(-1, 1); g.drawImage(hi, 0, 0, hw, hh); } else g.drawImage(hi, hx, hy, hw, hh);
+          g.restore(); }
+      }catch(e){}
+      g.save(); g.shadowColor = 'rgba(220,245,255,.9)'; g.shadowBlur = 22; g.fillStyle = '#fff';
+      [3.2 * U, W - 3.2 * U - (5 * 1.85 + 4 * 1.05) * U].forEach(x0=>{ for(let r = 0; r < 2; r++) for(let q = 0; q < 5; q++){ g.beginPath(); g.arc(x0 + (q * 2.9 + .925) * U, 2.6 * U + (r * 2.9 + .925) * U, .925 * U, 0, Math.PI * 2); g.fill(); } });
       g.restore();
-      const tile = document.createElement('canvas'); tile.width = tile.height = 160;
-      const tg = tile.getContext('2d'), id = tg.createImageData(160, 160);
-      for(let i = 0; i < id.data.length; i += 4){ const n = Math.random() * 255; id.data[i] = id.data[i + 1] = id.data[i + 2] = n; id.data[i + 3] = 26; }
-      tg.putImageData(id, 0, 0); g.fillStyle = g.createPattern(tile, 'repeat'); g.fillRect(0, 0, W, H);
-      // the picture: square photo, circle photo, or the top trophy
+      g.restore();
+      // the picture: tilted square photo, circle photo, or the top trophy in a circle
       const srcs = wrCardSources(c);
       const photo = (v < 2 && srcs.length) ? await wrFirstImg(srcs, true) : null;
       const drawPhoto = (x, y, w, h)=>{
+        const bg = g.createLinearGradient(x, y, x + w, y + h); bg.addColorStop(0, '#2c3854'); bg.addColorStop(1, '#141b2b'); g.fillStyle = bg; g.fillRect(x, y, w, h);
         if(photo){
           if(c.mvp && c.mvp.def){ g.fillStyle = '#fff'; g.fillRect(x, y, w, h); const s = Math.min(.65 * w / photo.width, .65 * h / photo.height); g.drawImage(photo, x + (w - photo.width * s) / 2, y + (h - photo.height * s) / 2, photo.width * s, photo.height * s); }
           else { const s = Math.max(w / photo.width, h / photo.height); const iw = photo.width * s, ih = photo.height * s; g.drawImage(photo, x + (w - iw) / 2, y - (ih - h) * .12, iw, ih); }
-        }else if(c.mvp){ g.fillStyle = '#2a2a30'; g.fillRect(x, y, w, h); g.fillStyle = 'rgba(255,255,255,.75)'; g.font = fnt(900, Math.round(w * .38), disp); g.textAlign = 'center'; g.textBaseline = 'middle'; g.fillText(c.mvp.init, x + w / 2, y + h / 2 + 6); g.textBaseline = 'alphabetic'; }
+        }else if(c.mvp){ g.fillStyle = 'rgba(255,255,255,.75)'; g.font = fnt(900, Math.round(w * .38), disp); g.textAlign = 'center'; g.textBaseline = 'middle'; g.fillText(c.mvp.init, x + w / 2, y + h / 2 + 6); g.textBaseline = 'alphabetic'; }
       };
-      g.save(); g.shadowColor = 'rgba(0,0,0,.5)'; g.shadowBlur = 40;
-      if(v === 0){ g.fillStyle = '#2a2a30'; g.fillRect(310, 150, 460, 460); g.shadowBlur = 0; g.beginPath(); g.rect(310, 150, 460, 460); g.clip(); drawPhoto(310, 150, 460, 460); }
-      else { const cx = W / 2, cy = v === 1 ? 300 : 360, r = v === 1 ? 200 : 230; g.beginPath(); g.arc(cx, cy, r, 0, Math.PI * 2); g.fillStyle = '#2a2a30'; g.fill(); g.shadowBlur = 0; g.clip();
-        if(v === 1) drawPhoto(cx - r, cy - r, 2 * r, 2 * r);
-        else { g.fillStyle = '#26262c'; g.fillRect(cx - r, cy - r, 2 * r, 2 * r); g.font = `${Math.round(r * 1.05)}px ${body}`; g.textAlign = 'center'; g.textBaseline = 'middle'; g.fillText(c.topIcon || '🏆', cx, cy + 10); g.textBaseline = 'alphabetic'; } }
-      g.restore();
+      {
+        const s = P.pic.s * U, cx = P.pic.x * U + s / 2, cy = P.pic.y * U + s / 2, rr = P.pic.round ? s / 2 : 2.6 * U;
+        const shape = (inset)=>{ g.beginPath(); if(P.pic.round) g.arc(0, 0, s / 2 + inset, 0, Math.PI * 2); else g.roundRect(-s / 2 - inset, -s / 2 - inset, s + 2 * inset, s + 2 * inset, rr + inset); };
+        g.save(); g.translate(cx, cy); g.rotate(P.pic.rot * Math.PI / 180);
+        g.shadowColor = 'rgba(0,0,0,.6)'; g.shadowBlur = 60; g.shadowOffsetY = 30; g.fillStyle = '#fff'; shape(1.3 * U); g.fill();
+        g.shadowColor = 'transparent'; shape(0); g.clip();
+        if(v < 2) drawPhoto(-s / 2, -s / 2, s, s);
+        else { const bg = g.createRadialGradient(-s * .1, -s * .15, 0, 0, 0, s * .6); bg.addColorStop(0, '#24304a'); bg.addColorStop(1, '#0d1424'); g.fillStyle = bg; g.fillRect(-s / 2, -s / 2, s, s); g.font = `${Math.round(s * .56)}px ${body}`; g.textAlign = 'center'; g.textBaseline = 'middle'; g.fillText(c.topIcon || '🏆', 0, 8); g.textBaseline = 'alphabetic'; }
+        g.restore();
+      }
+      // MVP tag overlapping the photo
+      if(P.mvp && c.mvp){
+        const top0 = c.topPlayers && c.topPlayers[0], fs = P.mvp.s * U;
+        g.save(); g.translate(P.mvp.x * U, P.mvp.y * U); g.rotate(-8 * Math.PI / 180); g.textAlign = 'left'; g.textBaseline = 'top';
+        g.font = `italic 900 ${Math.round(fs)}px ${disp}`;
+        g.fillStyle = '#04211C'; g.fillText('MVP', .8 * U, .8 * U);
+        g.lineWidth = U; g.strokeStyle = '#04211C'; g.lineJoin = 'round'; g.strokeText('MVP', 0, 0);
+        g.shadowColor = 'rgba(0,206,184,.6)'; g.shadowBlur = 40; g.fillStyle = acc; g.fillText('MVP', 0, 0);
+        g.shadowColor = '#000'; g.shadowBlur = 10; g.fillStyle = '#fff'; g.font = `italic 900 ${Math.round(3.2 * U)}px ${body}`;
+        const sm = top0 && top0.pts !== '' ? `${top0.pts.toLocaleString('en-US')} PTS` : c.mvp.name;
+        try{ g.letterSpacing = '4px'; }catch(e){}
+        g.fillText(sm, U, fs * 1.02); try{ g.letterSpacing = '0px'; }catch(e){}
+        g.restore();
+      }
+      // slanted teal banner
+      {
+        g.save(); g.beginPath(); g.rect(0, 0, W, ART); g.clip();
+        g.translate(W / 2, P.slash.y * U + 4.5 * U); g.rotate(P.slash.rot * Math.PI / 180);
+        g.fillStyle = acc; g.fillRect(-W * .62, -4.5 * U, W * 1.24, 9 * U);
+        g.fillStyle = '#04211C'; g.font = `italic 900 ${Math.round(3.7 * U)}px ${body}`; g.textAlign = 'left'; g.textBaseline = 'middle';
+        try{ g.letterSpacing = '4px'; }catch(e){}
+        g.fillText(wrNgBanner(c, v), -W / 2 + 4 * U, 2); try{ g.letterSpacing = '0px'; }catch(e){}
+        g.restore();
+      }
+      { const fade = g.createLinearGradient(0, ART * .82, 0, ART); fade.addColorStop(0, 'rgba(11,18,32,0)'); fade.addColorStop(1, NAVY); g.fillStyle = fade; g.fillRect(0, ART * .82, W, ART * .18 + 1); }
       // body
       g.textAlign = 'left';
       const L = 80, R = 570, CW = 430;
@@ -12100,9 +12195,10 @@ body{padding-left:env(safe-area-inset-left);padding-right:env(safe-area-inset-ri
       const cell = (x, y, label, val, sub, big)=>{
         g.fillStyle = acc; g.font = fnt(500, 32, body); g.fillText(label, x, y);
         let yy = y + (big ? 86 : 66);
+        g.fillStyle = '#fff';
         if(big){ g.font = fnt(900, 84, disp); g.fillText(ell(val, CW), x, yy); yy += 46; }
         else { g.font = fnt(900, 48, disp); const n = wrapTxt(val, x, yy, CW, 54, 2); yy += (n - 1) * 54 + 44; }
-        g.font = fnt(600, 28, body); g.fillText(ell(sub || '', CW), x, yy);
+        g.fillStyle = WR_NG.dim; g.font = fnt(600, 28, body); g.fillText(ell(sub || '', CW), x, yy);
       };
       if(v === 0){
         const top = c.topPlayers && c.topPlayers[0];
@@ -12114,19 +12210,19 @@ body{padding-left:env(safe-area-inset-left);padding-right:env(safe-area-inset-ri
         let y = teamY + 100;
         g.fillStyle = acc; g.font = fnt(500, 32, body); g.fillText('Top Players', L, y); y += 70;
         (c.topPlayers.length ? c.topPlayers : [{ name: '—', pts: '' }]).slice(0, 5).forEach((p, i)=>{
-          g.font = fnt(800, 44, body); g.textAlign = 'left'; g.fillText(String(i + 1), L, y);
-          g.fillText(ell(p.name, W - 2 * L - 220), L + 50, y);
-          g.textAlign = 'right'; g.font = fnt(700, 36, body); g.fillText(p.pts !== '' ? `${p.pts.toLocaleString('en-US')} pts` : '', W - L, y); g.textAlign = 'left';
+          g.font = fnt(800, 44, body); g.textAlign = 'left'; g.fillStyle = acc; g.fillText(String(i + 1), L, y);
+          g.fillStyle = '#fff'; g.fillText(ell(p.name, W - 2 * L - 220), L + 50, y);
+          g.textAlign = 'right'; g.fillStyle = WR_NG.dim; g.font = fnt(700, 36, body); g.fillText(p.pts !== '' ? `${p.pts.toLocaleString('en-US')} pts` : '', W - L, y); g.textAlign = 'left';
           y += 62;
         });
-        y += 50; g.font = fnt(500, 32, body); g.fillText('Trophy Case', L, y); y += 70;
+        y += 50; g.fillStyle = acc; g.font = fnt(500, 32, body); g.fillText('Trophy Case', L, y); y += 70;
         (c.topTrophies.length ? c.topTrophies : ['—']).slice(0, 5).forEach((t, i)=>{
-          g.font = fnt(800, 44, body); g.fillText(String(i + 1), L, y);
-          fit(t, 800, 44, body, W - 2 * L - 50); g.fillText(ell(t, W - 2 * L - 50), L + 50, y); y += 62;
+          g.fillStyle = acc; g.font = fnt(800, 44, body); g.fillText(String(i + 1), L, y);
+          g.fillStyle = '#fff'; fit(t, 800, 44, body, W - 2 * L - 50); g.fillText(ell(t, W - 2 * L - 50), L + 50, y); y += 62;
         });
       }else{
         g.fillStyle = acc; g.font = fnt(500, 32, body); g.fillText('Manager Personality', L, teamY + 100);
-        g.font = fnt(900, 72, disp); wrapTxt(c.persona.replace(/^The /, ''), L, teamY + 180, W - 2 * L, 78, 2);
+        g.fillStyle = acc; g.font = fnt(900, 72, disp); wrapTxt(c.persona.replace(/^The /, ''), L, teamY + 180, W - 2 * L, 78, 2);
         cell(L, teamY + 380, 'Lineup Efficiency', X.eff, 'of their best possible points', true);
         cell(R, teamY + 380, 'Luck', X.luck, X.luckSub, true);
         cell(L, teamY + 640, 'Moves Made', X.moves, 'trades, claims and adds', true);
