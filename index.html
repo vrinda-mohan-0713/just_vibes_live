@@ -2448,6 +2448,508 @@ body{padding-left:env(safe-area-inset-left);padding-right:env(safe-area-inset-ri
 @media (prefers-reduced-motion: reduce){ .wr-slide,.wr-slide > *,.wr-shell::before,.wr-shell::after,.wr-launch{animation:none !important;} }
 @media (max-width:600px){ .wr-stats{gap:18px 10px;} .wr-stats span{font-size:12.5px;} .wr-pick-title{font-size:16px;} }
 .wr-shell.final .wr-tap{display:none;}
+
+/* ---------- Wrapped v2 animations ---------- */
+.wr-pop{animation:wrPop .8s cubic-bezier(.2,1.4,.4,1) both !important;}
+@keyframes wrPop{0%{opacity:0;transform:scale(.6) rotate(-3deg);}60%{opacity:1;transform:scale(1.06) rotate(1deg);}100%{transform:none;}}
+.wr-spin{animation:wrSpin 1.1s cubic-bezier(.2,.9,.3,1) both !important;}
+@keyframes wrSpin{0%{opacity:0;transform:perspective(600px) rotateY(-120deg) scale(.6);}100%{opacity:1;transform:none;}}
+.wr-blurb{font-size:clamp(14px,3.2vw,17px);opacity:.88;max-width:560px;margin:6px auto 4px;line-height:1.4;}
+.wr-late{opacity:0;transform:translateY(16px);transition:opacity .6s ease,transform .6s ease;animation:none !important;}
+.wr-late.in{opacity:1;transform:none;}
+.wr-confetti{position:absolute;inset:0;pointer-events:none;overflow:hidden;z-index:1;}
+.wr-confetti i{position:absolute;top:-12px;width:9px;height:14px;border-radius:2px;animation:wrFall linear forwards;}
+@keyframes wrFall{0%{transform:translate(0,0) rotate(0);opacity:1;}100%{transform:translate(var(--dx),105vh) rotate(var(--rot));opacity:.9;}}
+/* juggernaut */
+.wr-jstage{position:relative;height:min(46vh,340px);max-width:640px;margin:14px auto 10px;}
+.wr-jstage.shake{animation:wrShake .5s ease;}
+@keyframes wrShake{0%,100%{transform:none;}20%{transform:translate(-8px,3px);}40%{transform:translate(7px,-4px);}60%{transform:translate(-5px,2px);}80%{transform:translate(4px,-1px);}}
+.wr-jbars{position:absolute;inset:0;display:flex;align-items:flex-end;gap:6px;}
+.wr-jbar{flex:1;height:100%;display:flex;flex-direction:column;justify-content:flex-end;align-items:center;min-width:0;}
+.wr-jbar i{display:block;width:100%;border-radius:8px 8px 2px 2px;background:rgba(255,255,255,.4);transition:height 1s cubic-bezier(.2,.8,.2,1),transform .35s ease;transform-origin:bottom;}
+.wr-jbar.hero i{background:linear-gradient(180deg,#FFE27A,#D4A537);box-shadow:0 0 30px rgba(255,226,122,.7);}
+.wr-jbar.crushed i{background:rgba(255,255,255,.22);}
+.wr-jval{font:800 12px var(--font-mono);margin-bottom:4px;opacity:.9;}
+.wr-jname{font-size:11px;font-weight:700;margin-top:6px;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;opacity:.9;}
+.wr-jdino{position:absolute;left:60%;bottom:22px;font-size:min(22vw,150px);line-height:1;transform:translateX(-50%) translateY(-90vh);opacity:0;z-index:2;filter:drop-shadow(0 18px 20px rgba(0,0,0,.45));}
+.wr-jdino.drop{animation:wrStomp .6s cubic-bezier(.5,0,.75,0) forwards;}
+@keyframes wrStomp{0%{opacity:1;transform:translateX(-50%) translateY(-90vh);}85%{transform:translateX(-50%) translateY(0) scale(1.08,.9);}100%{opacity:1;transform:translateX(-50%) translateY(0);}}
+/* passport map */
+.wr-map{position:relative;width:min(92vw,560px);margin:6px auto 12px;}
+.wr-map-svg{width:100%;height:auto;display:block;}
+.wr-route{stroke-dashoffset:200;animation:wrDash 2.4s linear infinite;}
+@keyframes wrDash{to{stroke-dashoffset:0;}}
+.wr-plane{position:absolute;left:0;top:0;font-size:28px;margin:-16px 0 0 -16px;will-change:transform;}
+/* conferences */
+.wr-versus{display:flex;align-items:stretch;justify-content:center;gap:14px;margin:12px 0;}
+.wr-conf{flex:1;max-width:300px;border-radius:18px;padding:18px 14px;background:rgba(0,0,0,.22);}
+.wr-conf-afc{animation:wrFromL .8s cubic-bezier(.2,.9,.3,1) both;border-top:6px solid #D50A0A;}
+.wr-conf-nfc{animation:wrFromR .8s cubic-bezier(.2,.9,.3,1) both;border-top:6px solid #013369;}
+@keyframes wrFromL{from{opacity:0;transform:translateX(-80px);}to{opacity:1;transform:none;}}
+@keyframes wrFromR{from{opacity:0;transform:translateX(80px);}to{opacity:1;transform:none;}}
+.wr-conf-badge{display:inline-block;font:900 24px var(--font-display);padding:6px 16px;border-radius:10px;background:#fff;color:#111;margin-bottom:12px;}
+.wr-conf-afc .wr-conf-badge{color:#D50A0A;} .wr-conf-nfc .wr-conf-badge{color:#013369;}
+.wr-conf-team{font-family:var(--font-display);font-weight:800;font-size:clamp(22px,5vw,36px);line-height:1.05;}
+.wr-conf-pts{font:800 18px var(--font-mono);margin-top:6px;}
+.wr-conf-detail{font-size:13px;opacity:.85;margin-top:4px;}
+.wr-vs{align-self:center;font:900 clamp(22px,5vw,36px) var(--font-display);animation:wrPop .7s .5s cubic-bezier(.2,1.4,.4,1) both;}
+.wr-divs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin-top:10px;}
+.wr-div{background:rgba(0,0,0,.22);border-radius:12px;padding:12px 8px;display:flex;flex-direction:column;gap:3px;animation:wrFlipIn .6s cubic-bezier(.2,.9,.3,1) both;}
+@keyframes wrFlipIn{from{opacity:0;transform:perspective(500px) rotateX(-80deg);}to{opacity:1;transform:none;}}
+.wr-div span{font:800 11px var(--font-body);letter-spacing:.08em;text-transform:uppercase;opacity:.8;}
+.wr-div b{font-size:15px;overflow-wrap:anywhere;}
+.wr-div em{font-style:normal;font:700 12px var(--font-mono);opacity:.85;}
+/* standings reorder */
+.wr-rlabel{display:flex;gap:10px;justify-content:center;align-items:center;margin:10px 0 8px;font:800 12px var(--font-body);letter-spacing:.08em;text-transform:uppercase;}
+.wr-rlabel span{opacity:.5;transition:opacity .4s;} .wr-rlabel span.on{opacity:1;}
+.wr-rank{position:relative;max-width:460px;margin:0 auto 12px;}
+.wr-rrow{position:absolute;left:0;right:0;height:30px;display:flex;align-items:center;gap:10px;padding:0 12px;border-radius:8px;background:rgba(0,0,0,.2);transition:top 1.2s cubic-bezier(.6,0,.2,1);text-align:left;}
+.wr-rrow.hero{background:rgba(255,226,122,.28);box-shadow:0 0 0 2px rgba(255,226,122,.6);}
+.wr-rpos{width:20px;font:800 13px var(--font-mono);opacity:.8;}
+.wr-rname{flex:1;font-weight:800;font-size:14px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;}
+.wr-rstat{font:700 12px var(--font-mono);opacity:.9;}
+.wr-rmove{width:34px;text-align:right;font:800 12px var(--font-mono);}
+.wr-rmove.up{color:#9CFFB0;} .wr-rmove.down{color:#FFB3B3;} .wr-rmove.same{opacity:.5;}
+/* guillotine */
+.wr-guil{display:flex;flex-direction:column;gap:6px;max-width:420px;margin:12px auto 0;}
+.wr-grow{display:flex;justify-content:space-between;align-items:center;padding:8px 14px;border-radius:10px;background:rgba(0,0,0,.22);transition:all .45s ease;position:relative;overflow:hidden;}
+.wr-gname{font-weight:800;}
+.wr-gwk{font:700 12px var(--font-mono);opacity:0;transition:opacity .3s;}
+.wr-grow.cut{opacity:.35;transform:translateX(-6px) scale(.97);text-decoration:line-through;}
+.wr-grow.cut .wr-gwk{opacity:.9;}
+.wr-grow.cut::after{content:'🪓';position:absolute;right:8px;top:50%;transform:translateY(-50%);animation:wrChop .35s ease;}
+@keyframes wrChop{from{transform:translateY(-140%) rotate(-50deg);}to{transform:translateY(-50%) rotate(0);}}
+.wr-grow.alive{background:rgba(255,226,122,.35);box-shadow:0 0 24px rgba(255,226,122,.5);transform:scale(1.04);}
+.wr-grow.alive .wr-gwk{opacity:1;}
+/* team reel */
+.wr-record{font:800 clamp(15px,3.4vw,20px) var(--font-body);opacity:.92;margin-bottom:14px;}
+.wr-tstats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin:0 auto 16px;max-width:600px;}
+.wr-tstats div{display:flex;flex-direction:column;align-items:center;background:rgba(0,0,0,.18);border-radius:12px;padding:10px 4px;}
+.wr-tstats b{font-family:var(--font-display);font-size:clamp(22px,5vw,36px);}
+.wr-tstats span{font-size:12px;font-weight:700;opacity:.85;}
+.wr-moments{display:grid;grid-template-columns:1fr 1fr;gap:10px;max-width:600px;margin:0 auto;}
+.wr-moment{display:flex;flex-direction:column;gap:3px;text-align:left;border-radius:14px;padding:12px 14px;background:rgba(0,0,0,.24);}
+.wr-moment.good{animation:wrFromL .7s .9s cubic-bezier(.2,.9,.3,1) both;border-left:4px solid #9CFFB0;}
+.wr-moment.bad{animation:wrFromR .7s 1.4s cubic-bezier(.2,.9,.3,1) both;border-left:4px solid #FFB3B3;}
+.wr-mlabel{font:800 11px var(--font-body);letter-spacing:.08em;text-transform:uppercase;opacity:.85;}
+.wr-mmain{font-weight:800;font-size:15px;}
+.wr-msub{font-size:13px;opacity:.85;}
+.wr-case{display:flex;flex-wrap:wrap;justify-content:center;gap:4px 8px;max-width:680px;margin:6px auto;padding-bottom:10px;border-bottom:4px solid rgba(255,255,255,.55);box-shadow:0 6px 12px -6px rgba(0,0,0,.4);}
+.wr-case-item{width:clamp(70px,14vw,104px);height:clamp(90px,18vw,136px);animation:wrDropIn .7s cubic-bezier(.3,1.5,.5,1) both;}
+.wr-case-item .tw-svg{width:100%;height:100%;}
+@keyframes wrDropIn{0%{opacity:0;transform:translateY(-60px) scale(.8);}100%{opacity:1;transform:none;}}
+@media (prefers-reduced-motion: reduce){
+  .wr-pop,.wr-spin,.wr-conf-afc,.wr-conf-nfc,.wr-vs,.wr-div,.wr-moment,.wr-case-item,.wr-route,.wr-jdino.drop,.wr-jstage.shake{animation:none !important;}
+  .wr-rrow,.wr-jbar i,.wr-grow{transition:none !important;}
+}
+@media (max-width:600px){
+  .wr-divs{grid-template-columns:repeat(2,minmax(0,1fr));}
+  .wr-tstats{grid-template-columns:repeat(2,minmax(0,1fr));}
+  .wr-moments{grid-template-columns:1fr;}
+  .wr-versus{gap:8px;} .wr-conf{padding:14px 10px;}
+  .wr-jname{font-size:9.5px;} .wr-jval{font-size:10px;}
+  .wr-slide{padding:56px 4px 20px;}
+}
+
+/* ================= Wrapped v3 ================= */
+.wr-shell.paused .wr-stage *,.wr-shell.paused .wr-stage *::before,.wr-shell.paused .wr-stage *::after{animation-play-state:paused !important;}
+.wr-shell.paused .wr-slide{opacity:1;}
+.wr-fx{position:absolute;inset:0;pointer-events:none;z-index:8;overflow:hidden;}
+.wr-fx span{position:absolute;left:0;top:0;line-height:1;will-change:transform;}
+.wr-fx .wr-bit{border-radius:2px;}
+.wr-flash{position:absolute;inset:0;z-index:9;pointer-events:none;animation:wrFlashA .42s ease-out forwards;}
+@keyframes wrFlashA{from{opacity:.85;}to{opacity:0;}}
+.wr-stage.wr-shk{animation:wrShake .4s ease;}
+.wr-stage.wr-shk-big{animation:wrShakeBig .55s ease;}
+@keyframes wrShakeBig{0%,100%{transform:none;}15%{transform:translate(-14px,6px) rotate(-.6deg);}30%{transform:translate(12px,-8px) rotate(.5deg);}45%{transform:translate(-9px,4px);}60%{transform:translate(7px,-3px);}80%{transform:translate(-3px,1px);}}
+.wr-slide > .wr-reveal{animation:none !important;}
+.wr-reveal{opacity:0;}
+.wr-reveal.in{opacity:1;}
+.wr-reveal.in .wr-award{animation:wrIn .4s both;}
+.wr-reveal.in .wr-winner{animation:wrSlam .55s cubic-bezier(.2,1.3,.4,1) both;}
+.wr-reveal.in .wr-stat{animation:wrIn .4s .35s both;}
+.wr-reveal.in .wr-blurb{animation:wrIn .4s .5s both;}
+@keyframes wrSlam{0%{opacity:0;transform:scale(2.6);filter:blur(6px);}60%{opacity:1;transform:scale(.94);filter:none;}100%{opacity:1;transform:none;}}
+.wr-scene{position:relative;height:min(36vh,290px);max-width:620px;margin:0 auto 8px;}
+.wr-statue{position:absolute;left:50%;bottom:0;width:min(34vw,170px);height:min(44vw,220px);transform:translateX(-50%);filter:drop-shadow(0 18px 24px rgba(0,0,0,.45));transition:filter .4s,transform .4s;}
+.wr-statue .tw-svg{width:100%;height:100%;}
+.wr-statue.sm{width:min(26vw,120px);height:min(34vw,156px);}
+.wr-h2{font-family:var(--font-display);font-weight:800;font-size:clamp(24px,5vw,40px);margin:0 0 14px;}
+/* intro */
+.wr-drop span{display:inline-block;animation:wrLetter .7s cubic-bezier(.3,1.6,.5,1) both;animation-delay:calc(var(--i) * 55ms + .2s);}
+@keyframes wrLetter{0%{opacity:0;transform:translateY(-120px) rotate(-20deg);}100%{opacity:1;transform:none;}}
+.wr-slide > .wr-ball{position:absolute;left:0;top:30%;font-size:54px;z-index:3;pointer-events:none;animation:wrSpiral 1.5s cubic-bezier(.3,.1,.6,1) 1.2s both !important;}
+@keyframes wrSpiral{0%{transform:translate(-20vw,20vh) rotate(-30deg);}100%{transform:translate(120vw,-30vh) rotate(-30deg);}}
+/* odometer */
+.wr-otile{opacity:0;transform:scale(.6);transition:all .4s cubic-bezier(.2,1.5,.4,1);}
+.wr-otile.in{opacity:1;transform:none;}
+.wr-stats.odo b{display:inline-flex;line-height:1;}
+.wr-stats.odo b span{font-size:inherit;font-weight:inherit;opacity:1;}
+.wr-dg{display:inline-block;height:1em;overflow:hidden;line-height:1;}
+.wr-dg > span{display:block;transition:transform 1.4s cubic-bezier(.15,.8,.25,1.02);}
+.wr-dg i{display:block;height:1em;font-style:normal;}
+/* juggernaut */
+.wr-jstage{height:min(32vh,270px);}
+.wr-jdino.hop{opacity:1;animation:wrHop .55s cubic-bezier(.3,0,.7,1) forwards;}
+@keyframes wrHop{0%{opacity:1;transform:translateX(-50%) scale(1.1,.9);}45%{opacity:1;transform:translateX(-50%) translateY(-150px) scale(.95,1.08) rotate(-8deg);}100%{opacity:1;transform:translateX(-50%) scale(1.15,.85);}}
+/* streak */
+.sc-streak .wr-fuse{position:absolute;left:0;right:0;top:4px;display:flex;justify-content:center;gap:6px;flex-wrap:wrap;}
+.sc-streak .wr-fuse span{width:clamp(26px,6vw,40px);height:clamp(26px,6vw,40px);border-radius:8px;display:grid;place-items:center;font:900 clamp(13px,3vw,18px) var(--font-display);background:rgba(0,0,0,.25);color:rgba(255,255,255,.4);transition:all .25s cubic-bezier(.2,1.6,.4,1);}
+.sc-streak .wr-fuse span.lit{background:linear-gradient(180deg,#FFE27A,#FF7A1A);color:#3a1200;transform:scale(1.15);box-shadow:0 0 18px rgba(255,150,40,.8);}
+.wr-statue.onfire{filter:drop-shadow(0 0 22px rgba(255,140,30,.9)) drop-shadow(0 0 50px rgba(255,80,0,.6));animation:wrThrob .6s ease-in-out infinite alternate;}
+@keyframes wrThrob{from{transform:translateX(-50%);}to{transform:translateX(-50%) scale(1.06);}}
+/* photo finish */
+.sc-photo .wr-track{position:absolute;inset:10px 0;display:flex;flex-direction:column;justify-content:center;gap:16px;border-radius:14px;background:repeating-linear-gradient(90deg,rgba(255,255,255,.05) 0 40px,rgba(255,255,255,.1) 40px 80px);overflow:hidden;transition:filter .3s,box-shadow .3s;}
+.sc-photo .wr-finish{position:absolute;top:0;bottom:0;width:10px;left:88%;background:repeating-conic-gradient(#fff 0 25%,#111 0 50%) 0 0/10px 10px;}
+.sc-photo .wr-lane{position:relative;height:66px;border-bottom:2px dashed rgba(255,255,255,.3);}
+.sc-photo .wr-runner{position:absolute;left:0;bottom:4px;font-size:44px;line-height:1;transform:scaleX(-1);}
+.sc-photo .wr-lname{position:absolute;left:10px;top:0;font-weight:800;font-size:13px;text-align:left;}
+.sc-photo .wr-lname b{font-family:var(--font-mono);opacity:0;transition:opacity .3s;}
+.sc-photo .wr-snap{position:absolute;right:12px;top:10px;font:900 13px var(--font-body);letter-spacing:.1em;text-transform:uppercase;padding:6px 10px;border:2px solid #fff;border-radius:6px;opacity:0;transform:scale(2) rotate(-8deg);transition:all .3s cubic-bezier(.2,1.5,.4,1);}
+.sc-photo.snapped .wr-track{filter:sepia(.8) contrast(1.15);box-shadow:inset 0 0 0 8px #fff;}
+.sc-photo.snapped .wr-snap{opacity:1;transform:rotate(-8deg);}
+.sc-photo.snapped .wr-lname b{opacity:1;}
+/* blowout */
+.sc-blow .wr-board{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;gap:clamp(16px,6vw,60px);}
+.sc-blow .wr-side{display:flex;flex-direction:column;align-items:center;gap:6px;min-width:0;max-width:46%;}
+.sc-blow .wr-side b{font:900 clamp(48px,12vw,104px) var(--font-display);line-height:1;}
+.sc-blow .wr-side.win b{color:#FFE27A;text-shadow:0 6px 30px rgba(255,200,60,.6);}
+.sc-blow .wr-side.lose b{opacity:.75;font-size:clamp(32px,8vw,64px);}
+.sc-blow .wr-side span{font-weight:800;font-size:clamp(14px,3.4vw,20px);}
+.sc-blow .wr-letters i,.sc-blow .wr-side.lose b{display:inline-block;font-style:normal;transition:transform .9s cubic-bezier(.5,0,.8,.6),opacity .9s;}
+.sc-blow.gust .wr-letters i,.sc-blow.gust .wr-side.lose b{transform:translate(var(--dx),var(--dy)) rotate(var(--r));opacity:0;}
+/* unlucky */
+.sc-unlucky{overflow:hidden;border-radius:18px;}
+.sc-unlucky .wr-cloud{position:absolute;left:50%;top:-6px;font-size:clamp(70px,16vw,120px);line-height:1;transform:translateX(-50%);animation:wrCloudIn 1.2s cubic-bezier(.2,.9,.3,1) both;z-index:2;}
+@keyframes wrCloudIn{from{transform:translateX(-160%);}to{transform:translateX(-50%);}}
+.sc-unlucky .wr-rain{position:absolute;left:22%;right:22%;top:60px;bottom:0;opacity:0;animation:wrFadeIn .3s 1s forwards;}
+.sc-unlucky .wr-rain i{position:absolute;top:-20px;width:2px;height:18px;background:linear-gradient(transparent,rgba(200,225,255,.9));animation:wrRain .7s linear infinite;}
+@keyframes wrRain{to{transform:translateY(300px);}}
+@keyframes wrFadeIn{to{opacity:1;}}
+.sc-unlucky .wr-bolt{position:absolute;left:50%;top:40px;font-size:90px;transform:translateX(-50%) scale(0);opacity:0;z-index:3;}
+.sc-unlucky.strike .wr-bolt{animation:wrBolt .6s ease-out forwards;}
+@keyframes wrBolt{0%{opacity:1;transform:translateX(-50%) translateY(-40px) scale(1.4);}30%{opacity:1;transform:translateX(-50%) translateY(30px) scale(1);}100%{opacity:0;transform:translateX(-50%) translateY(40px) scale(1);}}
+.sc-unlucky.strike .wr-statue{filter:grayscale(.6) brightness(.7) drop-shadow(0 0 20px rgba(255,255,180,.6));transform:translateX(-50%) rotate(-7deg);}
+.sc-unlucky .wr-cat{position:absolute;bottom:0;left:-60px;font-size:40px;line-height:1;transform:scaleX(-1);animation:wrCat 3.4s linear .8s forwards;z-index:3;}
+@keyframes wrCat{from{left:-60px;}to{left:105%;}}
+/* fraud */
+.sc-fraud .wr-statue.gold{filter:drop-shadow(0 0 26px rgba(255,215,90,.8));}
+.sc-fraud .wr-mag{position:absolute;top:30%;left:0;font-size:64px;line-height:1;animation:wrMag 1.6s ease-in-out .5s both;z-index:3;}
+@keyframes wrMag{0%{left:-10%;transform:rotate(-10deg);opacity:0;}15%{opacity:1;}50%{left:60%;transform:rotate(10deg);}80%{left:35%;opacity:1;}100%{left:50%;transform:translateX(-50%) scale(1.3);opacity:0;}}
+.sc-fraud .wr-stamp{position:absolute;left:50%;top:45%;font:900 clamp(40px,10vw,76px) var(--font-display);letter-spacing:.06em;color:#ff3b3b;border:6px solid #ff3b3b;border-radius:10px;padding:2px 18px;background:rgba(255,255,255,.1);transform:translate(-50%,-50%) rotate(-14deg) scale(3);opacity:0;z-index:4;}
+.sc-fraud.busted .wr-stamp{transition:transform .25s cubic-bezier(.5,0,.9,.5),opacity .1s;transform:translate(-50%,-50%) rotate(-14deg) scale(1);opacity:1;}
+.sc-fraud.busted .wr-statue{filter:grayscale(1) brightness(.75);}
+/* bench */
+.sc-bench{overflow:hidden;}
+.sc-bench .wr-bench{position:absolute;left:50%;bottom:0;transform:translateX(-50%);font-size:clamp(90px,20vw,150px);line-height:1;z-index:1;}
+.sc-bench .wr-coins span{position:absolute;left:var(--x);bottom:calc(30px + var(--y));font-size:clamp(22px,5vw,34px);line-height:1;z-index:2;animation:wrCoin .55s cubic-bezier(.55,0,1,.45) both;}
+@keyframes wrCoin{0%{transform:translateY(-340px) rotate(-30deg);}80%{transform:translateY(0) rotate(10deg);}90%{transform:translateY(-10px);}100%{transform:none;}}
+.sc-bench .wr-meter{position:absolute;left:0;right:0;top:4px;z-index:3;display:flex;flex-direction:column;align-items:center;}
+.sc-bench .wr-meter b{font:900 clamp(44px,11vw,88px) var(--font-display);line-height:1;color:#B8FFB0;text-shadow:0 4px 24px rgba(0,0,0,.35);}
+.sc-bench .wr-meter span{font:800 12px var(--font-body);letter-spacing:.12em;text-transform:uppercase;opacity:.85;}
+/* facepalm */
+.sc-face .wr-hand{position:absolute;left:50%;top:50%;font-size:clamp(100px,24vw,170px);line-height:1;transform:translate(-50%,-50%) scale(7);opacity:0;z-index:3;animation:wrSmack .35s cubic-bezier(.6,0,1,.6) .5s forwards;}
+@keyframes wrSmack{0%{opacity:0;transform:translate(-50%,-50%) scale(7);}30%{opacity:1;}100%{opacity:1;transform:translate(-50%,-50%) scale(1);}}
+.sc-face .wr-crack{position:absolute;left:-20px;top:-20px;width:calc(100% + 40px);height:calc(100% + 40px);z-index:4;fill:none;stroke:rgba(255,255,255,.9);stroke-width:2.5;pointer-events:none;}
+.sc-face .wr-crack path{stroke-dasharray:300;stroke-dashoffset:300;vector-effect:non-scaling-stroke;}
+.sc-face.smack .wr-crack path{transition:stroke-dashoffset .35s ease-out;stroke-dashoffset:0;}
+.sc-face.smack .wr-statue{filter:brightness(.6);}
+/* sleeper */
+.sc-sleeper .wr-sleepy,.sc-sleeper .wr-gem{position:absolute;left:50%;top:50%;font-size:clamp(90px,22vw,150px);line-height:1;transform:translate(-50%,-50%);transition:transform .35s cubic-bezier(.2,1.6,.4,1),opacity .2s;z-index:2;}
+.sc-sleeper .wr-sleepy{animation:wrBreathe 1.4s ease-in-out infinite;}
+@keyframes wrBreathe{50%{transform:translate(-50%,-50%) scale(1.07);}}
+.sc-sleeper .wr-gem{transform:translate(-50%,-50%) scale(0);}
+.sc-sleeper.wake .wr-sleepy{animation:none;transform:translate(-50%,-50%) scale(0);opacity:0;}
+.sc-sleeper.wake .wr-gem{transform:translate(-50%,-50%) scale(1);}
+.sc-sleeper .wr-zz span{position:absolute;left:60%;top:30%;font-size:30px;opacity:0;animation:wrZz 1.8s ease-out infinite;}
+.sc-sleeper .wr-zz span:nth-child(2){animation-delay:.6s;} .sc-sleeper .wr-zz span:nth-child(3){animation-delay:1.2s;}
+@keyframes wrZz{0%{opacity:0;transform:translate(0,0) scale(.6);}20%{opacity:1;}100%{opacity:0;transform:translate(60px,-110px) scale(1.3);}}
+.sc-sleeper.wake .wr-zz{display:none;}
+.sc-sleeper .wr-rays{position:absolute;left:50%;top:50%;width:min(80vw,420px);height:min(80vw,420px);border-radius:50%;background:repeating-conic-gradient(rgba(255,255,255,.22) 0 10deg,transparent 10deg 30deg);-webkit-mask:radial-gradient(circle,#000 30%,transparent 70%);mask:radial-gradient(circle,#000 30%,transparent 70%);transform:translate(-50%,-50%) scale(0);}
+.sc-sleeper.wake .wr-rays{animation:wrRays 6s linear infinite;}
+@keyframes wrRays{from{transform:translate(-50%,-50%) scale(1) rotate(0);}to{transform:translate(-50%,-50%) scale(1) rotate(360deg);}}
+/* bust */
+.sc-bust .wr-balloon{position:absolute;left:50%;bottom:6px;transform-origin:50% 100%;animation:wrInflate 2.5s cubic-bezier(.3,0,.6,1) forwards;}
+@keyframes wrInflate{0%{transform:translateX(-50%) scale(.3);}20%{transform:translateX(-50%) scale(.5) rotate(-4deg);}40%{transform:translateX(-50%) scale(.7) rotate(4deg);}60%{transform:translateX(-50%) scale(.85) rotate(-5deg);}80%{transform:translateX(-50%) scale(1) rotate(5deg);}92%{transform:translateX(-50%) scale(1.1,1.04) rotate(-2deg);}100%{transform:translateX(-50%) scale(1.14,1.08);}}
+.sc-bust .wr-balloon span{display:block;font-size:clamp(130px,30vw,220px);line-height:1;}
+.sc-bust .wr-balloon em{position:absolute;left:50%;top:30%;transform:translateX(-50%);font:900 13px var(--font-body);font-style:normal;color:#fff;white-space:nowrap;text-shadow:0 1px 3px rgba(0,0,0,.7);}
+.sc-bust.popped .wr-balloon{animation:none;opacity:0;transform:translateX(-50%) scale(1.6);transition:all .12s;}
+/* wizard */
+.sc-wizard .wr-hat{position:absolute;left:50%;bottom:-6px;transform:translateX(-50%);font-size:clamp(100px,22vw,150px);line-height:1;z-index:3;}
+.sc-wizard .wr-wand{position:absolute;left:62%;top:4%;font-size:64px;line-height:1;transform-origin:10% 90%;animation:wrWave .45s ease-in-out infinite alternate;z-index:4;}
+@keyframes wrWave{from{transform:rotate(-25deg);}to{transform:rotate(25deg);}}
+.sc-wizard .wr-statue{bottom:70px;transform:translateX(-50%) translateY(70%) scale(.4);opacity:0;z-index:2;transition:transform .7s cubic-bezier(.2,1.4,.4,1),opacity .2s;}
+.sc-wizard.poof .wr-statue{transform:translateX(-50%) scale(1);opacity:1;}
+.sc-wizard.poof .wr-wand{animation:none;transform:rotate(-40deg);}
+/* shopping */
+.sc-shop{overflow:hidden;}
+.sc-shop .wr-cart{position:absolute;left:6%;bottom:6px;font-size:clamp(80px,18vw,120px);line-height:1;animation:wrCartIn .7s cubic-bezier(.2,.9,.3,1.2) both;}
+@keyframes wrCartIn{from{left:-40%;}to{left:6%;}}
+.sc-shop .wr-item{position:absolute;font-size:30px;line-height:1;left:var(--x0);top:-15%;animation:wrIntoCart .7s cubic-bezier(.4,0,.7,1) both;z-index:2;}
+@keyframes wrIntoCart{0%{left:var(--x0);top:-15%;transform:rotate(0);opacity:1;}90%{opacity:1;}100%{left:15%;top:58%;transform:rotate(300deg) scale(.7);opacity:0;}}
+.sc-shop .wr-receipt{position:absolute;right:2%;top:0;width:min(52%,270px);max-height:0;overflow:hidden;transition:max-height 1.4s steps(14);z-index:3;}
+.sc-shop.print .wr-receipt{max-height:100%;}
+.sc-shop .wr-receipt > div{box-shadow:0 8px 14px rgba(0,0,0,.35);background:#fdfdf6;color:#222;font:700 12px var(--font-mono);padding:12px 12px 16px;text-align:left;}
+.sc-shop .wr-receipt b{display:block;text-align:center;letter-spacing:.2em;}
+.sc-shop .wr-receipt i{display:block;text-align:center;font-style:normal;margin:2px 0 8px;border-bottom:1px dashed #999;padding-bottom:6px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;}
+.sc-shop .wr-receipt p{display:flex;justify-content:space-between;gap:8px;margin:3px 0;}
+.sc-shop .wr-receipt p span:first-child{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;}
+.sc-shop .wr-receipt p.dim{opacity:.6;}
+.sc-shop .wr-receipt p.tot{border-top:1px dashed #999;padding-top:6px;margin-top:8px;font-weight:900;}
+/* night owl */
+.sc-owl .wr-night{position:absolute;inset:0;border-radius:18px;background:linear-gradient(180deg,#050a1f,#1a1f4a);overflow:hidden;opacity:0;animation:wrFadeIn .8s forwards;box-shadow:inset 0 0 60px rgba(0,0,0,.6);}
+.sc-owl .wr-stars i{position:absolute;width:3px;height:3px;border-radius:50%;background:#fff;animation:wrTwinkle 1.6s ease-in-out infinite alternate;}
+@keyframes wrTwinkle{from{opacity:.15;}to{opacity:1;}}
+.sc-owl .wr-moon{position:absolute;right:10%;top:10%;font-size:52px;line-height:1;animation:wrRise 1.4s cubic-bezier(.2,.9,.3,1) .3s both;}
+@keyframes wrRise{from{transform:translateY(160px);opacity:0;}to{transform:none;opacity:1;}}
+.sc-owl .wr-clock{position:absolute;left:50%;top:18%;transform:translateX(-50%);font:900 clamp(36px,9vw,64px) var(--font-mono);color:#FF5A5A;text-shadow:0 0 18px rgba(255,60,60,.8);white-space:nowrap;}
+.sc-owl .wr-clock.hit{animation:wrBlink .5s steps(2) 3;}
+@keyframes wrBlink{50%{opacity:.2;}}
+.sc-owl .wr-owl{position:absolute;left:50%;bottom:6px;transform:translateX(-50%);font-size:clamp(70px,16vw,110px);line-height:1;animation:wrOwl 2.4s ease-in-out infinite;}
+@keyframes wrOwl{0%,44%,52%,100%{transform:translateX(-50%) scaleY(1);}48%{transform:translateX(-50%) scaleY(.85);}70%{transform:translateX(-50%) rotate(-12deg);}80%{transform:translateX(-50%) rotate(10deg);}}
+/* nemesis */
+.sc-nem .wr-fight{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;}
+.sc-nem .wr-fighter{width:46%;padding:14px 10px;border-radius:14px;font:900 clamp(16px,4vw,26px) var(--font-display);display:flex;flex-direction:column;align-items:center;gap:6px;overflow-wrap:anywhere;}
+.sc-nem .wr-fighter span{font-size:clamp(48px,11vw,80px);line-height:1;}
+.sc-nem .wr-fighter.l{background:rgba(213,10,10,.5);animation:wrChargeL .7s cubic-bezier(.6,0,1,.8) both;}
+.sc-nem .wr-fighter.r{background:rgba(0,0,0,.35);animation:wrChargeR .7s cubic-bezier(.6,0,1,.8) both;}
+@keyframes wrChargeL{from{transform:translateX(-90vw);}to{transform:none;}}
+@keyframes wrChargeR{from{transform:translateX(90vw);}to{transform:none;}}
+.sc-nem.hit .wr-fighter.r{animation:wrKnock 1s cubic-bezier(.2,.6,.4,1) forwards;}
+@keyframes wrKnock{from{transform:none;opacity:1;}to{transform:translate(60vw,-50vh) rotate(720deg);opacity:0;}}
+.sc-nem.hit .wr-fighter.l{animation:wrVictor .5s ease both;}
+@keyframes wrVictor{0%{transform:none;}50%{transform:scale(1.15) rotate(-3deg);}100%{transform:scale(1.06);}}
+.sc-nem .wr-ring,.wr-clash .wr-shock{position:absolute;left:50%;top:50%;width:20px;height:20px;border-radius:50%;border:4px solid #fff;transform:translate(-50%,-50%);opacity:0;}
+.sc-nem.hit .wr-ring,.wr-clash.hit .wr-shock{animation:wrShock .6s ease-out forwards;}
+@keyframes wrShock{0%{opacity:1;transform:translate(-50%,-50%) scale(1);}100%{opacity:0;transform:translate(-50%,-50%) scale(22);}}
+.sc-nem .wr-ko{position:absolute;left:58%;top:26%;font:900 clamp(50px,12vw,96px) var(--font-display);color:#FFE27A;-webkit-text-stroke:3px #7a1d00;transform:scale(0) rotate(-12deg);transition:transform .35s cubic-bezier(.2,1.6,.4,1) .35s;z-index:3;}
+.sc-nem.hit .wr-ko{transform:scale(1) rotate(-12deg);}
+/* passport */
+.wr-plane{opacity:0;}
+.wr-plane.on{opacity:1;}
+.wr-route{opacity:.25;}
+.wr-route.fly{opacity:1;}
+.wr-pstamp{position:absolute;transform:translate(-50%,-50%) rotate(-12deg) scale(2.5);opacity:0;font:900 12px var(--font-body);letter-spacing:.08em;text-transform:uppercase;color:#FFE27A;border:3px double #FFE27A;border-radius:8px;padding:4px 8px;display:flex;flex-direction:column;align-items:center;background:rgba(0,0,0,.3);z-index:2;}
+.wr-pstamp small{font-size:8px;letter-spacing:.2em;}
+.wr-pstamp.in{transition:transform .25s cubic-bezier(.5,0,.9,.5),opacity .1s;transform:translate(-50%,-50%) rotate(-12deg) scale(1);opacity:1;}
+/* AFC vs NFC */
+.wr-clash{position:relative;height:min(24vh,180px);display:flex;align-items:center;justify-content:center;margin:6px 0 12px;}
+.wr-cbadge{width:clamp(110px,26vw,170px);height:clamp(110px,26vw,170px);border-radius:50% 50% 44% 44%;display:grid;place-items:center;font:900 clamp(32px,8vw,54px) var(--font-display);color:#fff;box-shadow:inset 0 -12px 0 rgba(0,0,0,.25),0 14px 30px rgba(0,0,0,.4);}
+.wr-cbadge.afc{background:radial-gradient(circle at 35% 30%,#ff5a5a,#B00010 70%);animation:wrHelmL 1.4s cubic-bezier(.5,0,.3,1) both;}
+.wr-cbadge.nfc{background:radial-gradient(circle at 35% 30%,#4f86ff,#013369 70%);animation:wrHelmR 1.4s cubic-bezier(.5,0,.3,1) both;}
+@keyframes wrHelmL{0%{transform:translateX(-70vw) rotate(-30deg);}44%{transform:translateX(6px) rotate(8deg);}60%{transform:translateX(-50px) rotate(-10deg);}100%{transform:translateX(-30px) rotate(-4deg);}}
+@keyframes wrHelmR{0%{transform:translateX(70vw) rotate(30deg);}44%{transform:translateX(-6px) rotate(-8deg);}60%{transform:translateX(50px) rotate(10deg);}100%{transform:translateX(30px) rotate(4deg);}}
+.wr-cnames{display:grid;grid-template-columns:1fr 1fr;gap:14px;max-width:640px;margin:0 auto;}
+.wr-cn{opacity:0;transform:translateY(30px) scale(.8);display:flex;flex-direction:column;align-items:center;gap:4px;}
+.wr-cn.in{transition:all .45s cubic-bezier(.2,1.5,.4,1);opacity:1;transform:none;}
+.wr-cn b{font:900 clamp(22px,5.4vw,40px) var(--font-display);line-height:1.05;overflow-wrap:anywhere;}
+.wr-cn.afc b{color:#FFB3B3;} .wr-cn.nfc b{color:#B8CEFF;}
+.wr-cn .pts{font:800 clamp(18px,4vw,26px) var(--font-mono);}
+.wr-cn .pts::after{content:' pts';}
+.wr-cn em{font-style:normal;font-size:13px;opacity:.85;}
+/* slot machine */
+.wr-slots{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;}
+.wr-slot{background:rgba(0,0,0,.3);border-radius:14px;padding:10px 8px;display:flex;flex-direction:column;gap:6px;border:2px solid rgba(255,255,255,.15);transition:all .3s;}
+.wr-slot.afc{border-top:4px solid #D50A0A;} .wr-slot.nfc{border-top:4px solid #4f86ff;}
+.wr-slot-lbl{font:800 11px var(--font-body);letter-spacing:.08em;text-transform:uppercase;opacity:.8;}
+.wr-slotwin{height:34px;overflow:hidden;border-radius:8px;background:rgba(255,255,255,.95);color:#111;box-shadow:inset 0 6px 8px -4px rgba(0,0,0,.4),inset 0 -6px 8px -4px rgba(0,0,0,.4);}
+.wr-strip div{height:34px;line-height:34px;font-weight:900;font-size:14px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;padding:0 6px;}
+.wr-slot em{font-style:normal;font:700 12px var(--font-mono);opacity:0;transition:opacity .3s;}
+.wr-slot.hit{border-color:#FFE27A;box-shadow:0 0 24px rgba(255,226,122,.6);transform:scale(1.05);}
+.wr-slot.hit em{opacity:.9;}
+/* what-if intro */
+.wr-vhs{position:relative;padding:30px 0;}
+.wr-vhs::after{content:'';position:absolute;inset:-60vh -60vw;pointer-events:none;background:repeating-linear-gradient(0deg,rgba(0,0,0,.2) 0 2px,transparent 2px 4px);animation:wrScan .25s steps(2) infinite;}
+@keyframes wrScan{50%{transform:translateY(2px);}}
+.wr-rew{font-size:64px;line-height:1;margin-bottom:10px;animation:wrRew 1.2s ease-in-out both;}
+@keyframes wrRew{0%{transform:scale(0) rotate(-180deg);}50%{transform:scale(1.3);}100%{transform:scale(1);}}
+.wr-glitch{position:relative;animation:wrGlitch 2s steps(1) infinite;}
+.wr-glitch::before,.wr-glitch::after{content:attr(data-t);position:absolute;inset:0;mix-blend-mode:screen;}
+.wr-glitch::before{color:#0ff;animation:wrGl1 1.1s steps(2) infinite;}
+.wr-glitch::after{color:#f0f;animation:wrGl2 .9s steps(2) infinite;}
+@keyframes wrGl1{0%{clip-path:inset(0 0 70% 0);transform:translate(-4px,-1px);}50%{clip-path:inset(30% 0 40% 0);transform:translate(4px,1px);}100%{clip-path:inset(60% 0 10% 0);transform:translate(-2px,0);}}
+@keyframes wrGl2{0%{clip-path:inset(60% 0 0 0);transform:translate(4px,1px);}50%{clip-path:inset(10% 0 70% 0);transform:translate(-4px,0);}100%{clip-path:inset(40% 0 30% 0);transform:translate(2px,-1px);}}
+@keyframes wrGlitch{0%,88%{transform:none;}90%{transform:skewX(8deg);}94%{transform:skewX(-6deg) translateX(4px);}}
+/* standings sweeps */
+.wr-sweep{position:absolute;inset:0;z-index:3;pointer-events:none;opacity:0;}
+.wr-sweep.rainbow,.wr-sweep.pitch{background-size:50% 100%;background-repeat:no-repeat;}
+.wr-sweep.rainbow{background-image:linear-gradient(90deg,transparent,rgba(255,0,0,.35),rgba(255,165,0,.35),rgba(255,255,0,.35),rgba(0,200,0,.35),rgba(0,120,255,.35),rgba(140,0,255,.35),transparent);}
+.wr-sweep.pitch{background-image:repeating-linear-gradient(90deg,rgba(60,220,100,.45) 0 24px,rgba(60,220,100,.15) 24px 48px);}
+.wr-sweep.go{animation:wrSweep 1s ease-in-out forwards;}
+@keyframes wrSweep{0%{opacity:1;background-position:-100% 0;}100%{opacity:1;background-position:200% 0;}}
+.wr-sweep.median{inset:0 -6px auto;height:0;border-top:3px dashed #FFE27A;}
+.wr-sweep.median.go{animation:wrSweepV 1s ease-in-out forwards;}
+@keyframes wrSweepV{0%{opacity:1;top:0;}100%{opacity:0;top:100%;}}
+.wr-rrow.rose{animation:wrRose 1.2s ease;} @keyframes wrRose{30%{background:rgba(120,255,150,.4);}}
+.wr-rrow.sank{animation:wrSank 1.2s ease;} @keyframes wrSank{30%{background:rgba(255,100,100,.4);}}
+.wr-rtag2{font-style:normal;display:inline-block;transform:scale(0);transition:transform .35s cubic-bezier(.2,1.6,.4,1);}
+.wr-rtag2.in{transform:scale(1.2);}
+.wr-rank.zone::after{content:'';position:absolute;left:-6px;right:-6px;bottom:-4px;height:calc(var(--zn,3) * 34px + 4px);border:2px dashed #ff5a5a;border-radius:10px;background:rgba(255,40,40,.12);animation:wrFadeIn .4s forwards;opacity:0;}
+.wr-rank.zone::before{content:'Relegation zone';position:absolute;right:0;bottom:calc(var(--zn,3) * 34px + 4px);font:900 10px var(--font-body);letter-spacing:.2em;text-transform:uppercase;color:#ffb0b0;animation:wrFadeIn .4s forwards;opacity:0;}
+.wr-rrow.danger{background:rgba(255,60,60,.45);}
+.wr-rrow.trap{transition:transform .8s cubic-bezier(.5,0,.9,.4),opacity .8s,top 1.2s;transform:translateY(160px) rotate(8deg);opacity:0;}
+.wr-duo{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);gap:10px;margin-top:6px;}
+.wr-duo > div{background:rgba(0,0,0,.25);border-radius:14px;padding:10px;display:flex;flex-direction:column;gap:3px;opacity:0;transform:scale(.7);transition:all .4s cubic-bezier(.2,1.5,.4,1);}
+.wr-duo > div.in{opacity:1;transform:none;}
+.wr-duo span{font:800 11px var(--font-body);letter-spacing:.1em;text-transform:uppercase;opacity:.85;}
+.wr-duo b{font:900 clamp(18px,4.4vw,30px) var(--font-display);line-height:1.05;overflow-wrap:anywhere;}
+.wr-duo .bad b{color:#FFB3B3;}
+.wr-duo em{font-style:normal;font:700 12px var(--font-mono);opacity:.85;}
+/* guillotine */
+.wr-guil{gap:4px;}
+.wr-grow{padding:5px 12px;}
+.wr-gwk{opacity:.5;}
+.wr-blade{position:absolute;left:-4px;right:-4px;top:-60px;height:16px;background:linear-gradient(180deg,#e9edf2,#8a96a6);clip-path:polygon(0 0,100% 0,100% 40%,0 100%);opacity:0;z-index:2;}
+.wr-grow.chop .wr-blade{animation:wrBlade .22s cubic-bezier(.6,0,1,.6) forwards;}
+@keyframes wrBlade{0%{opacity:1;top:-60px;}100%{opacity:1;top:40%;}}
+.wr-grow.fall{background:rgba(120,0,0,.4);}
+.wr-grow.fall .wr-gname{display:inline-block;transition:transform .5s cubic-bezier(.5,0,.9,.5),opacity .5s;transform:translateY(14px) rotate(-6deg);opacity:.35;}
+.wr-grow.fall .wr-gwk{opacity:.9;}
+.wr-grow.gone .wr-blade{animation:none;opacity:0;}
+/* sports chapter */
+.wr-balls{display:flex;justify-content:center;gap:clamp(6px,2vw,16px);height:90px;align-items:flex-end;margin-bottom:12px;}
+.wr-balls span{font-size:clamp(34px,8vw,54px);line-height:1;animation:wrBounce 1.1s cubic-bezier(.3,0,.7,1) both;animation-delay:calc(var(--i) * .12s);}
+@keyframes wrBounce{0%{transform:translateY(-70vh);}40%{transform:translateY(0) scale(1.2,.8) rotate(180deg);}55%{transform:translateY(-60px) rotate(240deg);}70%{transform:translateY(0) scale(1.1,.9) rotate(300deg);}82%{transform:translateY(-18px) rotate(340deg);}100%{transform:rotate(360deg);}}
+.wr-f1{position:relative;display:flex;flex-direction:column;gap:4px;max-width:620px;margin:40px auto 12px;padding:8px 0;background:linear-gradient(#3a3a44,#24242c);border-radius:12px;}
+.wr-f1::after{content:'';position:absolute;top:0;bottom:0;right:44px;width:12px;background:repeating-conic-gradient(#fff 0 25%,#111 0 50%) 0 0/12px 12px;}
+.wr-f1lane{position:relative;height:40px;border-bottom:1px dashed rgba(255,255,255,.2);text-align:left;}
+.wr-car{position:absolute;left:0;top:2px;font-size:32px;line-height:1;z-index:2;}
+.wr-car i{display:inline-block;font-style:normal;transform:scaleX(-1);}
+.wr-f1name{position:absolute;left:8px;bottom:1px;font-size:11px;font-weight:800;opacity:.75;}
+.wr-f1pos{position:absolute;right:64px;top:12px;font:800 12px var(--font-mono);opacity:0;transition:opacity .3s;}
+.wr-f1lane.fin .wr-f1pos{opacity:1;}
+.wr-flag{position:absolute;right:28px;top:-40px;font-size:36px;line-height:1;transform-origin:10% 90%;}
+.wr-f1.won .wr-flag{animation:wrWave .25s ease-in-out infinite alternate;}
+/* sports montage */
+.wr-mont{position:relative;height:min(58vh,440px);max-width:620px;margin:0 auto;}
+.wr-cut{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;opacity:0;pointer-events:none;}
+.wr-cut:not(.on) *{animation:none !important;}
+.wr-cut.on{opacity:1;animation:wrCutIn .35s cubic-bezier(.2,.9,.3,1) both;}
+@keyframes wrCutIn{from{transform:scale(1.25);filter:blur(8px);}to{transform:none;filter:none;}}
+.wr-cutart{position:relative;width:100%;height:62%;}
+.wr-shout{position:absolute;left:50%;top:6%;font:900 clamp(44px,11vw,90px) var(--font-display);font-style:italic;color:#FFE27A;-webkit-text-stroke:2px rgba(0,0,0,.35);transform:translateX(-50%) scale(0) rotate(-8deg);z-index:5;white-space:nowrap;}
+.wr-cut.on .wr-shout{animation:wrShout .45s cubic-bezier(.2,1.6,.4,1) 1s both;}
+@keyframes wrShout{from{transform:translateX(-50%) scale(0) rotate(-8deg);}to{transform:translateX(-50%) scale(1) rotate(-8deg);}}
+.wr-cutcap{display:flex;flex-direction:column;align-items:center;gap:4px;}
+.wr-cutcap span{font:800 13px var(--font-body);letter-spacing:.1em;text-transform:uppercase;opacity:.9;}
+.wr-cutcap b{font:900 clamp(30px,7vw,56px) var(--font-display);line-height:1.02;}
+.wr-cutcap em{font-style:normal;font:800 clamp(15px,3.4vw,20px) var(--font-mono);}
+.wr-cut.on .wr-cutcap span{animation:wrIn .4s .2s both;}
+.wr-cut.on .wr-cutcap b{animation:wrSlam .5s cubic-bezier(.2,1.3,.4,1) 1.2s both;}
+.wr-cut.on .wr-cutcap em{animation:wrIn .4s 1.5s both;}
+.wr-cut.nhl .wr-net{position:absolute;right:8%;bottom:8%;font-size:clamp(80px,18vw,120px);line-height:1;}
+.wr-cut.nhl .wr-puck{position:absolute;left:20%;bottom:14%;width:24px;height:10px;border-radius:50%;background:#111;box-shadow:0 2px 0 #555;}
+.wr-cut.nhl.on .wr-puck{animation:wrPuck .5s cubic-bezier(.3,0,.6,1) .5s both;}
+@keyframes wrPuck{from{left:20%;bottom:14%;}to{left:80%;bottom:22%;}}
+.wr-cut.nhl .wr-stick{position:absolute;left:4%;bottom:10%;font-size:clamp(70px,16vw,100px);line-height:1;transform-origin:80% 10%;}
+.wr-cut.nhl.on .wr-stick{animation:wrSwing .6s ease-in both;}
+@keyframes wrSwing{0%{transform:rotate(-70deg);}70%{transform:rotate(-80deg);}85%{transform:rotate(20deg);}100%{transform:rotate(10deg);}}
+.wr-cut.nba .wr-hoop{position:absolute;right:14%;top:22%;width:90px;}
+.wr-cut.nba .wr-hoop i{display:block;height:8px;border-radius:4px;background:#ff6a1a;}
+.wr-cut.nba .wr-hoop b{display:block;margin:0 auto;width:72px;height:56px;background:repeating-linear-gradient(60deg,rgba(255,255,255,.8) 0 2px,transparent 2px 10px),repeating-linear-gradient(-60deg,rgba(255,255,255,.8) 0 2px,transparent 2px 10px);clip-path:polygon(0 0,100% 0,82% 100%,18% 100%);transform-origin:top;}
+.wr-cut.nba.on .wr-hoop b{animation:wrNet .4s ease 1s;}
+@keyframes wrNet{50%{transform:scaleY(1.3);}}
+.wr-cut.nba .wr-bx{position:absolute;left:8%;bottom:8%;}
+.wr-cut.nba .wr-by{font-size:52px;line-height:1;}
+.wr-cut.nba.on .wr-bx{animation:wrBX 1.1s linear both;}
+@keyframes wrBX{0%{left:8%;}85%,100%{left:calc(86% - 70px);}}
+.wr-cut.nba.on .wr-by{animation:wrBY 1.1s linear both;}
+@keyframes wrBY{0%{transform:translateY(0) rotate(0);}55%{transform:translateY(-235px) rotate(300deg);}85%{transform:translateY(-170px) rotate(480deg);}100%{transform:translateY(-110px) rotate(540deg);}}
+.wr-cut.oly .wr-medals{position:absolute;inset:0;display:flex;justify-content:center;align-items:flex-start;gap:clamp(10px,4vw,30px);}
+.wr-cut.oly .wr-medals span{font-size:clamp(60px,14vw,96px);line-height:1;transform-origin:50% -120px;}
+.wr-cut.oly .wr-medals span:nth-child(2){font-size:clamp(80px,18vw,130px);}
+.wr-cut.oly.on .wr-medals span{animation:wrMedal 1.6s cubic-bezier(.3,1.4,.5,1) both;}
+.wr-cut.oly.on .wr-medals span:nth-child(1){animation-delay:.1s;} .wr-cut.oly.on .wr-medals span:nth-child(2){animation-delay:.35s;} .wr-cut.oly.on .wr-medals span:nth-child(3){animation-delay:.2s;}
+@keyframes wrMedal{0%{transform:translateY(-300px) rotate(0);}50%{transform:translateY(40px) rotate(14deg);}70%{transform:translateY(40px) rotate(-9deg);}85%{transform:translateY(40px) rotate(5deg);}100%{transform:translateY(40px) rotate(0);}}
+.wr-cut.boot .wr-goalnet{position:absolute;right:6%;top:6%;width:38%;height:62%;border:5px solid #fff;border-bottom:none;background:repeating-linear-gradient(0deg,rgba(255,255,255,.35) 0 2px,transparent 2px 14px),repeating-linear-gradient(90deg,rgba(255,255,255,.35) 0 2px,transparent 2px 14px);}
+.wr-cut.boot.on .wr-goalnet{animation:wrNetHit .4s ease 1s;}
+@keyframes wrNetHit{50%{transform:scale(1.06) translateX(6px);}}
+.wr-cut.boot .wr-boot{position:absolute;left:6%;bottom:6%;font-size:clamp(64px,14vw,90px);line-height:1;transform-origin:30% 0;}
+.wr-cut.boot.on .wr-boot{animation:wrKick .5s ease-in both;}
+@keyframes wrKick{0%{transform:rotate(-50deg);}70%{transform:rotate(-55deg);}100%{transform:rotate(25deg);}}
+.wr-cut.boot .wr-sx{position:absolute;left:26%;bottom:8%;}
+.wr-cut.boot .wr-sy{font-size:40px;line-height:1;}
+.wr-cut.boot.on .wr-sx{animation:wrSX .55s linear .45s both;}
+@keyframes wrSX{from{left:26%;}to{left:76%;}}
+.wr-cut.boot.on .wr-sy{animation:wrSY .55s cubic-bezier(.2,.6,.5,1) .45s both;}
+@keyframes wrSY{from{transform:none;}to{transform:translateY(-150px) rotate(720deg);}}
+/* highlight reel intro */
+.wr-reelintro{position:relative;height:min(40vh,280px);display:grid;place-items:center;}
+.wr-reelintro > *{grid-area:1/1;}
+.wr-leader{position:relative;width:min(50vw,240px);height:min(50vw,240px);border-radius:50%;border:4px solid rgba(255,255,255,.8);display:grid;place-items:center;overflow:hidden;background:rgba(255,255,255,.05);}
+.wr-leader::before,.wr-leader::after{content:'';position:absolute;background:rgba(255,255,255,.5);}
+.wr-leader::before{left:0;right:0;top:50%;height:2px;} .wr-leader::after{top:0;bottom:0;left:50%;width:2px;}
+.wr-sweep2{position:absolute;inset:0;background:conic-gradient(rgba(255,255,255,.35) 0 90deg,transparent 90deg);animation:wrSpinA .65s linear infinite;}
+@keyframes wrSpinA{to{transform:rotate(360deg);}}
+.wr-ln{font:900 clamp(80px,20vw,140px) var(--font-display);position:relative;z-index:2;line-height:1;}
+.wr-leader.gone{transition:transform .2s,opacity .2s;transform:scale(2);opacity:0;}
+.wr-reeltitle{opacity:0;transform:scale(2.5) skewX(-8deg);font-style:italic;text-transform:uppercase;margin:0;}
+.wr-reeltitle.in{transition:all .45s cubic-bezier(.2,1.3,.4,1);opacity:1;transform:skewX(-8deg);text-shadow:4px 4px 0 rgba(255,60,90,.7),-3px -3px 0 rgba(0,200,255,.55);}
+/* team highlight reel */
+.wr-reel{position:relative;height:min(76vh,620px);margin:0 auto;overflow:hidden;border-radius:22px;background:rgba(255,255,255,.03);box-shadow:0 0 0 1px rgba(255,255,255,.1),0 30px 60px rgba(0,0,0,.5);transition:filter .3s;}
+.wr-reel.cold{filter:saturate(.2) brightness(.85);}
+.wr-speed{position:absolute;inset:-50%;background:repeating-linear-gradient(115deg,rgba(255,255,255,.07) 0 2px,transparent 2px 60px);animation:wrSpeed .5s linear infinite;}
+@keyframes wrSpeed{to{transform:translateX(66px);}}
+.wr-cutx{position:absolute;inset:0 0 44px;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:16px;opacity:0;pointer-events:none;}
+.wr-cutx:not(.on) *{animation:none !important;}
+.wr-cutx.on{opacity:1;animation:wrCutIn .3s cubic-bezier(.2,.9,.3,1) both;}
+.wr-rtag{font:900 14px var(--font-body);letter-spacing:.24em;text-transform:uppercase;padding:6px 14px;background:#fff;color:#111;transform:skewX(-12deg);margin-bottom:16px;}
+.wr-rtag.hot{background:#FF6A1A;color:#fff;} .wr-rtag.cold{background:#5a6a80;color:#fff;} .wr-rtag.gold{background:#FFD45A;color:#3a2600;}
+.wr-cutx.on .wr-rtag{animation:wrTagIn .35s cubic-bezier(.2,1.4,.4,1) both;}
+@keyframes wrTagIn{from{transform:skewX(-12deg) translateX(-120vw);}to{transform:skewX(-12deg);}}
+.wr-hname{font:900 clamp(44px,12vw,104px) var(--font-display);font-style:italic;text-transform:uppercase;line-height:.92;letter-spacing:-.02em;transform:skewX(-8deg);text-shadow:4px 4px 0 rgba(255,60,90,.7),-3px -3px 0 rgba(0,200,255,.55);overflow-wrap:anywhere;max-width:100%;}
+.wr-cutx.on .wr-hname{animation:wrNameSlam .6s cubic-bezier(.2,1.3,.4,1) both;}
+@keyframes wrNameSlam{0%{transform:skewX(-8deg) scale(3);opacity:0;filter:blur(10px);}60%{opacity:1;filter:none;transform:skewX(-8deg) scale(.92);}100%{opacity:1;transform:skewX(-8deg);}}
+.wr-rsub{display:flex;gap:12px;margin-top:18px;align-items:center;}
+.wr-rsub b{font:900 clamp(26px,6vw,44px) var(--font-display);font-style:italic;}
+.wr-rsub span{font:800 13px var(--font-body);letter-spacing:.14em;text-transform:uppercase;padding:5px 10px;border:2px solid #fff;border-radius:6px;transform:rotate(-6deg);}
+.wr-cutx.on .wr-rsub{animation:wrIn .4s .55s both;}
+.wr-rbig{font:900 clamp(80px,22vw,180px) var(--font-display);font-style:italic;line-height:.9;}
+.c-high .wr-rbig{color:#FFE27A;text-shadow:0 0 40px rgba(255,150,40,.7);transform:skewX(-8deg);}
+.c-low .wr-rbig{color:#cfd8e6;}
+.wr-rline{font:800 clamp(15px,3.6vw,22px) var(--font-body);margin-top:12px;text-transform:uppercase;letter-spacing:.04em;}
+.wr-rline.dim{font-size:clamp(13px,3vw,16px);opacity:.85;text-transform:none;letter-spacing:0;margin-top:6px;}
+.wr-cutx.on .wr-rline{animation:wrIn .35s .35s both;}
+.wr-cutx.on .wr-rline.dim{animation-delay:.75s;}
+.wr-rnums{display:grid;grid-template-columns:1fr 1fr;gap:14px 18px;width:100%;max-width:520px;}
+.wr-rnums div{display:flex;flex-direction:column;align-items:center;background:rgba(255,255,255,.09);border-radius:14px;padding:14px 6px;opacity:0;}
+.wr-cutx.on .wr-rnums div{animation:wrSlam .45s cubic-bezier(.2,1.3,.4,1) both;animation-delay:var(--d);}
+.wr-rnums b{font:900 clamp(32px,8vw,56px) var(--font-display);font-style:italic;line-height:1;}
+.wr-rnums span{font:800 11px var(--font-body);letter-spacing:.14em;text-transform:uppercase;opacity:.8;margin-top:4px;}
+.wr-hwstack{position:relative;width:100%;height:min(44vh,330px);}
+.wr-hw{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;opacity:0;}
+.wr-hw.on{opacity:1;animation:wrHwIn .5s cubic-bezier(.2,1.4,.4,1) both;}
+@keyframes wrHwIn{0%{transform:scale(.2) rotate(-25deg);opacity:0;}100%{transform:none;opacity:1;}}
+.wr-hwt{width:min(38vw,170px);height:min(48vw,220px);filter:drop-shadow(0 0 30px rgba(255,215,90,.55));}
+.wr-hwt .tw-svg{width:100%;height:100%;}
+.wr-hw b{font:900 clamp(20px,5vw,34px) var(--font-display);font-style:italic;text-transform:uppercase;}
+.wr-hw em{font-style:normal;font:700 13px var(--font-mono);opacity:.85;}
+.c-case .wr-count{margin-bottom:10px;}
+.wr-ticker{position:absolute;left:-10px;right:-10px;bottom:0;height:44px;background:#FFE27A;color:#111;overflow:hidden;display:flex;align-items:center;transform:skewY(-2deg) translateY(8px);}
+.wr-ticker > div{display:flex;white-space:nowrap;font:900 15px var(--font-body);font-style:italic;text-transform:uppercase;letter-spacing:.06em;animation:wrTick 14s linear infinite;}
+.wr-ticker span{padding:0 18px;}
+@keyframes wrTick{to{transform:translateX(-50%);}}
+/* podium */
+.wr-podium.v3{min-height:280px;}
+.wr-podium.v3 .wr-pod-step{height:0 !important;overflow:hidden;transition:height .6s cubic-bezier(.2,1.3,.4,1);}
+.wr-podium.v3 .wr-pod-1.up .wr-pod-step{height:170px !important;}
+.wr-podium.v3 .wr-pod-2.up .wr-pod-step{height:120px !important;}
+.wr-podium.v3 .wr-pod-3.up .wr-pod-step{height:90px !important;}
+.wr-podium.v3 .wr-pod-name,.wr-podium.v3 .wr-pod-n{opacity:0;transform:translateY(20px);transition:all .4s .3s;}
+.wr-podium.v3 .wr-pod.up .wr-pod-name,.wr-podium.v3 .wr-pod.up .wr-pod-n{opacity:1;transform:none;}
+.wr-crown{display:block;font-style:normal;font-size:44px;line-height:1;opacity:0;}
+.wr-crown.drop{animation:wrCrown .7s cubic-bezier(.5,0,.6,1.4) forwards;}
+@keyframes wrCrown{0%{opacity:1;transform:translateY(-60vh) rotate(-30deg);}100%{opacity:1;transform:none;}}
+@media (max-width:600px){
+  .wr-slots{grid-template-columns:repeat(2,minmax(0,1fr));}
+  .wr-reel{height:min(78vh,640px);border-radius:16px;}
+  .wr-rnums{gap:10px;}
+  .sc-shop .wr-receipt{width:56%;}
+  .sc-shop .wr-receipt > div{font-size:10.5px;padding:10px 8px 12px;}
+}
+@media (prefers-reduced-motion: reduce){
+  .wr-stage *,.wr-stage *::before,.wr-stage *::after{animation-duration:.01ms !important;animation-delay:0s !important;animation-iteration-count:1 !important;transition-duration:.01ms !important;transition-delay:0s !important;}
+}
 </style>
 </head>
 <body>
@@ -7873,6 +8375,7 @@ body{padding-left:env(safe-area-inset-left);padding-right:env(safe-area-inset-ri
     });
     const games = [];
     const optByWeek = {}; // week -> roster -> best possible lineup score
+    const WR = {};        // extra season data for the Wrapped presentation
     const scoreByWeek = {}; // w -> {rid: score}
 
     allWeeks.forEach(w=>{
@@ -8935,6 +9438,7 @@ body{padding-left:env(safe-area-inset-left);padding-right:env(safe-area-inset-ri
         out.push({ rid: low, w, s: sc[low] });
       });
       const survivors = [...alive];
+      WR.guillotine = { out: out.map(o=> ({ name: T[o.rid].team, w: o.w, s: o.s })), survivors: survivors.map(rid=> T[rid].team) };
       const lastOut = out.slice(-2).reverse();
       const rows = survivors.map(rid=> ({ team: T[rid].team, rid, survivor: true }));
       const surv = buildAward({ id:'guillotine', icon:'🪓', title:'Guillotine Survivor', blurb:'Last team standing if the lowest score were eliminated every week.' },
@@ -8997,6 +9501,7 @@ body{padding-left:env(safe-area-inset-left);padding-right:env(safe-area-inset-ri
           });
         });
       });
+      WR.intl = { cities: [...new Set(intl.flatMap(r=> [...r.cities]))] };
       add('league', buildAward({ id:'passport', icon:'🌍', title:'Passport Stamps', blurb:'Most starters who played in international games (London, Munich, Mexico City and the rest).' },
         intl, r=> r.n + r.pts / 1e4, r=> `${P(r.n, 'international start')}`, r=> `${awardFmt(r.pts)} pts · ${[...r.cities].join(', ')}`,
         { filter: r=> r.n > 0, emptyText: anyIntl ? 'Nobody started a player in an international game.' : 'No international games found in ESPN\'s schedule data.' }));
@@ -9055,6 +9560,7 @@ body{padding-left:env(safe-area-inset-left);padding-right:env(safe-area-inset-ri
         });
       });
       const rows = Object.values(tbl);
+      WR.epl = rows.slice().sort((a,b)=> (b.epl - a.epl) || (b.gd - a.gd)).map(r=> ({ name: r.team, stat: `${r.epl} pts` }));
       add('sports', buildAward({ id:'eplchamp', icon:'⚽', title:'Premier League Champion', blurb:'Top of the table with 3 points for a win and 1 for a draw (a game decided by under 2 points).' },
         rows, r=> r.epl + r.gd / 1e5, r=> `${r.epl} pts · ${r.w}W ${r.d}D ${r.l}L`, r=> `Point difference ${r.gd >= 0 ? '+' : ''}${awardFmt(r.gd)}`));
       const releg = Math.max(1, Math.round(n * 0.15));
@@ -9065,6 +9571,7 @@ body{padding-left:env(safe-area-inset-left);padding-right:env(safe-area-inset-ri
         rows, r=> r.nhl + r.gd / 1e5, r=> `${r.nhl} pts`, r=> `${r.otl} overtime loss${r.otl === 1 ? '' : 'es'}`));
       add('sports', buildAward({ id:'f1champ', icon:'🏎️', title:'F1 World Champion', blurb:'Every week is a Grand Prix: 25 points for the top score, 18 for second, down to 1 point for tenth.' },
         rows, r=> r.f1 + r.wins1 / 1000, r=> `${r.f1} championship pts`, r=> `${P(r.wins1, 'race win')} · ${P(r.pod, 'podium')}`));
+      WR.f1 = rows.slice().sort((x, y)=> (y.f1 - x.f1) || (y.wins1 - x.wins1)).map(r=> ({ name: r.team, stat: `${r.f1} pts` }));
       add('sports', buildAward({ id:'olympics', icon:'🏅', title:'Top of the Medal Table', blurb:'Weekly gold, silver and bronze for the top three scores, ranked the Olympic way (golds first).' },
         rows, r=> r.g * 1e4 + r.s * 100 + r.b, r=> `🥇${r.g} 🥈${r.s} 🥉${r.b}`, null, { filter: r=> r.g + r.s + r.b > 0 }));
       // NBA-style rotisserie: rank every team in each stat category, sum the ranks
@@ -9098,6 +9605,39 @@ body{padding-left:env(safe-area-inset-left);padding-right:env(safe-area-inset-ri
       }).filter(Boolean);
       add('sports', buildAward({ id:'goldenboot', icon:'👟', title:'Golden Boot', blurb:'Their top scorer put up the most starting points of any player in the league.' },
         boot, r=> r.pts, r=> `${awardName(r.pid)} · ${awardFmt(r.pts)} pts`, null));
+    }
+
+    // ---------- Data for Season Wrapped ----------
+    {
+      const nm = rid=> T[rid] ? T[rid].team : '';
+      const teamGames = rid=> games.filter(g=> g.a.roster_id === rid || g.b.roster_id === rid).map(g=>{
+        const mineA = g.a.roster_id === rid;
+        const s = mineA ? g.sa : g.sb, o = mineA ? g.sb : g.sa;
+        return { w: g.week, s, o, opp: nm(mineA ? g.b.roster_id : g.a.roster_id), won: g.winner === rid, lost: g.loser === rid, margin: g.margin };
+      });
+      WR.teamStats = teams.map(t=>{
+        const gs = teamGames(t.rid);
+        const by = (fn, dir)=> gs.length ? gs.slice().sort((x,y)=> dir * (fn(y) - fn(x)))[0] : null;
+        const wins = gs.filter(g=> g.won), losses = gs.filter(g=> g.lost);
+        return {
+          name: t.team, rid: t.rid, rec: t.rec, pf: t.pf, pa: t.pa, avg: t.avg, rank: standRank[t.rid], of: nTeams,
+          apPct: t.apG ? t.apW / t.apG : null, streak: t.streak,
+          best: by(g=> g.s, 1), worst: by(g=> g.s, -1),
+          bigWin: wins.length ? wins.sort((x,y)=> y.margin - x.margin)[0] : null,
+          worstLoss: losses.length ? losses.sort((x,y)=> y.margin - x.margin)[0] : null
+        };
+      });
+      const actual = teams.slice().sort((a,b)=> standRank[a.rid] - standRank[b.rid]);
+      WR.actual = actual.map(t=> ({ name: t.team, stat: t.rec }));
+      WR.perfect = teams.slice().sort((a,b)=> ((opt[b.rid].w + 0.5 * opt[b.rid].t) - (opt[a.rid].w + 0.5 * opt[a.rid].t)) || (b.pf - a.pf))
+        .map(t=> ({ name: t.team, stat: `${opt[t.rid].w}-${opt[t.rid].l}${opt[t.rid].t ? '-' + opt[t.rid].t : ''}` }));
+      WR.median = teams.slice().sort((a,b)=> rankCombined[a.rid] - rankCombined[b.rid])
+        .map(t=> ({ name: t.team, stat: `${t.wins + med[t.rid].w}-${t.losses + med[t.rid].l}` }));
+      const jt = teams.slice().sort((a,b)=> b.weekHigh - a.weekHigh)[0];
+      if(jt && jt.weekHighWeek != null){
+        const sc = scoreByWeek[jt.weekHighWeek] || {};
+        WR.jugg = { team: jt.team, week: jt.weekHighWeek, scores: Object.keys(sc).filter(rid=> T[rid]).map(rid=> ({ name: nm(Number(rid)), s: sc[rid] })).sort((a,b)=> b.s - a.s) };
+      }
     }
 
     // ================= Tone: every award is good, funny or bad =================
@@ -9184,7 +9724,8 @@ body{padding-left:env(safe-area-inset-left);padding-right:env(safe-area-inset-ri
         closeGames: games.filter(g=> g.winner != null && g.margin < AWARD_CLOSE_MARGIN).length,
         blowouts: games.filter(g=> g.margin >= AWARD_BLOWOUT_MARGIN).length,
         trades: txns.filter(x=> x.type === 'trade').length, pickups: adds.length,
-        avgScore: (()=>{ const v = []; regWeeks.forEach(w=> Object.values(scoreByWeek[w] || {}).forEach(x=> v.push(x))); return v.length ? v.reduce((s, x)=> s + x, 0) / v.length : 0; })()
+        avgScore: (()=>{ const v = []; regWeeks.forEach(w=> Object.values(scoreByWeek[w] || {}).forEach(x=> v.push(x))); return v.length ? v.reduce((s, x)=> s + x, 0) / v.length : 0; })(),
+        ...WR
       }
     };
   }
@@ -9236,7 +9777,7 @@ body{padding-left:env(safe-area-inset-left);padding-right:env(safe-area-inset-ri
   }
 
   function recapsStorageKey(){ return 'league-recaps:' + state.leagueId; }
-  const RECAPS_SCHEMA_VERSION = 10;
+  const RECAPS_SCHEMA_VERSION = 12;
 
   async function ensureRecapsFresh(force){
     if(!state.leagueId || !state.matchups || !state.matchups.length) return;
@@ -9602,86 +10143,509 @@ body{padding-left:env(safe-area-inset-left);padding-right:env(safe-area-inset-ri
     'linear-gradient(140deg,#f953c6 0%,#b91d73 100%)', 'linear-gradient(140deg,#0f2027 0%,#2c5364 100%)', 'linear-gradient(140deg,#ffb347 0%,#ff5e62 100%)'
   ];
 
+  // ================= Season Wrapped v3: one bespoke animated scene per screen =================
+  const wrReduce = ()=> !!(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches);
+  // Slide clock that stops while paused, so scenes freeze and resume in step
+  function wrNow(){ const c = WRAP.clock || { pausedTotal: 0, pausedAt: 0 }; const n = performance.now(); return n - c.pausedTotal - (WRAP.paused ? n - c.pausedAt : 0); }
+  function wrFire(t){ if(t.done || t.token !== WRAP.token) return; t.done = true; try{ t.fn(); }catch(err){ console.error(err); } }
+  function wrLater(fn, ms){
+    const t = { fn, due: wrNow() + ms, id: 0, done: false, token: WRAP.token };
+    (WRAP.slideTimers = WRAP.slideTimers || []).push(t);
+    if(!WRAP.paused) t.id = setTimeout(()=> wrFire(t), ms);
+    return t;
+  }
+  function wrClearTimers(){ (WRAP.slideTimers || []).forEach(t=>{ clearTimeout(t.id); t.done = true; }); WRAP.slideTimers = []; }
+  function wrHoldTimers(){ (WRAP.slideTimers || []).forEach(t=> clearTimeout(t.id)); }
+  function wrResumeTimers(){ const now = wrNow(); (WRAP.slideTimers || []).forEach(t=>{ if(!t.done){ clearTimeout(t.id); t.id = setTimeout(()=> wrFire(t), Math.max(0, t.due - now)); } }); }
+  // Frame loop on the slide clock; fn(elapsedMs) returns false to stop
+  function wrLoop(fn){ const tok = WRAP.token, t0 = wrNow(); const step = ()=>{ if(tok !== WRAP.token) return; if(fn(wrNow() - t0) === false) return; requestAnimationFrame(step); }; requestAnimationFrame(step); }
+  function wrFxRoot(st){ return (st && st.closest && st.closest('.wr-stage')) || st; }
+  function wrFlash(st, color, ms){
+    const root = wrFxRoot(st); if(!root || wrReduce()) return;
+    const f = document.createElement('div'); f.className = 'wr-flash'; f.style.background = color || '#fff'; f.style.animationDuration = (ms || 420) + 'ms';
+    root.appendChild(f); wrLater(()=> f.remove(), (ms || 420) + 60);
+  }
+  function wrShake(st, big){ const root = wrFxRoot(st); if(!root || wrReduce()) return; root.classList.remove('wr-shk', 'wr-shk-big'); void root.offsetWidth; root.classList.add(big ? 'wr-shk-big' : 'wr-shk'); }
+  function wrCount(el, target, dur, dec){
+    if(!el) return; const d = dec || 0; const fmt = v=> Number(v).toLocaleString('en-US', { minimumFractionDigits: d, maximumFractionDigits: d });
+    if(wrReduce()){ el.textContent = fmt(target); return; }
+    wrLoop(t=>{ const p = Math.min(1, t / (dur || 1000)); el.textContent = fmt(target * (1 - Math.pow(1 - p, 3))); return p < 1; });
+  }
+  // Particle burst: emoji or '#color' bits flung out with gravity
+  function wrBurst(st, o){
+    if(wrReduce()) return;
+    const root = wrFxRoot(st); if(!root) return;
+    const rb = root.getBoundingClientRect();
+    let x = rb.width / 2, y = rb.height / 2;
+    if(o.from && o.from.getBoundingClientRect){ const b = o.from.getBoundingClientRect(); x = b.left - rb.left + b.width / 2; y = b.top - rb.top + b.height / 2; }
+    else if(o.at){ x = o.at[0] * rb.width; y = o.at[1] * rb.height; }
+    const layer = document.createElement('div'); layer.className = 'wr-fx'; root.appendChild(layer);
+    const items = o.items || ['✨'], n = o.n || 20, sp = o.speed || 480, g = o.gravity == null ? 900 : o.gravity, life = (o.life || 1.6) * 1000;
+    const spread = (o.spread == null ? 360 : o.spread) * Math.PI / 180, ang = (o.angle == null ? -90 : o.angle) * Math.PI / 180;
+    const size = o.size || [16, 34];
+    const ps = [];
+    for(let i = 0; i < n; i++){
+      const el = document.createElement('span'); const it = items[i % items.length]; const s = size[0] + Math.random() * (size[1] - size[0]);
+      if(it.charAt(0) === '#'){ el.className = 'wr-bit'; el.style.background = it; el.style.width = (s * .45) + 'px'; el.style.height = (s * .75) + 'px'; }
+      else { el.textContent = it; el.style.fontSize = s + 'px'; }
+      const a = ang + (Math.random() - .5) * spread, v = sp * (.45 + Math.random() * .75);
+      ps.push({ el, vx: Math.cos(a) * v, vy: Math.sin(a) * v, vr: (Math.random() - .5) * 720 });
+      layer.appendChild(el);
+    }
+    wrLoop(t=>{
+      const s = t / 1000, fade = Math.max(0, 1 - Math.max(0, t - life * .6) / (life * .4));
+      ps.forEach(p=>{ p.el.style.transform = `translate(${x + p.vx * s}px, ${y + p.vy * s + .5 * g * s * s}px) translate(-50%,-50%) rotate(${p.vr * s}deg)`; p.el.style.opacity = fade; });
+      if(t >= life){ layer.remove(); return false; }
+    });
+  }
+  function wrFireworks(st, count, gap){
+    const pal = [['#FFE27A', '#fff', '#FFB86B'], ['#FF8FB1', '#fff', '#FFE27A'], ['#7CF3D0', '#fff', '#9FB4FF'], ['#9FB4FF', '#fff', '#E2C8FF']];
+    for(let i = 0; i < count; i++) wrLater(()=> wrBurst(st, { at: [.15 + Math.random() * .7, .14 + Math.random() * .36], items: pal[i % pal.length].concat(['✨']), n: 28, speed: 340, gravity: 240, life: 1.3, size: [8, 16] }), i * (gap || 400));
+  }
+  function wrConfetti(stage, n){
+    if(wrReduce()) return;
+    const box = document.createElement('div'); box.className = 'wr-confetti';
+    const colors = ['#FFE27A', '#FFFFFF', '#7CF3D0', '#FF8FB1', '#9FB4FF', '#FFB86B'];
+    for(let i = 0; i < n; i++){
+      const p = document.createElement('i');
+      p.style.left = (Math.random() * 100) + '%'; p.style.background = colors[i % colors.length];
+      p.style.animationDelay = (Math.random() * .6) + 's'; p.style.animationDuration = (2.2 + Math.random() * 1.6) + 's';
+      p.style.setProperty('--dx', ((Math.random() - .5) * 160) + 'px'); p.style.setProperty('--rot', (Math.random() * 720 - 360) + 'deg');
+      box.appendChild(p);
+    }
+    wrFxRoot(stage).appendChild(box); wrLater(()=> box.remove(), 4500);
+  }
+  function wrRevealHtml(a){
+    return `<div class="wr-reveal"><div class="wr-award">${escapeHtml(a.title)}</div><div class="wr-winner">${a.winners.map(x=> escapeHtml(x.team)).join(' <span>&</span> ')}</div><div class="wr-stat">${escapeHtml(a.winners[0].stat || '')}</div>${a.blurb ? `<div class="wr-blurb">${escapeHtml(a.blurb)}</div>` : ''}</div>`;
+  }
+  function wrReveal(st, a){
+    const r = st.querySelector('.wr-reveal'); if(!r || r.classList.contains('in')) return;
+    r.classList.add('in');
+    wrLater(()=>{
+      const tone = (a && a.tone) || 'good', ic = a ? sculptFor(a) : '🏆';
+      wrShake(st);
+      wrBurst(st, { from: r.querySelector('.wr-winner'), items: tone === 'good' ? ['#FFE27A', '#fff', '✨', ic] : tone === 'funny' ? [ic, '😂', '#fff', '#FF8FB1'] : [ic, '💀', '#fff', '#9FB4FF'], n: 22, speed: 520, gravity: 700, life: 1.5, size: [12, 30] });
+    }, 280);
+  }
+
   function wrappedSlides(snapshot, all){
     const league = (state.league && state.league.name) || 'Your league';
     const season = state.season || '';
     const W = snapshot.wrapped || {};
-    const find = id=> all.find(a=> a.id === id);
+    const find = id=> all.find(a=> a.id === id && !a.empty && a.winners && a.winners.length);
     const slides = [];
-    const fmt = n=> Number(n || 0).toLocaleString('en-US', { maximumFractionDigits: 0 });
-    slides.push({ html: `<div class="wr-kicker">${escapeHtml(league)} · ${escapeHtml(season)}</div>
-      <h1 class="wr-huge">Your season,<br>wrapped.</h1>
-      <p class="wr-lead">${W.weeks || (snapshot.regWeeks || []).length} weeks. ${W.teams || wallTeamCounts(all).length} teams. ${all.length} trophies.<br>Let's relive it.</p>` });
+    const esc = escapeHtml;
+    const f1 = n=> (Math.round((Number(n) || 0) * 10) / 10).toFixed(1);
+    const plural = (n, w)=> `${w}${n === 1 ? '' : (w.endsWith('s') ? 'es' : 's')}`;
+    const letters = (txt, base)=> [...txt].map((c, i)=> c === '\n' ? '<br>' : c === ' ' ? ' ' : `<span style="--i:${(base || 0) + i}">${esc(c)}</span>`).join('');
+    const statue = (a, cls)=> `<div class="wr-statue ${cls || ''}">${trophySvg(a)}</div>`;
+    const teamsList = wallTeamCounts(all);
+    const nTeams = Array.isArray(W.teams) ? W.teams.length : (W.teams || teamsList.length);
+    const scene = (a, lead, cls, art, mount, revealAt, ms)=> ({ ms: ms || 8200, readyAt: (revealAt || 2600) + 900,
+      html: `<div class="wr-kicker">${esc(lead)}</div><div class="wr-scene ${cls}">${art}</div>${wrRevealHtml(a)}`,
+      mount: st=>{ const sc = st.querySelector('.wr-scene'); if(mount) mount(st, sc); wrLater(()=> wrReveal(st, a), revealAt || 2600); } });
+    // Reading time: ~240 words a minute, counted from when the last text lands.
+    // Tables, reels and lists count as a couple of words a row (they are scanned, not read).
+    const WR_WORD_MS = 250, WR_SETTLE_MS = 1400, WR_MAX_MS = 20000;
+    const wordsIn = h=>{
+      let rows = 0;
+      const s = String(h || '')
+        .replace(/<div class="wr-kicker">[\s\S]*?<\/div>/, ' ')
+        .replace(/<svg[\s\S]*?<\/svg>/g, ' ')
+        .replace(/<b><span class="wr-dg"[\s\S]*?<\/b>/g, ' 0 ')
+        .replace(/<h1 class="wr-huge wr-drop">[\s\S]*?<\/h1>/g, ' a b c ')
+        .replace(/<div class="wr-jbar[\s\S]*?<span class="wr-jname">[\s\S]*?<\/span><\/div>/g, ()=>{ rows += .5; return ' '; })
+        .replace(/<div class="wr-strip">[\s\S]*?<\/div><\/div>/g, ()=>{ rows += 1; return ' '; })
+        .replace(/<div class="wr-rrow[\s\S]*?<span class="wr-rmove"><\/span><\/div>/g, ()=>{ rows += 1; return ' '; })
+        .replace(/<div class="wr-grow"[\s\S]*?<\/span><\/div>/g, ()=>{ rows += 1; return ' '; })
+        .replace(/<div class="wr-f1lane">[\s\S]*?<\/span><\/div>/g, ()=>{ rows += 1; return ' '; })
+        .replace(/<[^>]+>/g, ' ').replace(/&[a-z#0-9]+;/gi, ' ');
+      return (s.match(/[A-Za-z0-9][^\s]*/g) || []).length + rows * 2;
+    };
+    const readMs = h=> WR_SETTLE_MS + wordsIn(h) * WR_WORD_MS;
+    const parseGame = d=> ({ opp: (/over (.+?),\s*Week/.exec(d || '') || [])[1] || 'Their opponent', sc: /([\d.]+)\s*[–-]\s*([\d.]+)/.exec(d || '') || [] });
+
+    // ---- Intro: letters drop, a football spirals through ----
+    slides.push({ ms: 5600, readyAt: 2400, html: `<div class="wr-kicker">${esc(league)} · ${esc(season)}</div>
+      <h1 class="wr-huge wr-drop">${letters('Your season,\nwrapped.')}</h1>
+      <p class="wr-lead wr-late">${W.weeks || (snapshot.regWeeks || []).length} weeks. ${nTeams} teams. ${all.length} trophies.<br>Let's relive it.</p>
+      <div class="wr-ball">🏈</div>`,
+      mount: st=>{
+        wrLater(()=>{ wrShake(st); wrBurst(st, { from: st.querySelector('.wr-drop'), items: ['🏈', '✨', '#FFE27A', '#fff'], n: 22, speed: 520, gravity: 600, life: 1.4 }); }, 1500);
+        wrLater(()=> st.querySelectorAll('.wr-late').forEach(e=> e.classList.add('in')), 1900);
+      } });
+
+    // ---- Numbers: scoreboard odometers ----
     if(W.totalPts){
-      slides.push({ html: `<div class="wr-kicker">The season in numbers</div>
-        <div class="wr-stats">
-          <div><b data-count="${Math.round(W.totalPts)}">0</b><span>points scored league-wide</span></div>
-          <div><b data-count="${W.games || 0}">0</b><span>${W.games === 1 ? 'matchup' : 'matchups'} played</span></div>
-          <div><b data-count="${W.closeGames || 0}">0</b><span>decided by under 5 points</span></div>
-          <div><b data-count="${W.pickups || 0}">0</b><span>waiver & free-agent ${W.pickups === 1 ? 'pickup' : 'pickups'}</span></div>
-          <div><b data-count="${W.trades || 0}">0</b><span>${W.trades === 1 ? 'trade' : 'trades'}</span></div>
-          <div><b data-count="${Math.round(W.avgScore || 0)}">0</b><span>points in an average week</span></div>
-        </div>` });
+      const odo = n=> [...Math.round(n).toLocaleString('en-US')].map(ch=> /\d/.test(ch) ? `<span class="wr-dg" data-d="${ch}"><span>${'01234567890123456789'.split('').map(x=> `<i>${x}</i>`).join('')}</span></span>` : `<span class="wr-sep">${ch}</span>`).join('');
+      const items = [[W.totalPts, 'points scored league-wide'], [W.games || 0, `${plural(W.games, 'matchup')} played`], [W.closeGames || 0, 'decided by under 5 points'], [W.pickups || 0, `waiver & free-agent ${plural(W.pickups, 'pickup')}`], [W.trades || 0, plural(W.trades, 'trade')], [W.avgScore || 0, 'points in an average week']];
+      slides.push({ ms: 7200, readyAt: 4600, html: `<div class="wr-kicker">The season in numbers</div>
+        <div class="wr-stats odo">${items.map(([v, l])=> `<div class="wr-otile"><b>${odo(v)}</b><span>${esc(l)}</span></div>`).join('')}</div>`,
+        mount: st=>{
+          st.querySelectorAll('.wr-otile').forEach((tile, k)=> wrLater(()=>{
+            tile.classList.add('in');
+            tile.querySelectorAll('.wr-dg').forEach((dg, j)=>{ const strip = dg.firstElementChild; strip.style.transitionDelay = (j * 70) + 'ms'; strip.style.transform = `translateY(-${10 + Number(dg.dataset.d)}em)`; });
+            wrLater(()=> wrBurst(st, { from: tile.querySelector('b'), items: ['#fff', '#FFE27A'], n: 10, speed: 260, gravity: 500, life: .8, size: [6, 12] }), 1400);
+          }, 250 + k * 420));
+        } });
     }
-    const FEATURE = [
-      ['juggernaut', 'One week. One team. One ridiculous number.'],
-      ['streak', 'For a while there, nobody could touch them.'],
-      ['photofinish', 'The closest call of the year.'],
-      ['blowout', '…and the least close.'],
-      ['unlucky', 'Somebody had to be the unluckiest.'],
-      ['fraud', '…and somebody got away with it.'],
-      ['benchmill', 'All those points. None of them counted.'],
-      ['facepalm', 'The lineup decision we\'re still talking about.'],
-      ['sleeperpick', 'The draft-day steal.'],
-      ['bust', '…and the draft-day regret.'],
-      ['wizard', 'Found gold on the waiver wire.'],
-      ['shopping', 'Could not stop hitting "add".'],
-      ['nightowl', 'Making roster moves at 2 AM.'],
-      ['nemesis', 'Some matchups were personal.'],
-      ['perfectworld', 'In a world of perfect lineups…'],
-      ['guillotine', 'If we\'d been a guillotine league…'],
-      ['f1champ', 'If every week were a Grand Prix…'],
-      ['relegated', 'If we played by Premier League rules…']
-    ];
-    FEATURE.forEach(([id, lead])=>{
-      const a = find(id);
-      if(!a) return;
-      const w = a.winners;
-      slides.push({ html: `<div class="wr-kicker">${escapeHtml(lead)}</div>
-        <div class="wr-trophy">${trophySvg(a)}</div>
-        <div class="wr-award">${escapeHtml(a.title)}</div>
-        <div class="wr-winner">${w.map(x=> escapeHtml(x.team)).join(' <span>&</span> ')}</div>
-        <div class="wr-stat">${escapeHtml(w[0].stat || '')}</div>
-        ${w[0].detail ? `<div class="wr-detail">${escapeHtml(w[0].detail)}</div>` : ''}` });
-    });
-    // every team gets its moment: trophy count + their best, funniest and roughest award
-    const teams = wallTeamCounts(all);
-    const order = {}; AWARD_GROUPS.forEach((g, i)=> order[g.key] = i);
-    const pick = (list, tone)=> list.filter(a=> (a.tone || 'good') === tone).sort((x,y)=> (order[x.group] ?? 99) - (order[y.group] ?? 99))[0];
-    const mine = teams.find(t=> t.rid === state.myRosterId);
-    const teamOrder = mine ? [mine].concat(teams.filter(t=> t !== mine)) : teams.slice().reverse();
-    if(teamOrder.length) slides.push({ html: `<div class="wr-kicker">Now, team by team</div><h1 class="wr-huge">Everybody<br>gets a moment.</h1>${mine ? '<p class="wr-lead">Starting with you.</p>' : ''}` });
-    teamOrder.forEach(t=>{
+
+    // ---- The Juggernaut: T-rex stomps everyone else's score flat ----
+    const jug = find('juggernaut');
+    if(jug && W.jugg && W.jugg.scores && W.jugg.scores.length > 1){
+      const max = Math.max(...W.jugg.scores.map(x=> x.s)) || 1;
+      const bars = W.jugg.scores.map(x=> `<div class="wr-jbar${x.name === W.jugg.team ? ' hero' : ''}" data-h="${Math.max(8, x.s / max * 100)}"><span class="wr-jval">${f1(x.s)}</span><i></i><span class="wr-jname">${esc(x.name)}</span></div>`).join('');
+      slides.push({ ms: 8800, readyAt: 4800, html: `<div class="wr-kicker">One week. One team. One ridiculous number.</div>
+        <div class="wr-award">Week ${W.jugg.week} scoreboard</div>
+        <div class="wr-jstage"><div class="wr-jdino">${esc(sculptFor(jug))}</div><div class="wr-jbars">${bars}</div></div>${wrRevealHtml(jug)}`,
+        mount: st=>{
+          const barsEl = st.querySelectorAll('.wr-jbar'), dino = st.querySelector('.wr-jdino');
+          barsEl.forEach(b=> b.querySelector('i').style.height = '6%');
+          wrLater(()=> barsEl.forEach(b=> b.querySelector('i').style.height = (b.classList.contains('hero') ? 40 : b.getAttribute('data-h') * .9) + '%'), 250);
+          wrLater(()=>{ const h = st.querySelector('.wr-jbar.hero i'); if(h) h.style.height = '100%'; }, 1300);
+          const jump = (ms, big)=> wrLater(()=>{ dino.classList.remove('drop', 'hop'); void dino.offsetWidth; dino.classList.add(big ? 'drop' : 'hop'); }, ms);
+          const land = (ms, h)=> wrLater(()=>{
+            barsEl.forEach(b=>{ if(!b.classList.contains('hero')){ const i = b.querySelector('i'); i.style.transition = 'height .22s ease-in'; i.style.height = h + '%'; b.classList.add('crushed'); } });
+            wrShake(st, true); wrBurst(st, { from: dino, items: ['💨', '💥', '#fff'], n: 14, speed: 420, gravity: 300, angle: -90, spread: 170, life: 1 });
+          }, ms);
+          jump(1900, true); land(2450, 12); jump(2900); land(3450, 3);
+          wrLater(()=> wrReveal(st, jug), 3900);
+        } });
+    }
+
+    // ---- Story beats: a different scene for each ----
+    const SCENES = {
+      streak: a=>{
+        const n = Math.max(2, Math.min(12, parseInt(a.winners[0].stat, 10) || 5));
+        return scene(a, 'For a while there, nobody could touch them.', 'sc-streak', `<div class="wr-fuse">${'<span>W</span>'.repeat(n)}</div>${statue(a, 'sm')}`, (st, sc)=>{
+          sc.querySelectorAll('.wr-fuse span').forEach((t, i)=> wrLater(()=>{ t.classList.add('lit'); wrBurst(st, { from: t, items: ['🔥', '#FFB86B'], n: 5, speed: 160, gravity: -260, angle: -90, spread: 70, life: .8, size: [10, 20] }); }, 300 + i * 190));
+          wrLater(()=>{ const s = sc.querySelector('.wr-statue'); s.classList.add('onfire'); wrShake(st); wrBurst(st, { from: s, items: ['🔥'], n: 26, speed: 520, gravity: 300, angle: -90, spread: 80, life: 1.4, size: [18, 40] }); }, 400 + n * 190);
+        }, 1000 + n * 190, 7000 + n * 190);
+      },
+      photofinish: a=>{
+        const w = a.winners[0], g = parseGame(w.detail);
+        return scene(a, 'The closest call of the year.', 'sc-photo', `<div class="wr-track"><div class="wr-finish"></div>
+          <div class="wr-lane"><span class="wr-runner">🏃</span><span class="wr-lname">${esc(w.team)}${g.sc[1] ? ` <b>${g.sc[1]}</b>` : ''}</span></div>
+          <div class="wr-lane"><span class="wr-runner">🏃</span><span class="wr-lname">${esc(g.opp)}${g.sc[2] ? ` <b>${g.sc[2]}</b>` : ''}</span></div>
+          <div class="wr-snap">📸 Photo finish</div></div>`, (st, sc)=>{
+          const rs = sc.querySelectorAll('.wr-runner'), track = sc.querySelector('.wr-track'), fin = sc.querySelector('.wr-finish'), T = 2600;
+          wrLoop(t=>{
+            const Wd = track.clientWidth - 50; fin.style.left = (.9 * Wd + 44) + 'px';
+            const u = Math.min(1, t / T), e = u < .5 ? 2 * u * u : 1 - Math.pow(-2 * u + 2, 2) / 2, wob = (1 - u) * .05;
+            const p0 = e * .9 + wob * Math.sin(t / 170), p1 = e * .885 + wob * Math.sin(t / 170 + 2.4);
+            rs[0].style.transform = `translateX(${Math.max(0, p0) * Wd}px) scaleX(-1)`; rs[1].style.transform = `translateX(${Math.max(0, p1) * Wd}px) scaleX(-1)`;
+            return u < 1;
+          });
+          wrLater(()=>{ wrFlash(st, '#fff', 650); sc.classList.add('snapped'); }, T + 60);
+        }, 3400);
+      },
+      blowout: a=>{
+        const w = a.winners[0], g = parseGame(w.detail), s1 = parseFloat(g.sc[1]) || 0, s2 = parseFloat(g.sc[2]) || 0;
+        return scene(a, '…and the least close.', 'sc-blow', `<div class="wr-board"><div class="wr-side win"><b>0</b><span>${esc(w.team)}</span></div><div class="wr-side lose"><b>0</b><span class="wr-letters">${[...g.opp].map(c=> `<i>${c === ' ' ? '&nbsp;' : esc(c)}</i>`).join('')}</span></div></div>`, (st, sc)=>{
+          const [b1, b2] = sc.querySelectorAll('.wr-side b');
+          wrCount(b1, s1, 1700, 1); wrCount(b2, s2, 700, 1);
+          wrLater(()=>{
+            sc.querySelectorAll('.wr-letters i, .wr-side.lose b').forEach((el, i)=>{ el.style.setProperty('--dx', (300 + Math.random() * 500) + 'px'); el.style.setProperty('--dy', ((Math.random() - .6) * 260) + 'px'); el.style.setProperty('--r', ((Math.random() - .5) * 900) + 'deg'); el.style.transitionDelay = (i * 35) + 'ms'; });
+            sc.classList.add('gust'); wrShake(st);
+            wrBurst(st, { at: [0, .42], items: ['💨'], n: 14, speed: 1100, gravity: 0, angle: 0, spread: 25, life: 1.1, size: [26, 48] });
+          }, 1950);
+        }, 2900);
+      },
+      unlucky: a=> scene(a, 'Somebody had to be the unluckiest.', 'sc-unlucky', `<div class="wr-rain">${Array.from({ length: 34 }, ()=> `<i style="left:${(Math.random() * 100).toFixed(1)}%;animation-delay:${(Math.random()).toFixed(2)}s;animation-duration:${(.5 + Math.random() * .4).toFixed(2)}s"></i>`).join('')}</div><div class="wr-cloud">🌧️</div>${statue(a)}<div class="wr-bolt">⚡</div><div class="wr-cat">🐈‍⬛</div>`, (st, sc)=>{
+        wrLater(()=>{ sc.classList.add('strike'); wrFlash(st, '#FFF6B0', 500); wrShake(st, true); wrBurst(st, { from: sc.querySelector('.wr-statue'), items: ['⚡', '#FFF6B0', '💨'], n: 14, speed: 380, gravity: 500, life: 1, size: [14, 30] }); }, 1700);
+      }, 2800),
+      fraud: a=> scene(a, '…and somebody got away with it.', 'sc-fraud', `${statue(a, 'gold')}<div class="wr-mag">🔍</div><div class="wr-stamp">FRAUD</div>`, (st, sc)=>{
+        wrLater(()=> wrBurst(st, { from: sc.querySelector('.wr-statue'), items: ['✨', '⭐', '#FFE27A'], n: 16, speed: 260, gravity: 0, life: 1.2, size: [12, 24] }), 300);
+        wrLater(()=>{ sc.classList.add('busted'); wrShake(st, true); wrFlash(st, '#ff3b3b', 350); }, 2150);
+      }, 2900),
+      benchmill: a=>{
+        const v = parseFloat(a.winners[0].stat) || 0, coins = ['💰', '💵', '🪙'];
+        return scene(a, 'All those points. None of them counted.', 'sc-bench', `<div class="wr-coins">${Array.from({ length: 30 }, (_, i)=> `<span style="--x:${(14 + Math.random() * 72).toFixed(1)}%;--y:${(Math.floor(i / 8) * 16 + Math.random() * 8).toFixed(0)}px;animation-delay:${(i * .07).toFixed(2)}s">${coins[i % 3]}</span>`).join('')}</div><div class="wr-bench">🪑</div><div class="wr-meter"><b>0</b><span>points on the bench</span></div>`, (st, sc)=>{
+          wrCount(sc.querySelector('.wr-meter b'), v, 2300, 1);
+        }, 2900);
+      },
+      facepalm: a=>{
+        let p = '';
+        for(let i = 0; i < 9; i++){ const ang = i / 9 * Math.PI * 2 + Math.random() * .4; let x = 200, y = 150, d = 'M200 150'; for(let k = 0; k < 4; k++){ const r = 22 + Math.random() * 30; x += Math.cos(ang + (Math.random() - .5) * .7) * r; y += Math.sin(ang + (Math.random() - .5) * .7) * r; d += ` L${x.toFixed(0)} ${y.toFixed(0)}`; } p += `<path d="${d}"/>`; }
+        return scene(a, 'The lineup decision we\'re still talking about.', 'sc-face', `${statue(a)}<div class="wr-hand">🤦</div><svg class="wr-crack" viewBox="0 0 400 300" preserveAspectRatio="none" aria-hidden="true">${p}</svg>`, (st, sc)=>{
+          wrLater(()=>{ sc.classList.add('smack'); wrShake(st, true); wrFlash(st, '#fff', 260); }, 850);
+        }, 2300);
+      },
+      sleeperpick: a=> scene(a, 'The draft-day steal.', 'sc-sleeper', `<div class="wr-rays"></div><div class="wr-zz"><span>💤</span><span>💤</span><span>💤</span></div><div class="wr-sleepy">😴</div><div class="wr-gem">💎</div>`, (st, sc)=>{
+        wrLater(()=>{ sc.classList.add('wake'); wrFlash(st, '#CFE0FF', 400); wrBurst(st, { from: sc.querySelector('.wr-gem'), items: ['✨', '💎', '#9FB4FF', '#fff'], n: 26, speed: 480, gravity: 400, life: 1.4, size: [12, 28] }); }, 2000);
+      }, 2700),
+      bust: a=> scene(a, '…and the draft-day regret.', 'sc-bust', `<div class="wr-balloon"><span>🎈</span><em>${esc((a.winners[0].stat || '').replace(/\s*\(.*\)$/, ''))}</em></div>`, (st, sc)=>{
+        wrLater(()=>{ sc.classList.add('popped'); wrFlash(st, '#ff6b6b', 300); wrShake(st, true); wrBurst(st, { from: sc.querySelector('.wr-balloon'), items: ['💥', '#FF4D4D', '#fff', '📉'], n: 30, speed: 640, gravity: 900, life: 1.4, size: [10, 30] }); }, 2500);
+      }, 3000),
+      wizard: a=> scene(a, 'Found gold on the waiver wire.', 'sc-wizard', `${statue(a, 'sm')}<div class="wr-hat">🎩</div><div class="wr-wand">🪄</div>`, (st, sc)=>{
+        const wand = sc.querySelector('.wr-wand');
+        [200, 500, 800, 1100, 1400].forEach(ms=> wrLater(()=> wrBurst(st, { from: wand, items: ['✨', '⭐', '#E2C8FF'], n: 6, speed: 200, gravity: 200, life: .9, size: [10, 20] }), ms));
+        wrLater(()=>{ sc.classList.add('poof'); wrFlash(st, '#E2C8FF', 400); wrBurst(st, { from: sc.querySelector('.wr-hat'), items: ['✨', '⭐', '💫', '#E2C8FF'], n: 24, speed: 520, gravity: 500, angle: -90, spread: 140, life: 1.3 }); }, 1750);
+      }, 2800),
+      shopping: a=>{
+        const w = a.winners[0];
+        const lines = [['MOVES', (w.stat || '').replace(/[^0-9]/g, '') || '—']].concat((w.detail || '').split(' · ').filter(Boolean).map(x=>{ const m = /^(\d+)\s+(.*)$/.exec(x); return m ? [m[2].toUpperCase(), m[1]] : [x.toUpperCase(), '']; }));
+        const items = ['📦', '🛍️', '🏈', '👟', '🧢', '📦', '🎁', '🏈'];
+        return scene(a, 'Could not stop hitting "add".', 'sc-shop', `<div class="wr-cart">🛒</div>${items.map((x, i)=> `<span class="wr-item" style="--x0:${(50 + Math.random() * 40).toFixed(0)}%;animation-delay:${(.7 + i * .16).toFixed(2)}s">${x}</span>`).join('')}
+          <div class="wr-receipt"><div><b>RECEIPT</b><i>${esc(w.team)}</i>${lines.map(([k, v])=> `<p><span>${esc(k)}</span><span>${esc(v)}</span></p>`).join('')}${(a.runners || []).slice(0, 2).map(r=> `<p class="dim"><span>${esc(r.team)}</span><span>${esc(r.stat)}</span></p>`).join('')}<p class="tot"><span>TOTAL</span><span>${esc(w.stat)}</span></p></div></div>`, (st, sc)=>{
+          wrLater(()=> sc.classList.add('print'), 2200);
+        }, 3300, 8800);
+      },
+      nightowl: a=> scene(a, 'Making roster moves at 2 AM.', 'sc-owl', `<div class="wr-night"><div class="wr-stars">${Array.from({ length: 26 }, ()=> `<i style="left:${(Math.random() * 100).toFixed(1)}%;top:${(Math.random() * 70).toFixed(1)}%;animation-delay:${(Math.random() * 2).toFixed(2)}s"></i>`).join('')}</div><div class="wr-moon">🌙</div><div class="wr-clock">11:58 PM</div><div class="wr-owl">🦉</div></div>`, (st, sc)=>{
+        const c = sc.querySelector('.wr-clock'), start = 23 * 60 + 58, end = 24 * 60 + 2 * 60 + 13;
+        wrLater(()=> wrLoop(t=>{ const p = Math.min(1, t / 2000), m = Math.round(start + (end - start) * p) % (24 * 60), h = Math.floor(m / 60); c.textContent = `${((h + 11) % 12) + 1}:${String(m % 60).padStart(2, '0')} ${h < 12 ? 'AM' : 'PM'}`; if(p >= 1) c.classList.add('hit'); return p < 1; }), 500);
+      }, 2900),
+      nemesis: a=>{
+        const w = a.winners[0], victim = (w.stat || '').replace(/^owns\s+/, '') || 'Their rival';
+        return scene(a, 'Some matchups were personal.', 'sc-nem', `<div class="wr-fight"><div class="wr-fighter l"><span>😈</span>${esc(w.team)}</div><div class="wr-fighter r"><span>😵</span>${esc(victim)}</div><div class="wr-ring"></div><div class="wr-ko">K.O.</div></div>`, (st, sc)=>{
+          wrLater(()=>{ sc.classList.add('hit'); wrShake(st, true); wrFlash(st, '#fff', 300); wrBurst(st, { from: sc.querySelector('.wr-ring'), items: ['💥', '⚡', '⭐', '#FFE27A'], n: 22, speed: 560, gravity: 600, life: 1.2 }); }, 700);
+        }, 2400);
+      }
+    };
+    Object.keys(SCENES).forEach(id=>{ const a = find(id); if(a) slides.push(SCENES[id](a)); });
+
+    // ---- Passport Stamps: fly each route, stamp each city ----
+    const pass = find('passport');
+    if(pass){
+      const cities = ((W.intl && W.intl.cities && W.intl.cities.length) ? W.intl.cities : ['London']).slice(0, 3);
+      const pts = cities.map((c, i)=> [265 + (i % 2) * 75, 55 + i * 42]);
+      const LEG = 2300;
+      slides.push({ ms: 3400 + cities.length * LEG + 2200, readyAt: 500 + cities.length * LEG + 1100, html: `<div class="wr-kicker">Some of our players needed passports.</div>
+        <div class="wr-map">
+          <svg viewBox="0 0 400 200" class="wr-map-svg" aria-hidden="true">
+            <defs><radialGradient id="wrGlobe" cx="40%" cy="35%"><stop offset="0" stop-color="rgba(255,255,255,.35)"/><stop offset="1" stop-color="rgba(255,255,255,.05)"/></radialGradient></defs>
+            <ellipse cx="200" cy="100" rx="190" ry="92" fill="url(#wrGlobe)" stroke="rgba(255,255,255,.35)"/>
+            <path d="M10 100 H390 M200 8 V192 M40 50 Q200 30 360 50 M40 150 Q200 170 360 150" stroke="rgba(255,255,255,.18)" fill="none"/>
+            <circle cx="80" cy="95" r="6" fill="#fff"/><text x="80" y="122" text-anchor="middle" fill="#fff" font-size="13" font-weight="800">USA</text>
+            ${pts.map(([x, y], i)=> `<circle cx="${x}" cy="${y}" r="5" fill="#FFE27A"/><text x="${x}" y="${y - 10}" text-anchor="middle" fill="#fff" font-size="12" font-weight="800">${esc(cities[i])}</text><path id="wrRoute${i}" class="wr-route" d="M80 95 Q${(80 + x) / 2} ${Math.min(y, 95) - 70} ${x} ${y}" fill="none" stroke="#fff" stroke-width="2" stroke-dasharray="5 6"/>`).join('')}
+          </svg>
+          ${pts.map(([x, y], i)=> `<div class="wr-pstamp" style="left:${(x / 4).toFixed(1)}%;top:${((y + 26) / 2).toFixed(1)}%">${esc(cities[i])}<small>Arrived</small></div>`).join('')}
+          <div class="wr-plane" aria-hidden="true">✈️</div>
+        </div>${wrRevealHtml(pass)}`,
+        mount: st=>{
+          const svg = st.querySelector('.wr-map-svg'), plane = st.querySelector('.wr-plane'), stamps = st.querySelectorAll('.wr-pstamp');
+          cities.forEach((c, i)=> wrLater(()=>{
+            const path = st.querySelector('#wrRoute' + i); if(!path || !path.getTotalLength) return;
+            path.classList.add('fly'); plane.classList.add('on');
+            const len = path.getTotalLength();
+            wrLoop(t=>{
+              const p = Math.min(1, t / (LEG - 300)), e = p < .5 ? 2 * p * p : 1 - Math.pow(-2 * p + 2, 2) / 2;
+              const pt = path.getPointAtLength(len * e), pt2 = path.getPointAtLength(Math.max(0, Math.min(len, len * e + 1)));
+              const box = svg.getBoundingClientRect(), sx = box.width / 400, sy = box.height / 200;
+              const ang = (pt2.x === pt.x && pt2.y === pt.y) ? 0 : Math.atan2(pt2.y - pt.y, pt2.x - pt.x) * 180 / Math.PI;
+              plane.style.transform = `translate(${pt.x * sx}px, ${pt.y * sy}px) rotate(${ang + 45}deg) scale(${1 + Math.sin(e * Math.PI) * .6})`;
+              if(p >= 1){ stamps[i].classList.add('in'); wrShake(st); wrBurst(st, { from: stamps[i], items: ['✨', '#FFE27A', '🛂'], n: 10, speed: 260, gravity: 400, life: 1, size: [10, 22] }); return false; }
+            });
+          }, 500 + i * LEG));
+          wrLater(()=> wrReveal(st, pass), 500 + cities.length * LEG + 200);
+        } });
+    }
+
+    // ---- AFC vs NFC: helmet clash ----
+    const afc = find('conf-afc'), nfc = find('conf-nfc');
+    if(afc || nfc){
+      const side = (a, k)=> a ? `<div class="wr-cn ${k}"><b>${esc(a.winners[0].team)}</b><span class="pts">0</span><em>${esc(a.winners[0].detail || '')}</em></div>` : `<div class="wr-cn ${k}"></div>`;
+      slides.push({ ms: 7600, readyAt: 3200, bg: 'linear-gradient(90deg,#5a0610 0%,#1a0b1f 50%,#06204a 100%)', html: `<div class="wr-kicker">Conference championship</div>
+        <div class="wr-clash"><div class="wr-cbadge afc">AFC</div><div class="wr-shock"></div><div class="wr-cbadge nfc">NFC</div></div>
+        <div class="wr-cnames">${side(afc, 'afc')}${side(nfc, 'nfc')}</div>
+        <div class="wr-blurb wr-late">Most starting points from each conference's players.</div>`,
+        mount: st=>{
+          wrLater(()=>{ st.querySelector('.wr-clash').classList.add('hit'); wrShake(st, true); wrFlash(st, '#fff', 350); wrBurst(st, { from: st.querySelector('.wr-shock'), items: ['💥', '⚡', '#D50A0A', '#4B7BEC', '#fff'], n: 30, speed: 620, gravity: 500, life: 1.3 }); }, 620);
+          [[afc, 'afc', 1300], [nfc, 'nfc', 1750]].forEach(([a, k, ms])=>{ if(!a) return; wrLater(()=>{ const el = st.querySelector('.wr-cn.' + k); el.classList.add('in'); wrShake(st); wrCount(el.querySelector('.pts'), parseFloat(a.winners[0].stat) || 0, 1200, 1); }, ms); });
+          wrLater(()=> st.querySelectorAll('.wr-late').forEach(e=> e.classList.add('in')), 2700);
+        } });
+      // ---- Division champions: slot machine ----
+      const divs = ['AFC East', 'AFC North', 'AFC South', 'AFC West', 'NFC East', 'NFC North', 'NFC South', 'NFC West'].map(d=> [d, find('conf-' + d.toLowerCase().replace(/\s+/g, '-'))]).filter(x=> x[1]);
+      const names = teamsList.map(t=> t.name);
+      if(divs.length && names.length) slides.push({ ms: 4600 + divs.length * 380, readyAt: 1600 + divs.length * 330, html: `<div class="wr-kicker">Division champions</div><h2 class="wr-h2">Spin the reels 🎰</h2>
+        <div class="wr-slots">${divs.map(([d, a], i)=>{ const strip = Array.from({ length: 12 }, (_, k)=> names[(k * 3 + i) % names.length]).concat(a.winners[0].team); return `<div class="wr-slot ${d.slice(0, 3).toLowerCase()}"><span class="wr-slot-lbl">${esc(d)}</span><div class="wr-slotwin"><div class="wr-strip">${strip.map(n=> `<div>${esc(n)}</div>`).join('')}</div></div><em>${esc(a.winners[0].stat)}</em></div>`; }).join('')}</div>`,
+        mount: st=>{
+          st.querySelectorAll('.wr-slot').forEach((sl, i)=>{
+            const strip = sl.querySelector('.wr-strip'), n = strip.children.length, dur = 1300 + i * 330;
+            wrLater(()=>{ strip.style.transition = `transform ${dur}ms cubic-bezier(.12,.75,.25,1.04)`; strip.style.transform = `translateY(-${(n - 1) * 34}px)`; }, 250);
+            wrLater(()=>{ sl.classList.add('hit'); wrBurst(st, { from: sl, items: ['⭐', '#FFE27A', '#fff'], n: 8, speed: 240, gravity: 400, life: .9, size: [8, 18] }); }, 250 + dur);
+          });
+        } });
+    }
+
+    // ---- Chapter: What if… (perfect lineups, the median, the guillotine) ----
+    const reorder = (a, lead, from, to, fromLabel, toLabel, opt)=>{
+      opt = opt || {}; const H = 34;
+      const hero = opt.hero || a.winners.map(x=> x.team);
+      return { ms: opt.ms || 9600, readyAt: opt.readyAt || 4700, html: `<div class="wr-kicker">${esc(lead)}</div>
+        <div class="wr-rlabel"><span class="on">${esc(fromLabel)}</span><span>→</span><span>${esc(toLabel)}</span></div>
+        <div class="wr-rank" style="height:${from.length * H}px"><div class="wr-sweep ${opt.sweep || ''}"></div>${from.map((r, i)=>{
+          const j = to.findIndex(x=> x.name === r.name), tag = (opt.tags || []).find(t=> t.name === r.name);
+          return `<div class="wr-rrow${hero.includes(r.name) ? ' hero' : ''}" data-name="${esc(r.name)}" data-to="${j}" data-from="${i}" data-stat="${esc((to[j] || {}).stat || '')}" style="top:${i * H}px"><span class="wr-rpos">${i + 1}</span><span class="wr-rname">${esc(r.name)}${tag ? ` <i class="wr-rtag2">${tag.icon}</i>` : ''}</span><span class="wr-rstat">${esc(r.stat)}</span><span class="wr-rmove"></span></div>`;
+        }).join('')}</div>${opt.after || wrRevealHtml(a)}`,
+        mount: st=>{
+          wrLater(()=> st.querySelector('.wr-sweep').classList.add('go'), 1100);
+          wrLater(()=>{
+            st.querySelectorAll('.wr-rlabel span').forEach((s, k)=> s.classList.toggle('on', k === 2));
+            st.querySelectorAll('.wr-rrow').forEach(row=>{
+              const j = Number(row.dataset.to), i = Number(row.dataset.from); if(j < 0) return; const d = i - j;
+              row.style.top = (j * H) + 'px'; row.querySelector('.wr-rpos').textContent = j + 1; row.querySelector('.wr-rstat').textContent = row.dataset.stat;
+              const mv = row.querySelector('.wr-rmove'); mv.textContent = d > 0 ? `▲${d}` : d < 0 ? `▼${-d}` : '–'; mv.className = 'wr-rmove ' + (d > 0 ? 'up' : d < 0 ? 'down' : 'same');
+              row.classList.add(d > 0 ? 'rose' : d < 0 ? 'sank' : 'held');
+            });
+            st.querySelectorAll('.wr-rtag2').forEach(t=> t.classList.add('in'));
+          }, 2000);
+          wrLater(()=>{ const h = st.querySelector('.wr-rrow.hero'); if(h) wrBurst(st, { from: h, items: [sculptFor(a), '✨', '#FFE27A'], n: 16, speed: 360, gravity: 500, life: 1.1, size: [12, 26] }); }, 3300);
+          if(opt.mount) opt.mount(st); else wrLater(()=> wrReveal(st, a), 3800);
+        } };
+    };
+    const pw = find('perfectworld'), mm = find('medianmerchant') || find('medianmonster'), mv = find('medianvictim'), gu = find('guillotine');
+    const haveWhatIf = (pw && W.actual && W.perfect) || (mm && W.actual && W.median) || (gu && W.guillotine && W.guillotine.out && W.guillotine.out.length);
+    if(haveWhatIf) slides.push({ ms: 4200, readyAt: 1400, bg: 'linear-gradient(160deg,#120a2a,#2a0f4a 60%,#0a1f3a)', html: `<div class="wr-vhs"><div class="wr-rew">⏪</div><h1 class="wr-huge wr-glitch" data-t="What if…">What if…</h1><p class="wr-lead">Same season. Different rules.</p></div>` });
+    if(pw && W.actual && W.perfect) slides.push(reorder(pw, 'In a world of perfect lineups…', W.actual, W.perfect, 'Actual standings', 'Perfect lineups', { sweep: 'rainbow' }));
+    if(mm && W.actual && W.median){
+      const tags = [{ name: mm.winners[0].team, icon: mm.id === 'medianmerchant' ? '🍀' : '👹' }].concat(mv ? [{ name: mv.winners[0].team, icon: '🥀' }] : []);
+      slides.push(reorder(mm, 'Add a game against the league median every week…', W.actual, W.median, 'Head-to-head', 'With the median', { sweep: 'median', tags, readyAt: 5200,
+        after: `<div class="wr-reveal wr-duo"><div><span>${mm.id === 'medianmerchant' ? '🍀' : '👹'} ${esc(mm.title)}</span><b>${esc(mm.winners[0].team)}</b><em>${esc(mm.winners[0].stat)}</em></div>${mv ? `<div class="bad"><span>🥀 ${esc(mv.title)}</span><b>${esc(mv.winners[0].team)}</b><em>${esc(mv.winners[0].stat)}</em></div>` : ''}</div>`,
+        mount: st=>{
+          const r = st.querySelector('.wr-reveal'), parts = r.querySelectorAll(':scope > div');
+          wrLater(()=>{ r.classList.add('in'); parts[0].classList.add('in'); wrShake(st); }, 3700);
+          if(parts[1]) wrLater(()=>{ parts[1].classList.add('in'); wrShake(st); const row = [...st.querySelectorAll('.wr-rrow')].find(x=> x.dataset.name === mv.winners[0].team); if(row) wrBurst(st, { from: row, items: ['🥀', '💧'], n: 8, speed: 160, gravity: 500, life: 1.1, size: [14, 24] }); }, 4600);
+        } }));
+    }
+    if(gu && W.guillotine && W.guillotine.out && W.guillotine.out.length){
+      const order = W.guillotine.out.map(o=> o.name).concat(W.guillotine.survivors);
+      const STEP = 560, outN = W.guillotine.out.length;
+      slides.push({ ms: 1300 + outN * STEP + 3800, readyAt: 1300 + outN * STEP + 1900, html: `<div class="wr-kicker">If we'd been a guillotine league…</div><div class="wr-award">Lowest score each week gets the chop</div>
+        <div class="wr-guil">${order.map(n=>{ const o = W.guillotine.out.find(x=> x.name === n); return `<div class="wr-grow" data-out="${o ? 1 : 0}"><i class="wr-blade"></i><span class="wr-gname">${esc(n)}</span><span class="wr-gwk">${o ? `Wk ${o.w} · ${f1(o.s)}` : '👑 Survivor'}</span></div>`; }).join('')}</div>${wrRevealHtml(gu)}`,
+        mount: st=>{
+          const rows = [...st.querySelectorAll('.wr-grow')], outs = rows.filter(r=> r.dataset.out === '1');
+          outs.forEach((r, k)=>{ const t = 1300 + k * STEP; wrLater(()=> r.classList.add('chop'), t); wrLater(()=>{ r.classList.add('fall'); wrShake(st); }, t + 220); wrLater(()=> r.classList.add('gone'), t + 520); });
+          const end = 1300 + outs.length * STEP + 300;
+          wrLater(()=> rows.filter(r=> r.dataset.out === '0').forEach(r=>{ r.classList.add('alive'); wrBurst(st, { from: r, items: ['👑', '✨', '#FFE27A', '#fff'], n: 22, speed: 460, gravity: 600, life: 1.3 }); }), end);
+          wrLater(()=> wrReveal(st, gu), end + 700);
+        } });
+    }
+
+    // ---- Chapter: What if we played a different sport? ----
+    const epl = find('eplchamp'), rel = find('relegated'), f1c = find('f1champ');
+    const mont = [['nhlpoints', 'nhl', 'GOAL!'], ['nbaroto', 'nba', 'SWISH!'], ['olympics', 'oly', 'GOLD!'], ['goldenboot', 'boot', 'GOLAZO!']].map(([id, k, shout])=> [find(id), k, shout]).filter(x=> x[0]);
+    if((epl && W.epl) || f1c || mont.length) slides.push({ ms: 4400, readyAt: 1600, bg: 'linear-gradient(160deg,#063a2e,#0d5a3a 55%,#0a2f5a)', html: `<div class="wr-kicker">Chapter two</div><div class="wr-balls">${['⚽', '🏀', '🏒', '🏎️', '🏅', '👟'].map((b, i)=> `<span style="--i:${i}">${b}</span>`).join('')}</div><h1 class="wr-huge">What if we played<br>a different sport?</h1>` });
+    if(epl && W.actual && W.epl){
+      const relNames = rel ? rel.winners.map(x=> x.team) : [];
+      slides.push(reorder(epl, 'Premier League rules: 3 for a win, 1 for a draw', W.actual, W.epl, 'Fantasy standings', 'Premier League table', { sweep: 'pitch', ms: rel ? 11400 : 9000, readyAt: rel ? 7200 : 4400,
+        after: `<div class="wr-reveal wr-duo"><div><span>⚽ Champions</span><b>${esc(epl.winners[0].team)}</b><em>${esc(epl.winners[0].stat)}</em></div>${rel ? `<div class="bad"><span>🪂 Relegated</span><b>${relNames.map(esc).join(', ')}</b><em>Down to the Championship</em></div>` : ''}</div>`,
+        mount: st=>{
+          const r = st.querySelector('.wr-reveal'), parts = r.querySelectorAll(':scope > div');
+          wrLater(()=>{ r.classList.add('in'); parts[0].classList.add('in'); wrShake(st); wrBurst(st, { from: st.querySelector('.wr-rrow.hero'), items: ['⚽', '🏆', '#fff', '#7CF3D0'], n: 22, speed: 460, gravity: 600, life: 1.3 }); }, 3600);
+          if(rel){
+            const rows = [...st.querySelectorAll('.wr-rrow')].filter(x=> relNames.includes(x.dataset.name));
+            wrLater(()=>{ const rk = st.querySelector('.wr-rank'); rk.style.setProperty('--zn', rows.length); rk.classList.add('zone'); rows.forEach(x=> x.classList.add('danger')); wrFlash(st, '#ff3b3b', 300); }, 5300);
+            wrLater(()=>{ rows.forEach((x, k)=> wrLater(()=>{ x.classList.add('trap'); wrBurst(st, { from: x, items: ['🪂'], n: 3, speed: 120, gravity: 160, angle: 90, spread: 60, life: 1.6, size: [22, 30] }); }, k * 250)); wrShake(st, true); if(parts[1]) parts[1].classList.add('in'); }, 6500);
+          }
+        } }));
+    }
+    if(f1c){
+      const grid = (W.f1 && W.f1.length ? W.f1 : [{ name: f1c.winners[0].team, stat: f1c.winners[0].stat }].concat((f1c.runners || []).map(r=> ({ name: r.team, stat: r.stat })))).slice(0, 6);
+      slides.push({ ms: 9000, readyAt: 2400 + 1200 + 900, html: `<div class="wr-kicker">If every week were a Grand Prix…</div>
+        <div class="wr-f1"><div class="wr-flag">🏁</div>${grid.map((g, i)=> `<div class="wr-f1lane"><span class="wr-car"><i>🏎️</i></span><span class="wr-f1name">${esc(g.name)}</span><span class="wr-f1pos">P${i + 1} · ${esc(String(g.stat))}</span></div>`).join('')}</div>${wrRevealHtml(f1c)}`,
+        mount: st=>{
+          const lanes = [...st.querySelectorAll('.wr-f1lane')], T = i=> 2400 + i * 260;
+          wrLoop(t=>{
+            let done = true;
+            lanes.forEach((ln, i)=>{ const Wd = ln.clientWidth - 54, u = Math.min(1, t / T(i)); if(u < 1) done = false; const e = 1 - Math.pow(1 - u, 2.2), wob = Math.sin(t / 260 + i * 1.7) * .24 * (1 - u) * u; ln.querySelector('.wr-car').style.transform = `translateX(${Math.max(0, Math.min(1, e + wob)) * Wd}px)`; if(u >= 1) ln.classList.add('fin'); });
+            return !done;
+          });
+          wrLater(()=>{ st.querySelector('.wr-f1').classList.add('won'); wrFlash(st, '#fff', 250); wrBurst(st, { from: lanes[0].querySelector('.wr-car'), items: ['🍾', '🏁', '#FFE27A', '#fff'], n: 26, speed: 560, gravity: 700, angle: -100, spread: 120, life: 1.4 }); }, T(0));
+          wrLater(()=> wrReveal(st, f1c), T(0) + 1200);
+        } });
+    }
+    if(mont.length){
+      const capOf = a=> `${a.title} ${a.winners.map(x=> x.team).join(' & ')} ${a.winners[0].stat}`;
+      const cutMs = mont.map(([a])=> Math.max(2700, 1700 + readMs(esc(capOf(a))) - WR_SETTLE_MS + 900));
+      const cutAt = cutMs.map((_, k)=> cutMs.slice(0, k).reduce((n, x)=> n + x, 0));
+      const art = {
+        nhl: `<div class="wr-net">🥅</div><div class="wr-puck"></div><div class="wr-stick">🏒</div>`,
+        nba: `<div class="wr-hoop"><i></i><b></b></div><div class="wr-bx"><div class="wr-by">🏀</div></div>`,
+        oly: `<div class="wr-medals"><span>🥈</span><span>🥇</span><span>🥉</span></div>`,
+        boot: `<div class="wr-goalnet"></div><div class="wr-boot">👟</div><div class="wr-sx"><div class="wr-sy">⚽</div></div>`
+      };
+      slides.push({ ms: cutMs.reduce((n, x)=> n + x, 0) + 500, auto: false, html: `<div class="wr-kicker">Meanwhile, in other sports…</div><div class="wr-mont">${mont.map(([a, k, shout])=> `<div class="wr-cut ${k}"><div class="wr-cutart">${art[k]}<div class="wr-shout">${shout}</div></div><div class="wr-cutcap"><span>${esc(a.icon || '')} ${esc(a.title)}</span><b>${a.winners.map(x=> esc(x.team)).join(' & ')}</b><em>${esc(a.winners[0].stat)}</em></div></div>`).join('')}</div>`,
+        mount: st=>{
+          const cuts = st.querySelectorAll('.wr-cut');
+          cuts.forEach((c, k)=>{
+            const kind = mont[k][1];
+            wrLater(()=>{ cuts.forEach(x=> x.classList.remove('on')); c.classList.add('on'); wrFlash(st, '#fff', 200); }, cutAt[k]);
+            wrLater(()=>{ wrFlash(st, kind === 'nhl' ? '#ff2a2a' : kind === 'oly' ? '#FFE27A' : '#fff', 350); wrShake(st); wrBurst(st, { from: c.querySelector('.wr-shout'), items: kind === 'nhl' ? ['🚨', '#ff2a2a', '#fff'] : kind === 'nba' ? ['🔥', '🏀', '#FFB86B'] : kind === 'oly' ? ['🏅', '✨', '#FFE27A'] : ['⚽', '✨', '#fff'], n: 18, speed: 460, gravity: 600, life: 1.2 }); }, cutAt[k] + 1000);
+          });
+        } });
+    }
+
+    // ---- Chapter: team highlight reels ----
+    const stats = {}; (W.teamStats || []).forEach(x=> stats[x.name] = x);
+    const gOrder = {}; AWARD_GROUPS.forEach((g, i)=> gOrder[g.key] = i);
+    const prio = a=> (WALL_HEADLINERS.includes(a.id) ? 0 : 100) + ({ good: 0, funny: 40, bad: 70 }[a.tone || 'good'] || 0) + (gOrder[a.group] ?? 50);
+    const mine = teamsList.find(t=> t.rid === state.myRosterId);
+    const teamOrder = mine ? [mine].concat(teamsList.filter(t=> t !== mine)) : teamsList.slice().reverse();
+    if(teamOrder.length) slides.push({ ms: 4400, readyAt: 2800, bg: 'radial-gradient(circle at 50% 40%,#2b2b38,#07070b)', html: `<div class="wr-reelintro"><div class="wr-leader"><div class="wr-sweep2"></div><span class="wr-ln">3</span></div><h1 class="wr-huge wr-reeltitle">The highlight<br>reels</h1></div>${mine ? '<p class="wr-lead wr-late">Starting with you.</p>' : ''}`,
+      mount: st=>{
+        const ln = st.querySelector('.wr-ln');
+        wrLater(()=> ln.textContent = '2', 650); wrLater(()=> ln.textContent = '1', 1300);
+        wrLater(()=>{ st.querySelector('.wr-leader').classList.add('gone'); st.querySelector('.wr-reeltitle').classList.add('in'); wrFlash(st, '#fff', 300); wrShake(st, true); }, 1950);
+        wrLater(()=> st.querySelectorAll('.wr-late').forEach(e=> e.classList.add('in')), 2600);
+      } });
+    const REEL_BG = ['linear-gradient(135deg,#0d0d14 0%,#1d1036 60%,#3a0d2e 100%)', 'linear-gradient(135deg,#071318 0%,#0d2a3a 60%,#063a2e 100%)', 'linear-gradient(135deg,#140b05 0%,#3a1d08 60%,#5a0d0d 100%)', 'linear-gradient(135deg,#05080f 0%,#10224a 60%,#2a0f4a 100%)'];
+    const gameLine = g=> `${g.won ? 'W' : g.lost ? 'L' : 'T'} ${f1(g.s)}–${f1(g.o)} vs ${esc(g.opp)} · Week ${g.w}`;
+    teamOrder.forEach((t, ti)=>{
+      const s = stats[t.name] || {}, you = t.rid === state.myRosterId;
       const won = all.filter(a=> a.winners.some(w=> w.team === t.name));
-      const good = pick(won, 'good'), funny = pick(won, 'funny'), bad = pick(won, 'bad');
-      const row = (label, a)=> a ? `<div class="wr-pick"><span class="wr-pick-label">${label}</span><span class="wr-pick-icon">${escapeHtml(sculptFor(a))}</span><span class="wr-pick-title">${escapeHtml(a.title)}</span><span class="wr-pick-stat">${escapeHtml((a.winners.find(w=> w.team === t.name) || {}).stat || '')}</span></div>` : '';
-      slides.push({ html: `<div class="wr-kicker">${t.rid === state.myRosterId ? 'Your season' : 'Season recap'}</div>
-        <div class="wr-team">${escapeHtml(t.name)}</div>
-        <div class="wr-count"><b data-count="${t.n}">0</b> troph${t.n === 1 ? 'y' : 'ies'}</div>
-        <div class="wr-picks">${row('Proudest moment', good)}${row('Funniest', funny)}${row('Roughest', bad)}</div>` });
+      const ranked = won.slice().sort((x, y)=> prio(x) - prio(y));
+      const hw = ranked.filter(a=> (a.tone || 'good') !== 'bad').slice(0, 3);
+      const shame = ranked.find(a=> a.tone === 'bad');
+      const hi = s.bigWin || s.best, lo = s.worstLoss || s.worst;
+      const statOf = a=> (a.winners.find(w=> w.team === t.name) || a.winners[0]).stat || '';
+      const cuts = [];
+      cuts.push({ cls: 'c-open', dur: 2100, html: `<div class="wr-rtag">${you ? 'Your season' : 'Season highlights'}</div><div class="wr-hname">${esc(t.name)}</div>${s.rec ? `<div class="wr-rsub"><b>${esc(s.rec)}</b><span>${ordinal(s.rank)} of ${s.of}</span></div>` : ''}`,
+        fx: st=> wrShake(st, true) });
+      if(hi) cuts.push({ cls: 'c-high', dur: 2500, html: `<div class="wr-rtag hot">The high 🔥</div><div class="wr-rbig">0</div><div class="wr-rline">${gameLine(hi)}</div>${hi.won ? `<div class="wr-rline dim">Won by ${f1(hi.margin)}</div>` : ''}`,
+        fx: (st, el)=>{ wrCount(el.querySelector('.wr-rbig'), hi.s, 900, 1); wrLater(()=>{ wrShake(st, true); wrBurst(st, { from: el.querySelector('.wr-rbig'), items: ['🔥', '💥', '#FFE27A', '#FF6A1A'], n: 26, speed: 600, gravity: 700, life: 1.3 }); }, 900); } });
+      if(lo) cuts.push({ cls: 'c-low', cold: true, dur: 2600, html: `<div class="wr-rtag cold">The low 💀</div><div class="wr-rbig wr-glitch" data-t="${f1(lo.s)}">${f1(lo.s)}</div><div class="wr-rline">${gameLine(lo)}</div>${shame ? `<div class="wr-rline dim">Also took home: ${esc(shame.icon || '')} ${esc(shame.title)}</div>` : ''}`,
+        fx: (st, el)=>{ wrShake(st, true); wrLater(()=> wrBurst(st, { from: el.querySelector('.wr-rbig'), items: ['💀', '#9FB4FF'], n: 8, speed: 200, gravity: 500, life: 1.2, size: [16, 28] }), 300); } });
+      if(s.rec){
+        const nums = [[Math.round(s.pf).toLocaleString('en-US'), 'Points for'], [f1(s.avg), 'Per week'], [s.apPct == null ? '—' : Math.round(s.apPct * 100) + '%', 'All-play wins'], [String(s.streak || 0), 'Longest win streak']];
+        cuts.push({ cls: 'c-nums', dur: 2300, html: `<div class="wr-rtag">By the numbers</div><div class="wr-rnums">${nums.map(([v, l], i)=> `<div style="--d:${(i * .22).toFixed(2)}s"><b>${esc(v)}</b><span>${l}</span></div>`).join('')}</div>`,
+          fx: st=> [0, 220, 440, 660].forEach(ms=> wrLater(()=> wrShake(st), ms + 200)) });
+      }
+      if(hw.length) cuts.push({ cls: 'c-hw', dur: 400 + hw.length * 2000, html: `<div class="wr-rtag gold">The hardware 🏆</div><div class="wr-hwstack">${hw.map(a=> `<div class="wr-hw"><div class="wr-hwt">${trophySvg(a)}</div><b>${esc(a.title)}</b><em>${esc(statOf(a))}</em></div>`).join('')}</div>`,
+        fx: (st, el)=>{ const items = el.querySelectorAll('.wr-hw'); items.forEach((h, k)=> wrLater(()=>{ items.forEach(x=> x.classList.remove('on')); h.classList.add('on'); wrFlash(st, '#FFE27A', 250); wrShake(st); wrBurst(st, { from: h.querySelector('.wr-hwt'), items: [sculptFor(hw[k]), '✨', '#FFE27A', '#fff'], n: 20, speed: 480, gravity: 600, life: 1.2 }); }, 150 + k * 2000)); } });
+      if(won.length){
+        const shown = ranked.slice(0, 12);
+        cuts.push({ cls: 'c-case', dur: 3200, html: `<div class="wr-count"><b>0</b> ${won.length === 1 ? 'trophy' : 'trophies'}</div><div class="wr-case">${shown.map((a, i)=> `<div class="wr-case-item" style="animation-delay:${(.2 + i * .12).toFixed(2)}s" title="${esc(a.title)}">${trophySvg(a)}</div>`).join('')}</div>${won.length > shown.length ? `<div class="wr-detail">+ ${won.length - shown.length} more on the trophy wall</div>` : ''}`,
+          fx: (st, el)=>{ wrCount(el.querySelector('.wr-count b'), won.length, 900, 0); wrLater(()=> wrFireworks(st, 3, 300), 500 + shown.length * 120); } });
+      }
+      const tick = [s.rec, s.pf != null ? `${Math.round(s.pf).toLocaleString('en-US')} PF` : '', s.avg != null ? `${f1(s.avg)} PPG` : '', s.apPct != null ? `${Math.round(s.apPct * 100)}% all-play` : '', s.streak ? `${s.streak}-game win streak` : '', `${won.length} ${won.length === 1 ? 'trophy' : 'trophies'}`].filter(Boolean).map(x=> `<span>★ ${esc(x)}</span>`).join('');
+      const READY = { 'c-open': 900, 'c-high': 1100, 'c-low': 1000, 'c-nums': 1300, 'c-case': 1800 };
+      cuts.forEach(c=>{ if(c.cls !== 'c-hw') c.dur = Math.max(c.dur, (READY[c.cls] || 900) + readMs(c.html) - 400); });
+      const total = cuts.reduce((n, c)=> n + c.dur, 0);
+      slides.push({ ms: total + 300, auto: false, bg: REEL_BG[ti % REEL_BG.length], html: `<div class="wr-reel"><div class="wr-speed"></div>${cuts.map(c=> `<div class="wr-cutx ${c.cls}">${c.html}</div>`).join('')}<div class="wr-ticker"><div>${tick}${tick}${tick}${tick}</div></div></div>`,
+        mount: st=>{
+          const reel = st.querySelector('.wr-reel'), els = st.querySelectorAll('.wr-cutx');
+          let at = 0;
+          cuts.forEach((c, k)=>{ wrLater(()=>{ els.forEach(e=> e.classList.remove('on')); els[k].classList.add('on'); reel.classList.toggle('cold', !!c.cold); wrFlash(st, c.cold ? '#8090a8' : '#fff', 180); if(c.fx) c.fx(st, els[k]); }, at); at += c.dur; });
+        } });
     });
-    if(teams.length >= 3){
-      const [a, b, c] = teams;
-      slides.push({ html: `<div class="wr-kicker">The trophy count</div>
-        <div class="wr-podium">
-          <div class="wr-pod wr-pod-2"><span class="wr-pod-name">${escapeHtml(b.name)}</span><span class="wr-pod-n">${b.n}</span><div class="wr-pod-step">2</div></div>
-          <div class="wr-pod wr-pod-1"><span class="wr-pod-name">${escapeHtml(a.name)}</span><span class="wr-pod-n">${a.n}</span><div class="wr-pod-step">1</div></div>
-          <div class="wr-pod wr-pod-3"><span class="wr-pod-name">${escapeHtml(c.name)}</span><span class="wr-pod-n">${c.n}</span><div class="wr-pod-step">3</div></div>
-        </div>` });
+
+    // ---- Podium + outro ----
+    if(teamsList.length >= 3){
+      const [a, b, c] = teamsList;
+      slides.push({ ms: 7800, readyAt: 3000, html: `<div class="wr-kicker">The final trophy count</div>
+        <div class="wr-podium v3">${[[b, 2], [a, 1], [c, 3]].map(([x, k])=> `<div class="wr-pod wr-pod-${k}"><span class="wr-pod-name">${k === 1 ? '<i class="wr-crown">👑</i>' : ''}${esc(x.name)}</span><span class="wr-pod-n">${x.n}</span><div class="wr-pod-step">${k}</div></div>`).join('')}</div>`,
+        mount: st=>{
+          [[3, 300], [2, 800], [1, 1300]].forEach(([k, ms])=> wrLater(()=>{ st.querySelector('.wr-pod-' + k).classList.add('up'); wrShake(st); }, ms));
+          wrLater(()=> st.querySelector('.wr-crown').classList.add('drop'), 2100);
+          wrLater(()=>{ wrFlash(st, '#FFE27A', 400); wrShake(st, true); wrFireworks(st, 6, 380); wrConfetti(st, 50); }, 2750);
+        } });
     }
-    slides.push({ html: `<h1 class="wr-huge">That's a wrap.</h1><p class="wr-lead">See you next season.</p>
-      <div class="wr-actions"><button type="button" class="wr-btn" data-wr-replay="1">↺ Watch again</button><button type="button" class="wr-btn wr-btn-solid" data-wr-close="1">See every trophy</button></div>`, final: true });
-    return slides.map((s, i)=> ({ ...s, bg: WRAP_BG[i % WRAP_BG.length] }));
+    slides.push({ final: true, html: `<h1 class="wr-huge wr-drop">${letters("That's a wrap.")}</h1><p class="wr-lead wr-late">See you next season.</p>
+      <div class="wr-actions"><button type="button" class="wr-btn" data-wr-replay="1">↺ Watch again</button><button type="button" class="wr-btn wr-btn-solid" data-wr-close="1">See every trophy</button></div>`,
+      mount: st=>{ wrLater(()=> st.querySelectorAll('.wr-late').forEach(e=> e.classList.add('in')), 1200); wrFireworks(st, 10, 650); } });
+    slides.forEach(s=>{ if(s.final || s.auto === false) return; s.ms = Math.min(WR_MAX_MS, Math.max(s.ms || WRAP_MS, (s.readyAt || 1500) + readMs(s.html))); });
+    return slides.map((s, i)=> ({ ...s, bg: s.bg || WRAP_BG[i % WRAP_BG.length] }));
   }
 
   function openWrapped(snapshot, all){
@@ -9702,6 +10666,7 @@ body{padding-left:env(safe-area-inset-left);padding-right:env(safe-area-inset-ri
   }
   function closeWrapped(){
     clearTimeout(WRAP.timer);
+    WRAP.token = (WRAP.token || 0) + 1; wrClearTimers();
     const host = document.getElementById('wrappedHost');
     if(host){ host.style.display = 'none'; host.innerHTML = ''; }
     document.body.classList.remove('modal-open');
@@ -9712,6 +10677,11 @@ body{padding-left:env(safe-area-inset-left);padding-right:env(safe-area-inset-ri
     WRAP.i = Math.max(0, Math.min(i, WRAP.slides.length - 1));
     const s = WRAP.slides[WRAP.i];
     const stage = host.querySelector('#wrStage');
+    WRAP.token = (WRAP.token || 0) + 1; wrClearTimers();
+    WRAP.clock = { pausedTotal: 0, pausedAt: 0 }; WRAP.paused = false;
+    const shellEl = host.querySelector('.wr-shell'); shellEl.classList.remove('paused');
+    const pbtn = host.querySelector('.wr-pause'); if(pbtn){ pbtn.textContent = '❚❚'; pbtn.setAttribute('aria-label', 'Pause'); }
+    stage.classList.remove('wr-shk', 'wr-shk-big');
     host.querySelector('.wr-shell').style.background = s.bg;
     host.querySelector('.wr-shell').classList.toggle('final', !!s.final);
     stage.innerHTML = `<div class="wr-slide">${s.html}</div>`;
@@ -9724,15 +10694,18 @@ body{padding-left:env(safe-area-inset-left);padding-right:env(safe-area-inset-ri
       const step = now=>{ const p = Math.min(1, (now - t0) / dur); el.textContent = Math.round(target * (1 - Math.pow(1 - p, 3))).toLocaleString('en-US'); if(p < 1) requestAnimationFrame(step); };
       requestAnimationFrame(step);
     });
+    if(typeof s.mount === 'function'){ try{ s.mount(stage.querySelector('.wr-slide')); }catch(err){ console.error(err); } }
     WRAP.paused = false;
     host.querySelector('.wr-shell').classList.remove('paused');
-    scheduleWrapped(WRAP_MS);
+    WRAP.curMs = s.ms || WRAP_MS;
+    scheduleWrapped(WRAP.curMs);
   }
   function scheduleWrapped(ms){
     clearTimeout(WRAP.timer);
     const host = document.getElementById('wrappedHost');
     const bar = host && host.querySelector('.wr-bar.now i');
-    if(bar){ bar.style.transition = 'none'; bar.style.width = ((1 - ms / WRAP_MS) * 100) + '%'; void bar.offsetWidth; bar.style.transition = `width ${ms}ms linear`; bar.style.width = '100%'; }
+    const full = WRAP.curMs || WRAP_MS;
+    if(bar){ bar.style.transition = 'none'; bar.style.width = ((1 - ms / full) * 100) + '%'; void bar.offsetWidth; bar.style.transition = `width ${ms}ms linear`; bar.style.width = '100%'; }
     WRAP.startedAt = Date.now(); WRAP.remaining = ms;
     if(WRAP.slides[WRAP.i] && WRAP.slides[WRAP.i].final){ if(bar){ bar.style.transition = 'none'; bar.style.width = '100%'; } return; }
     WRAP.timer = setTimeout(()=> showWrapped(WRAP.i + 1), ms);
@@ -9746,9 +10719,13 @@ body{padding-left:env(safe-area-inset-left);padding-right:env(safe-area-inset-ri
       clearTimeout(WRAP.timer);
       WRAP.remaining = Math.max(300, WRAP.remaining - (Date.now() - WRAP.startedAt));
       if(bar){ const w = getComputedStyle(bar).width; bar.style.transition = 'none'; bar.style.width = w; }
+      if(WRAP.clock) WRAP.clock.pausedAt = performance.now();
       WRAP.paused = true;
+      wrHoldTimers();
     }else if(!pause && WRAP.paused){
+      if(WRAP.clock) WRAP.clock.pausedTotal += performance.now() - WRAP.clock.pausedAt;
       WRAP.paused = false;
+      wrResumeTimers();
       scheduleWrapped(WRAP.remaining);
     }
     host.querySelector('.wr-shell').classList.toggle('paused', WRAP.paused);
