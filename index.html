@@ -2966,6 +2966,278 @@ body{padding-left:env(safe-area-inset-left);padding-right:env(safe-area-inset-ri
 @keyframes wrStampIn{from{transform:rotate(-10deg) scale(0);}to{transform:rotate(-10deg) scale(1);}}
 .wr-mvpname{font:900 clamp(30px,8vw,60px) var(--font-display);font-style:italic;text-transform:uppercase;line-height:.95;transform:skewX(-8deg);overflow-wrap:anywhere;}
 .wr-cutx.on .wr-mvpname{animation:wrNameSlam .55s cubic-bezier(.2,1.3,.4,1) .3s both;}
+
+/* ================= Wrapped v4 ================= */
+/* start menu */
+.wr-shell.menu .wr-bars,.wr-shell.menu .wr-chaps,.wr-shell.menu .wr-pause,.wr-shell.menu .wr-tap,.wr-shell.menu .wr-cardbtn,.wr-shell.menu .wr-mute{display:none !important;}
+.wr-menu{display:flex;flex-direction:column;align-items:center;}
+.wr-modes{display:flex;flex-direction:column;gap:10px;width:100%;max-width:420px;margin:8px 0 22px;}
+.wr-modes button{display:flex;flex-direction:column;align-items:flex-start;gap:3px;padding:14px 18px;border-radius:16px;border:2px solid rgba(255,255,255,.35);background:rgba(0,0,0,.25);color:#fff;cursor:pointer;text-align:left;min-height:56px;transition:transform .15s,background .15s,border-color .15s;}
+.wr-modes button:first-child{background:#fff;color:#1a1030;border-color:#fff;}
+.wr-modes button:hover{transform:translateY(-2px);border-color:#fff;}
+.wr-modes b{font:900 18px var(--font-body);}
+.wr-modes span{font-size:13px;font-weight:600;opacity:.8;}
+.wr-sound{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:8px;}
+.wr-soundlbl{font:800 12px var(--font-body);letter-spacing:.14em;text-transform:uppercase;opacity:.8;margin-right:4px;}
+.wr-sound button,.wr-sndfile{position:relative;display:inline-flex;align-items:center;gap:6px;min-height:44px;padding:0 14px;border-radius:999px;border:2px solid rgba(255,255,255,.35);background:rgba(0,0,0,.2);color:#fff;font:700 14px var(--font-body);cursor:pointer;overflow:hidden;}
+.wr-sound [aria-pressed="true"]{background:#FFE27A;color:#2a1a00;border-color:#FFE27A;}
+.wr-sndfile input{position:absolute;inset:0;opacity:0;cursor:pointer;font-size:0;}
+.wr-sndnote{font-size:13px;opacity:.95;max-width:420px;margin:12px auto 0;line-height:1.45;}
+/* chapter chips, save card, mute */
+.wr-chaps{position:absolute;z-index:5;top:max(30px, calc(env(safe-area-inset-top) + 16px));left:calc(max(16px, env(safe-area-inset-left)) + 128px);right:calc(max(16px, env(safe-area-inset-right)) + 160px);display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;padding:2px;}
+.wr-chaps::-webkit-scrollbar{display:none;}
+.wr-chaps button{flex:none;min-height:32px;padding:0 12px;border-radius:999px;border:none;background:rgba(0,0,0,.25);color:#fff;font:800 12px var(--font-body);opacity:.75;cursor:pointer;white-space:nowrap;}
+.wr-chaps button.on{background:#fff;color:#111;opacity:1;}
+.wr-cardbtn{position:absolute;z-index:5;top:max(26px, calc(env(safe-area-inset-top) + 12px));left:max(16px, env(safe-area-inset-left));min-height:44px;padding:0 14px;border-radius:999px;border:none;background:#FFE27A;color:#2a1a00;font:800 13px var(--font-body);cursor:pointer;box-shadow:0 6px 16px rgba(0,0,0,.3);}
+.wr-cardbtn:disabled{opacity:.7;cursor:progress;}
+.wr-mute{position:absolute;z-index:5;top:max(26px, calc(env(safe-area-inset-top) + 12px));right:calc(max(16px, env(safe-area-inset-right)) + 104px);width:44px;height:44px;border-radius:50%;border:none;background:rgba(0,0,0,.25);color:#fff;font-size:16px;cursor:pointer;}
+.wr-cardbtn[hidden],.wr-mute[hidden]{display:none;}
+@media (max-width:600px){
+  .wr-chaps{top:auto;bottom:max(10px, env(safe-area-inset-bottom));left:max(12px, env(safe-area-inset-left));right:max(12px, env(safe-area-inset-right));justify-content:flex-start;}
+  .wr-cardbtn{padding:0 12px;font-size:12px;}
+  .wr-tap{bottom:52px;}
+  .wr-shell:not(.menu) .wr-slide{padding-bottom:56px;}
+}
+/* Ted Lasso vs Bad Bartender */
+.wr-split{display:grid;grid-template-columns:1fr 1fr;gap:14px;max-width:640px;margin:6px auto 12px;}
+.wr-half{display:flex;flex-direction:column;align-items:center;gap:10px;border-radius:18px;padding:16px 10px;}
+.wr-half.l{background:rgba(40,160,90,.3);} .wr-half.r{background:rgba(160,30,60,.3);}
+.wr-halfart{position:relative;height:min(24vh,170px);width:100%;display:grid;place-items:center;}
+.wr-believe{font:900 clamp(22px,5.4vw,38px) var(--font-body);letter-spacing:.06em;color:#1f4fa8;background:#fff8c8;padding:16px 18px;border-radius:4px;box-shadow:0 10px 24px rgba(0,0,0,.35);transform:translateY(-60vh) rotate(-14deg);}
+.wr-believe::before,.wr-believe::after{content:'';position:absolute;top:-8px;width:44px;height:16px;background:rgba(255,255,255,.65);}
+.wr-believe::before{left:-8px;transform:rotate(-25deg);} .wr-believe::after{right:-8px;transform:rotate(25deg);}
+.wr-believe{position:relative;}
+.wr-believe.up{transition:transform .55s cubic-bezier(.3,1.5,.5,1);transform:rotate(-4deg);}
+.wr-glass{font-size:clamp(70px,16vw,110px);line-height:1;transform-origin:70% 90%;transition:transform .5s cubic-bezier(.5,0,.6,1.4);}
+.wr-spill{position:absolute;left:50%;bottom:6%;width:0;height:12px;border-radius:50%;background:rgba(124,243,208,.7);transform:translateX(-50%);transition:width .8s ease-out .2s;}
+.wr-split.spill .wr-glass{transform:rotate(100deg) translateY(-10px);}
+.wr-split.spill .wr-spill{width:80%;}
+.wr-halfcap{display:flex;flex-direction:column;gap:4px;opacity:0;transform:translateY(16px);transition:all .45s cubic-bezier(.2,1.4,.4,1);}
+.wr-half.in .wr-halfcap{opacity:1;transform:none;}
+.wr-halfcap span{font:800 11px var(--font-body);letter-spacing:.1em;text-transform:uppercase;opacity:.85;}
+.wr-halfcap b{font:900 clamp(20px,5vw,34px) var(--font-display);line-height:1.05;overflow-wrap:anywhere;}
+.wr-halfcap em{font-style:normal;font:700 13px var(--font-mono);opacity:.9;}
+/* buzzer beater */
+.sc-buzz .wr-clock2{position:absolute;left:8%;top:6%;display:flex;flex-direction:column;align-items:center;background:#111;border:4px solid #444;border-radius:12px;padding:8px 16px;box-shadow:0 10px 24px rgba(0,0,0,.4);}
+.sc-buzz .wr-clock2 span{font:800 10px var(--font-body);letter-spacing:.16em;color:#ffb0b0;}
+.sc-buzz .wr-clock2 b{font:900 clamp(40px,10vw,64px) var(--font-mono);color:#ff3b3b;text-shadow:0 0 14px rgba(255,60,60,.8);line-height:1;}
+.sc-buzz.buzz .wr-clock2{animation:wrBlink .25s steps(2) 4;}
+.sc-buzz .wr-posts{position:absolute;right:10%;bottom:0;width:min(30vw,150px);height:auto;stroke:#FFE27A;stroke-width:6;fill:none;stroke-linecap:round;filter:drop-shadow(0 6px 10px rgba(0,0,0,.4));}
+.sc-buzz .wr-ball2{position:absolute;left:30%;bottom:4%;font-size:44px;line-height:1;}
+.sc-buzz.buzz .wr-ball2{animation:wrFG .7s cubic-bezier(.2,.6,.4,1) forwards;}
+@keyframes wrFG{0%{transform:translate(0,0) rotate(0);}100%{transform:translate(min(38vw,300px),-170px) rotate(720deg) scale(.6);}}
+/* Bob Ross */
+.sc-bob .wr-canvas{position:absolute;left:50%;top:0;bottom:0;width:min(86vw,440px);transform:translateX(-50%);background:#fbf6e9;border-radius:6px;box-shadow:0 0 0 10px #6b4423,0 18px 30px rgba(0,0,0,.45);overflow:hidden;}
+.sc-bob .wr-paint{position:absolute;inset:0;width:100%;height:100%;}
+.sc-bob .wr-paint path,.sc-bob .wr-paint circle{fill:none;stroke-width:6;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:600;stroke-dashoffset:600;animation:wrDraw 1s ease-out forwards;}
+.sc-bob .p1{stroke:#5b6fa8;animation-delay:.2s !important;} .sc-bob .p2{stroke:#4f8f4a;animation-delay:.9s !important;}
+.sc-bob .p3,.sc-bob .p4{stroke:#2f6b33;animation-delay:1.4s !important;} .sc-bob .p5{stroke:#f2b631;animation-delay:1.9s !important;}
+@keyframes wrDraw{to{stroke-dashoffset:0;}}
+.sc-bob .wr-brush{position:absolute;font-size:40px;line-height:1;animation:wrBrush 2.4s ease-in-out .2s both;}
+@keyframes wrBrush{0%{left:0;top:55%;}25%{left:45%;top:20%;}45%{left:90%;top:55%;}60%{left:20%;top:72%;}80%{left:75%;top:66%;}100%{left:80%;top:12%;}}
+.sc-bob .wr-paintname{position:absolute;left:0;right:0;bottom:10px;font:italic 900 clamp(22px,6vw,36px) Georgia,serif;color:#7a2d12;clip-path:inset(0 100% 0 0);transition:clip-path 1s ease-out;}
+.sc-bob.signed .wr-paintname{clip-path:inset(0 0 0 0);}
+/* weather & venues */
+.wr-quad{display:grid;grid-template-columns:1fr 1fr;gap:12px;max-width:620px;margin:6px auto;}
+.wr-qcell{display:flex;flex-direction:column;align-items:center;gap:3px;background:rgba(0,0,0,.25);border-radius:16px;padding:12px 8px 14px;opacity:0;transform:scale(.6) rotate(-4deg);transition:all .45s cubic-bezier(.2,1.5,.4,1);}
+.wr-qcell.in{opacity:1;transform:none;}
+.wr-qart{position:relative;height:90px;width:100%;display:grid;place-items:center;overflow:hidden;}
+.wr-mico{font-size:46px;line-height:1;position:relative;z-index:2;}
+.wr-qt{font:800 11px var(--font-body);letter-spacing:.1em;text-transform:uppercase;opacity:.85;}
+.wr-qcell b{font:900 clamp(18px,4.2vw,26px) var(--font-display);line-height:1.05;overflow-wrap:anywhere;}
+.wr-qcell em{font-style:normal;font:700 12px var(--font-mono);opacity:.9;}
+.wr-mrain i{position:absolute;top:-20px;width:2px;height:16px;background:linear-gradient(transparent,rgba(200,225,255,.9));animation:wrRain .6s linear infinite;}
+.wr-mrain i:nth-child(odd){animation-duration:.75s;}
+.wr-mrain i:nth-child(1){left:8%;} .wr-mrain i:nth-child(2){left:16%;animation-delay:.2s;} .wr-mrain i:nth-child(3){left:24%;animation-delay:.4s;} .wr-mrain i:nth-child(4){left:32%;animation-delay:.1s;} .wr-mrain i:nth-child(5){left:40%;animation-delay:.3s;} .wr-mrain i:nth-child(6){left:48%;animation-delay:.5s;} .wr-mrain i:nth-child(7){left:56%;animation-delay:.15s;} .wr-mrain i:nth-child(8){left:64%;animation-delay:.35s;} .wr-mrain i:nth-child(9){left:72%;animation-delay:.05s;} .wr-mrain i:nth-child(10){left:80%;animation-delay:.25s;} .wr-mrain i:nth-child(11){left:88%;animation-delay:.45s;} .wr-mrain i:nth-child(12){left:12%;animation-delay:.55s;} .wr-mrain i:nth-child(13){left:60%;animation-delay:.6s;} .wr-mrain i:nth-child(14){left:92%;animation-delay:.12s;}
+.wr-dome{position:absolute;left:50%;bottom:8px;width:110px;height:60px;border-radius:60px 60px 0 0;border:5px solid rgba(255,255,255,.85);border-bottom:none;transform:translateX(-50%) scaleY(0);transform-origin:bottom;}
+.wr-qcell.in .wr-dome{transition:transform .6s cubic-bezier(.3,1.4,.5,1) .25s;transform:translateX(-50%) scaleY(1);}
+.wr-qcell.in .wr-turkey{animation:wrBounce 1s cubic-bezier(.3,0,.7,1) both;}
+.wr-hl,.wr-hr{position:absolute;top:28px;}
+.wr-qcell.in .wr-hl{animation:wrClashL .5s cubic-bezier(.6,0,1,.6) both;} .wr-qcell.in .wr-hr{animation:wrClashR .5s cubic-bezier(.6,0,1,.6) both;}
+@keyframes wrClashL{from{left:-20%;}to{left:calc(50% - 44px);}}
+@keyframes wrClashR{from{left:110%;}to{left:calc(50% - 2px);}}
+/* bar-chart race */
+.wr-raceweek{font:900 clamp(26px,6vw,44px) var(--font-display);margin-bottom:10px;}
+.wr-raceweek b{display:inline-block;min-width:1.6em;color:#FFE27A;}
+.wr-race{position:relative;max-width:560px;margin:0 auto;}
+.wr-racerow{position:absolute;left:0;right:0;height:26px;display:flex;align-items:center;justify-content:space-between;padding:0 10px;transition:top .55s cubic-bezier(.5,0,.3,1);}
+.wr-racebar{position:absolute;inset:0;border-radius:7px;background:rgba(255,255,255,.08);overflow:hidden;}
+.wr-racebar i{display:block;height:100%;width:3%;border-radius:7px;background:linear-gradient(90deg,#14866a,#3b5bdb);transition:width .55s cubic-bezier(.5,0,.3,1);}
+.wr-racerow.lead .wr-racebar i{background:linear-gradient(90deg,#c27c00,#e8590c);}
+.wr-racename,.wr-racerec{position:relative;z-index:1;font-weight:800;font-size:13px;color:#fff;text-shadow:0 1px 2px rgba(0,0,0,.9),0 0 6px rgba(0,0,0,.5);}
+.wr-racename{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;max-width:70%;}
+.wr-racerec{font-family:var(--font-mono);}
+/* personality */
+.wr-persona{display:flex;flex-direction:column;align-items:center;line-height:.95;}
+.wr-persona span{font:900 clamp(40px,11vw,92px) var(--font-display);font-style:italic;text-transform:uppercase;transform:skewX(-8deg);opacity:0;}
+.wr-persona .w1{font-size:clamp(22px,5vw,36px);opacity:0;}
+.wr-persona .w2{color:#FFE27A;}
+.wr-cutx.on .wr-persona .w1{animation:wrSlam .4s cubic-bezier(.2,1.3,.4,1) .15s both;}
+.wr-cutx.on .wr-persona .w2{animation:wrSlam .45s cubic-bezier(.2,1.3,.4,1) .55s both;}
+.wr-cutx.on .wr-persona .w3{animation:wrSlam .45s cubic-bezier(.2,1.3,.4,1) .95s both;}
+.wr-pchips{display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:6px;margin-top:16px;}
+.wr-pchips span{background:rgba(255,255,255,.14);border-radius:999px;padding:6px 12px;font-weight:800;font-size:13px;}
+.wr-pchips i{font-style:normal;font-weight:900;opacity:.7;}
+.wr-cutx.on .wr-pchips{animation:wrIn .4s 1.4s both;}
+/* playoffs */
+.wr-byes{font-size:13px;font-weight:700;opacity:.85;margin:-6px 0 10px;}
+.wr-bracket{display:flex;gap:10px;justify-content:center;align-items:stretch;max-width:760px;margin:0 auto;}
+.wr-round{flex:1;min-width:0;display:flex;flex-direction:column;justify-content:space-around;gap:10px;opacity:0;transform:translateX(30px);transition:all .45s cubic-bezier(.2,1.2,.4,1);}
+.wr-round.in{opacity:1;transform:none;}
+.wr-rlbl{font:800 11px var(--font-body);letter-spacing:.12em;text-transform:uppercase;opacity:.8;}
+.wr-bgame{background:rgba(0,0,0,.3);border-radius:10px;overflow:hidden;border:1px solid rgba(255,255,255,.15);}
+.wr-bgame.tbd{border-style:dashed;animation:wrPulse 1.4s ease-in-out infinite;}
+@keyframes wrPulse{50%{border-color:#FFE27A;}}
+.wr-bteam{display:flex;align-items:center;gap:6px;padding:6px 8px;font-size:13px;font-weight:700;transition:all .4s;}
+.wr-bteam + .wr-bteam{border-top:1px solid rgba(255,255,255,.12);}
+.wr-bseed{width:16px;font:800 11px var(--font-mono);opacity:.6;}
+.wr-bname{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;text-align:left;}
+.wr-bname i{font-style:normal;margin-left:4px;}
+.wr-bscore{font:700 12px var(--font-mono);}
+.wr-round.decided .wr-bteam.w{background:rgba(255,226,122,.3);}
+.wr-round.decided .wr-bteam.l{opacity:.45;}
+.wr-round.decided .wr-bteam.l .wr-bname{text-decoration:line-through;}
+.wr-blegend{font-size:13px;font-weight:700;opacity:.85;margin-top:12px;}
+@media (max-width:600px){
+  .wr-bracket{flex-direction:column;gap:12px;}
+  .wr-round{transform:translateY(20px);}
+  .wr-round .wr-bgame{display:grid;grid-template-columns:1fr 1fr;}
+  .wr-bteam + .wr-bteam{border-top:none;border-left:1px solid rgba(255,255,255,.12);}
+  .wr-split{gap:8px;} .wr-half{padding:12px 6px;}
+}
+/* champion */
+.wr-beams{position:absolute;inset:0;pointer-events:none;overflow:hidden;}
+.wr-beams i{position:absolute;bottom:-20%;width:40vmax;height:140vmax;background:linear-gradient(0deg,rgba(255,226,122,.35),transparent 70%);transform-origin:bottom center;filter:blur(6px);}
+.wr-beams i:first-child{left:5%;animation:wrBeamL 4s ease-in-out infinite alternate;}
+.wr-beams i:last-child{right:5%;animation:wrBeamR 4.6s ease-in-out infinite alternate;}
+@keyframes wrBeamL{from{transform:rotate(-30deg);}to{transform:rotate(10deg);}}
+@keyframes wrBeamR{from{transform:rotate(30deg);}to{transform:rotate(-10deg);}}
+.wr-slide > .wr-beams{animation:none !important;position:fixed;}
+.wr-cup{font-size:clamp(110px,26vw,190px);line-height:1;filter:drop-shadow(0 0 40px rgba(255,210,80,.8));animation:wrCupRise 1.6s cubic-bezier(.2,1.2,.4,1) both !important;}
+@keyframes wrCupWait{50%{transform:scale(1.06);}}
+@keyframes wrCupRise{0%{transform:translateY(60vh) scale(.4);}70%{transform:translateY(-12px) scale(1.08);}100%{transform:none;}}
+.wr-cup.pending{animation:wrCupWait 1.6s ease-in-out infinite !important;filter:grayscale(.6) drop-shadow(0 0 20px rgba(255,255,255,.3));}
+.wr-champ{margin:8px 0 22px;font:900 clamp(44px,12vw,104px) var(--font-display);font-style:italic;text-transform:uppercase;line-height:.95;transform:skewX(-8deg);opacity:0;text-shadow:4px 4px 0 rgba(255,140,40,.7);overflow-wrap:anywhere;}
+.wr-slide > .wr-champ{animation:none !important;}
+.wr-champ.in{animation:wrNameSlam .6s cubic-bezier(.2,1.3,.4,1) both !important;}
+.wr-tg{display:flex;align-items:center;justify-content:center;gap:14px;margin:10px 0;font:900 clamp(26px,6vw,48px) var(--font-display);}
+.wr-tg span{font-size:.55em;opacity:.7;}
+
+/* ================= Wrapped v5 ================= */
+/* chapter menu (☰) */
+.wr-shell.menu .wr-menubtn,.wr-shell.menu .wr-chapmenu{display:none !important;}
+.wr-menubtn{position:absolute;z-index:6;top:max(26px, calc(env(safe-area-inset-top) + 12px));right:calc(max(16px, env(safe-area-inset-right)) + 104px);width:44px;height:44px;border-radius:50%;border:none;background:rgba(0,0,0,.25);color:#fff;font-size:18px;cursor:pointer;}
+.wr-menubtn[aria-expanded="true"]{background:#fff;color:#111;}
+.wr-mute{right:calc(max(16px, env(safe-area-inset-right)) + 156px) !important;}
+.wr-chapmenu{position:absolute;z-index:7;top:calc(max(26px, calc(env(safe-area-inset-top) + 12px)) + 54px);right:max(16px, env(safe-area-inset-right));width:min(300px, calc(100% - 32px));max-height:min(72vh, 560px);overflow:auto;padding:10px;border-radius:18px;background:rgba(12,10,24,.94);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);box-shadow:0 20px 50px rgba(0,0,0,.5);animation:wrMenuIn .22s cubic-bezier(.2,1.2,.4,1);}
+.wr-chapmenu[hidden]{display:none;}
+@keyframes wrMenuIn{from{opacity:0;transform:translateY(-8px) scale(.97);}to{opacity:1;transform:none;}}
+.wr-chapmenu h4{margin:4px 8px 8px;font:800 11px var(--font-body);letter-spacing:.14em;text-transform:uppercase;opacity:.7;}
+.wr-chapmenu button{display:flex;align-items:center;gap:12px;width:100%;min-height:44px;padding:8px 10px;border:none;border-radius:12px;background:transparent;color:#fff;font:700 15px var(--font-body);text-align:left;cursor:pointer;}
+.wr-chapmenu button:hover{background:rgba(255,255,255,.08);}
+.wr-chapmenu button.on{background:#fff;color:#111;}
+.wr-chapmenu button i{font-style:normal;width:24px;height:24px;border-radius:50%;display:grid;place-items:center;font:800 12px var(--font-mono);background:rgba(255,255,255,.12);}
+.wr-chapmenu button.on i{background:#111;color:#fff;}
+.wr-chapmenu button small{margin-left:auto;font-size:12px;opacity:.6;}
+.wr-chapmenu hr{border:none;border-top:1px solid rgba(255,255,255,.12);margin:8px 4px;}
+.wr-chaps{display:none !important;}
+@media (max-width:600px){ .wr-tap{bottom:0 !important;} .wr-shell:not(.menu) .wr-slide{padding-bottom:40px !important;} }
+/* weather & venues */
+.wr-venues{display:grid;gap:14px;max-width:720px;margin:8px auto 0;grid-template-columns:repeat(2,minmax(0,1fr));}
+.wr-venues.n3{grid-template-columns:repeat(3,minmax(0,1fr));}
+.wr-venues.n4{grid-template-columns:repeat(2,minmax(0,1fr));}
+.wr-venue{position:relative;border-radius:20px;overflow:hidden;background:rgba(0,0,0,.35);opacity:0;transform:translateY(40px) scale(.85);transition:transform .5s cubic-bezier(.2,1.4,.4,1),opacity .4s,filter .4s,box-shadow .4s;}
+.wr-venue.in{opacity:1;transform:none;}
+.wr-venues.spot .wr-venue.in:not(.focus){filter:brightness(.5) saturate(.6);transform:scale(.96);}
+.wr-venue.focus{transform:scale(1.04);box-shadow:0 0 0 3px #FFE27A,0 24px 44px rgba(0,0,0,.5);z-index:2;}
+.wv-art{position:relative;height:min(28vh,210px);overflow:hidden;}
+.wv-cap{padding:12px 10px 14px;display:flex;flex-direction:column;gap:3px;}
+.wv-cap span{font:800 11px var(--font-body);letter-spacing:.1em;text-transform:uppercase;opacity:.85;}
+.wv-cap b{font:900 clamp(18px,3.4vw,28px) var(--font-display);line-height:1.05;overflow-wrap:anywhere;}
+.wv-cap em{font-style:normal;font:700 12px var(--font-mono);opacity:.9;}
+.v-rain .wv-art{background:linear-gradient(180deg,#141b27,#33415a);}
+.v-rain.hit .wv-art{animation:wrLightning .45s steps(2) 1;}
+@keyframes wrLightning{50%{background:#dde6ff;}}
+.wv-rain i{position:absolute;top:-30px;width:2px;height:24px;background:linear-gradient(transparent,rgba(190,215,255,.95));animation:wrRainV .5s linear infinite;}
+@keyframes wrRainV{to{transform:translateY(260px);}}
+.wv-bolt{position:absolute;left:22%;top:0;font-size:72px;line-height:1;opacity:0;}
+.v-rain.hit .wv-bolt{animation:wrBolt2 .7s ease-out forwards;}
+@keyframes wrBolt2{0%{opacity:1;transform:translateY(-30px) scale(1.4);}30%{opacity:1;transform:translateY(16px);}100%{opacity:0;transform:translateY(24px);}}
+.wv-umb{position:absolute;left:50%;bottom:6%;font-size:70px;line-height:1;animation:wrUmb 1.1s ease-in-out infinite alternate;}
+@keyframes wrUmb{from{transform:translateX(-50%) rotate(-10deg);}to{transform:translateX(-50%) rotate(10deg);}}
+.v-dome .wv-art{background:radial-gradient(circle at 50% 120%,#24457e,#0a0f20 70%);}
+.wv-stadium{position:absolute;left:4%;bottom:4%;width:92%;height:auto;}
+.wv-roofl,.wv-roofr{fill:rgba(225,235,255,.9);stroke:#fff;stroke-width:1.5;transition:transform 1s cubic-bezier(.5,0,.2,1) .25s;}
+.wv-roofl{transform:translateX(-120px);} .wv-roofr{transform:translateX(120px);}
+.v-dome.in .wv-roofl,.v-dome.in .wv-roofr{transform:none;}
+.wv-lights i{position:absolute;top:10%;width:10px;height:10px;border-radius:50%;background:#fff;box-shadow:0 0 18px 6px rgba(255,255,220,.8);animation:wrTwinkle .8s ease-in-out infinite alternate;}
+.wv-lights i:nth-child(1){left:12%;} .wv-lights i:nth-child(2){left:34%;animation-delay:.2s;} .wv-lights i:nth-child(3){left:62%;animation-delay:.4s;} .wv-lights i:nth-child(4){left:84%;animation-delay:.6s;}
+.v-dome.hit .wv-lights i{animation-duration:.15s;}
+.v-holiday .wv-art{background:linear-gradient(180deg,#4a0b16,#86192a 55%,#25502b);}
+.wv-string{position:absolute;left:-4%;right:-4%;top:-10px;height:46px;border-bottom:2px solid rgba(0,0,0,.55);border-radius:0 0 50% 50%;display:flex;justify-content:space-around;align-items:flex-end;padding:0 6%;}
+.wv-string i{width:10px;height:14px;border-radius:50% 50% 45% 45%;margin-bottom:-12px;animation:wrBulb 1s steps(2) infinite;animation-delay:var(--d);}
+.wv-string i:nth-child(4n+1){background:#ff4d4d;} .wv-string i:nth-child(4n+2){background:#ffd43b;} .wv-string i:nth-child(4n+3){background:#51cf66;} .wv-string i:nth-child(4n){background:#4dabf7;}
+@keyframes wrBulb{50%{opacity:.35;box-shadow:none;}0%,100%{box-shadow:0 0 12px currentColor;}}
+.wv-snow i{position:absolute;top:-10px;width:6px;height:6px;border-radius:50%;background:#fff;opacity:.9;animation:wrSnow 2.4s linear infinite;}
+@keyframes wrSnow{to{transform:translate(14px,240px);}}
+.wv-table{position:absolute;left:12%;right:12%;bottom:12%;height:16px;border-radius:8px;background:#8b5a2b;box-shadow:0 6px 0 #5c3a1a;}
+.wv-turkey{position:absolute;left:50%;bottom:calc(12% + 12px);font-size:72px;line-height:1;transform:translateX(-50%) translateY(-280px);}
+.v-holiday.in .wv-turkey{animation:wrTurkey .9s cubic-bezier(.3,0,.6,1) .2s forwards;}
+@keyframes wrTurkey{0%{transform:translateX(-50%) translateY(-280px);}60%{transform:translateX(-50%) translateY(0) scale(1.2,.8);}80%{transform:translateX(-50%) translateY(-24px);}100%{transform:translateX(-50%) translateY(0);}}
+.wv-tree{position:absolute;right:6%;bottom:calc(12% + 14px);font-size:46px;line-height:1;}
+.wv-half{position:absolute;top:0;bottom:0;width:50%;}
+.wv-half.red{left:0;background:linear-gradient(135deg,#5e0512,#c8102e);} .wv-half.blue{right:0;background:linear-gradient(225deg,#0a2460,#1d4ed8);}
+.wr-helmet{position:absolute;top:20%;width:46%;height:auto;filter:drop-shadow(0 8px 10px rgba(0,0,0,.45));}
+.wr-helmet:not(.flip){left:-50%;} .wr-helmet.flip{right:-50%;transform:scaleX(-1);}
+.v-war.in .wr-helmet:not(.flip){animation:wrHelmetL .65s cubic-bezier(.6,0,1,.6) forwards;}
+.v-war.in .wr-helmet.flip{animation:wrHelmetR .65s cubic-bezier(.6,0,1,.6) forwards;}
+@keyframes wrHelmetL{to{left:5%;}}
+@keyframes wrHelmetR{to{right:5%;}}
+.v-war.hit .wv-art{animation:wrShake .4s ease;}
+.wv-vs{position:absolute;left:50%;top:48%;z-index:2;font:900 46px var(--font-display);font-style:italic;color:#FFE27A;-webkit-text-stroke:2px #000;transform:translate(-50%,-50%) scale(0);transition:transform .3s cubic-bezier(.2,1.6,.4,1);}
+.v-war.hit .wv-vs{transform:translate(-50%,-50%) scale(1);}
+.wv-spark{position:absolute;left:50%;top:48%;width:20px;height:20px;border-radius:50%;border:4px solid #fff;transform:translate(-50%,-50%);opacity:0;}
+.v-war.hit .wv-spark{animation:wrShock .6s ease-out forwards;}
+@media (max-width:600px){
+  .wr-venues,.wr-venues.n3,.wr-venues.n4{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;}
+  .wr-venues.n3 .wr-venue:last-child{grid-column:span 2;}
+  .wv-art{height:min(20vh,150px);}
+  .wv-turkey,.wv-umb{font-size:52px;} .wv-vs{font-size:34px;}
+}
+/* share card preview */
+.wr-cardview{position:absolute;inset:0;z-index:20;background:rgba(5,5,12,.9);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;padding:16px;}
+.wr-cardview[hidden]{display:none;}
+.wr-cv{container-type:inline-size;width:min(86vw, calc((100dvh - 160px) * .5625));aspect-ratio:9/16;border-radius:18px;overflow:hidden;background:linear-gradient(160deg,#1d1036,#3a0d2e 55%,#0d2a3a);color:#fff;display:flex;flex-direction:column;box-shadow:0 30px 60px rgba(0,0,0,.6);text-align:center;}
+.wr-cvhero{position:relative;height:52%;flex:none;background:linear-gradient(180deg,#3a3550,#1a1726);overflow:hidden;}
+.wr-cvimg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 12%;opacity:0;transition:opacity .3s;}
+.wr-cvimg.ok{opacity:1;}
+.wr-cvhero.def .wr-cvimg{object-fit:contain;padding:14%;}
+.wr-cvhero::after{content:'';position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,.45) 0%,transparent 25%,transparent 55%,#1d1036 100%);}
+.wr-cvinit{position:absolute;inset:0;display:grid;place-items:center;font:900 30cqw var(--font-display);opacity:.3;}
+.wr-cvtop{position:absolute;z-index:2;top:4cqw;left:0;right:0;font:800 3cqw var(--font-body);letter-spacing:.12em;text-transform:uppercase;text-shadow:0 1px 6px rgba(0,0,0,.6);}
+.wr-cvmvp{position:absolute;z-index:2;left:0;right:0;bottom:3cqw;display:flex;flex-direction:column;align-items:center;gap:.8cqw;text-shadow:0 2px 10px rgba(0,0,0,.6);}
+.wr-cvmvp span{font:900 3cqw var(--font-body);letter-spacing:.14em;text-transform:uppercase;color:#FFD45A;}
+.wr-cvmvp b{font:900 8.5cqw var(--font-display);font-style:italic;text-transform:uppercase;line-height:1;}
+.wr-cvmvp em{font-style:normal;font:700 3cqw var(--font-body);opacity:.92;}
+.wr-cvbody{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:space-evenly;padding:1cqw 6cqw 4cqw;}
+.wr-cvteam{font:900 9.5cqw var(--font-display);font-style:italic;text-transform:uppercase;line-height:.95;text-shadow:.6cqw .6cqw 0 rgba(255,60,90,.75);overflow-wrap:anywhere;}
+.wr-cvpersona{background:#FFE27A;color:#2a1a00;border-radius:999px;padding:1.1cqw 4cqw;font:800 3.8cqw var(--font-body);}
+.wr-cvrec b{font:900 7.5cqw var(--font-display);font-style:italic;}
+.wr-cvrec span{display:block;font:700 3cqw var(--font-body);opacity:.85;}
+.wr-cvstats{display:grid;grid-template-columns:repeat(3,1fr);gap:2cqw;width:100%;}
+.wr-cvstats div{background:rgba(255,255,255,.1);border-radius:2.4cqw;padding:2cqw 0;display:flex;flex-direction:column;}
+.wr-cvstats b{font:900 5.4cqw var(--font-display);font-style:italic;}
+.wr-cvstats span{font:800 2.2cqw var(--font-body);text-transform:uppercase;opacity:.8;}
+.wr-cvline{font:700 3cqw var(--font-body);text-align:left;width:100%;}
+.wr-cvline span{display:block;font:900 2.6cqw var(--font-body);letter-spacing:.08em;text-transform:uppercase;}
+.wr-cvline.hi span{color:#FFB86B;} .wr-cvline.lo span{color:#B8CEFF;}
+.wr-cvtro{width:100%;}
+.wr-cvtro > span{font:900 2.8cqw var(--font-body);color:#FFD45A;letter-spacing:.08em;text-transform:uppercase;}
+.wr-cvtro > div{display:grid;grid-template-columns:repeat(3,1fr);gap:2cqw;margin-top:1.4cqw;}
+.wr-cvtro i{display:block;font-style:normal;font-size:7cqw;line-height:1.1;}
+.wr-cvtro em{font-style:normal;font:800 2.3cqw var(--font-body);}
+.wr-cvactions{display:flex;gap:10px;flex-wrap:wrap;justify-content:center;}
+.wr-cvnote{font-size:13px;opacity:.85;margin:0;max-width:420px;text-align:center;}
 </style>
 </head>
 <body>
@@ -7585,7 +7857,7 @@ body{padding-left:env(safe-area-inset-left);padding-right:env(safe-area-inset-ri
     awards: {
       title: 'Season Awards',
       plain: 'Over 140 awards for the season so far, each labelled good, funny or bad, all calculated from your league\'s real results: every matchup, every trade and waiver move, the draft board, and each player\'s weekly stats scored with your league\'s own scoring. Runners-up are listed under each winner; ties share the award.',
-      science: 'Win/loss awards use regular-season head-to-head games only; The Juggernaut also counts playoff weeks. Close game = decided by under 5 pts; blowout = 30+. Luck (Most Unlucky / Fraud Alert) = actual wins minus expected wins, where expected wins come from the all-play record (your score vs every other team each week). Phoenix = second-half win % minus first-half win %. Cool Under Pressure = won after trailing by 10+ with starters still to play, using real NFL kickoff times from ESPN. Perfectionist = average of actual ÷ optimal lineup points. Waiver Wizard, Best Free Agent and Worst Trade use starting-lineup points scored after the move. Draft awards compare drafted QB/RB/WR/TE by draft slot vs season finish (league scoring); early = first 3 rounds. Walking Wounded = weeks a player who started 2+ times for that team did not play while his NFL team did (byes excluded), so it cannot tell an injury from a healthy scratch or suspension. Lineup swaps = starters not in the previous week\'s lineup. Ghost start = a QB/RB/WR/TE starter with 0 pts who has no game played that week. Monday Night Miracle = behind before the week\'s final kickoff slot with starters still to play, then won. Consistency = standard deviation of weekly scores. Nemesis = the biggest total point margin between two teams across their games. Buyer\'s Remorse = dropped within 2 weeks of the add. Catch and Release = starting-lineup points a dropped player scored for another team afterward. Rookies = Sleeper years_exp of 0. Ages and the Homer count use current Sleeper player data. Most Improved compares win % with the previous season of this league. Sunday Scaries = the biggest lead a losing team held at any kickoff checkpoint while its opponent still had starters to play. Lights Out = the loser had nobody left before the final kickoff and was already behind. Night Owl / Last-Minute Larry use the Eastern time Sleeper stamped on each free-agent move (waiver claims run overnight automatically, so they are excluded). Spoiler Alert = wins in the last 3 regular-season weeks over teams that missed the playoffs by one win or less. Crowd Favorite only appears for you and uses your own followed leagues. Other Sports\' Rules: Premier League = 3 pts a win, 1 a draw (decided by under 2 pts), bottom 15% relegated; NHL = 2 a win, 1 for losing by under 5; F1 = 25-18-15-12-10-8-6-4-2-1 by weekly score rank; medal table = weekly top three; NBA roto = summed ranks in six stat categories from starters. Passport Stamps uses ESPN venue countries; Headline Grabbers counts name mentions in ESPN\'s latest 50 NFL stories when the awards were generated. Best Coach / Bad Bartender compare final standing with roster talent (season total of best-possible lineup points). Luck vs. Efficiency = luck z-score minus lineup-efficiency z-score. Out of Luck counts playoff losses plus losses in the last 3 regular-season weeks while within 2 spots of the playoff line. Happy Little Accident = the playoff team with the fewest wins in the last 4 regular-season weeks. Projection Crusher / All Hype / Biggest Flop use Sleeper\'s weekly projections scored with this league\'s settings (Biggest Flop needs a projection of 8+). Holiday Spirit = Thanksgiving, Black Friday, Christmas Eve/Day and New Year\'s Eve/Day games (Eastern time). Rain and indoor use ESPN\'s game weather and venue data; Civil War counts pairs of a team\'s starters on opposite sides of the same NFL game. Team MVP in Wrapped = most starting-lineup points for that team. Ted Lasso = Best Coach among bottom-half rosters. Buzzer Beater = the biggest deficit erased in the week\'s final kickoff slot. Playoff awards use Sleeper\'s winners bracket (placement games excluded); a bye = a playoff team with no round-1 game. Heartbreak Double = lost the matchup and finished under 2 pts below that week\'s median. All-Boom, No-Floor = standard deviation ÷ median of every RB/WR starter score (10+ starts). Vultures Only = a waiver or free-agent add of a player another team dropped in the previous 72 hours. Draft capital = (last pick number − pick number + 1) per QB/RB/WR/TE pick. Undrafted Gem counts QB/RB/WR/TE starters never picked in this league\'s draft. Superlatives: any team that did not win a good, funny or bad award gets one for the stat where it ranks highest in that category (e.g. 3rd in the league for lineup efficiency). Recomputed every Tuesday; Regenerate refreshes now.'
+      science: 'Win/loss awards use regular-season head-to-head games only; The Juggernaut also counts playoff weeks. Close game = decided by under 5 pts; blowout = 30+. Luck (Most Unlucky / Fraud Alert) = actual wins minus expected wins, where expected wins come from the all-play record (your score vs every other team each week). Phoenix = second-half win % minus first-half win %. Cool Under Pressure = won after trailing by 10+ with starters still to play, using real NFL kickoff times from ESPN. Perfectionist = average of actual ÷ optimal lineup points. Waiver Wizard, Best Free Agent and Worst Trade use starting-lineup points scored after the move. Draft awards compare drafted QB/RB/WR/TE by draft slot vs season finish (league scoring); early = first 3 rounds. Walking Wounded = weeks a player who started 2+ times for that team did not play while his NFL team did (byes excluded), so it cannot tell an injury from a healthy scratch or suspension. Lineup swaps = starters not in the previous week\'s lineup. Ghost start = a QB/RB/WR/TE starter with 0 pts who has no game played that week. Monday Night Miracle = behind before the week\'s final kickoff slot with starters still to play, then won. Consistency = standard deviation of weekly scores. Nemesis = the biggest total point margin between two teams across their games. Buyer\'s Remorse = dropped within 2 weeks of the add. Catch and Release = starting-lineup points a dropped player scored for another team afterward. Rookies = Sleeper years_exp of 0. Ages and the Homer count use current Sleeper player data. Most Improved compares win % with the previous season of this league. Sunday Scaries = the biggest lead a losing team held at any kickoff checkpoint while its opponent still had starters to play. Lights Out = the loser had nobody left before the final kickoff and was already behind. Night Owl / Last-Minute Larry use the Eastern time Sleeper stamped on each free-agent move (waiver claims run overnight automatically, so they are excluded). Spoiler Alert = wins in the last 3 regular-season weeks over teams that missed the playoffs by one win or less. Crowd Favorite only appears for you and uses your own followed leagues. Other Sports\' Rules: Premier League = 3 pts a win, 1 a draw (decided by under 2 pts), bottom 15% relegated; NHL = 2 a win, 1 for losing by under 5; F1 = 25-18-15-12-10-8-6-4-2-1 by weekly score rank; medal table = weekly top three; NBA roto = summed ranks in six stat categories from starters. Passport Stamps uses ESPN venue countries; Headline Grabbers counts name mentions in ESPN\'s latest 50 NFL stories when the awards were generated. Best Coach / Bad Bartender compare final standing with roster talent (season total of best-possible lineup points). Luck vs. Efficiency = luck z-score minus lineup-efficiency z-score. Out of Luck counts playoff losses plus losses in the last 3 regular-season weeks while within 2 spots of the playoff line. Happy Little Accident = the playoff team that spent the most weeks in the bottom 4 of the standings (record, then points). Underdog = the playoff team with the fewest wins in the last 4 regular-season weeks. Giant Slayer = wins over teams that scored more on the season. Projection Crusher / All Hype / Biggest Flop use Sleeper\'s weekly projections scored with this league\'s settings (Biggest Flop needs a projection of 8+). Holiday Spirit = Thanksgiving, Black Friday, Christmas Eve/Day and New Year\'s Eve/Day games (Eastern time). Rain and indoor use ESPN\'s game weather and venue data; Civil War counts pairs of a team\'s starters on opposite sides of the same NFL game. Team MVP in Wrapped = most starting-lineup points for that team. Ted Lasso = Best Coach among bottom-half rosters. Buzzer Beater = the biggest deficit erased in the week\'s final kickoff slot. Playoff awards use Sleeper\'s winners bracket (placement games excluded); a bye = a playoff team with no round-1 game. Heartbreak Double = lost the matchup and finished under 2 pts below that week\'s median. All-Boom, No-Floor = standard deviation ÷ median of every RB/WR starter score (10+ starts). Vultures Only = a waiver or free-agent add of a player another team dropped in the previous 72 hours. Draft capital = (last pick number − pick number + 1) per QB/RB/WR/TE pick. Undrafted Gem counts QB/RB/WR/TE starters never picked in this league\'s draft. Superlatives: any team that did not win a good, funny or bad award gets one for the stat where it ranks highest in that category (e.g. 3rd in the league for lineup efficiency). Recomputed every Tuesday; Regenerate refreshes now.'
     },
     leaguetable: {
       title: 'League Table',
@@ -9284,7 +9556,7 @@ body{padding-left:env(safe-area-inset-left);padding-right:env(safe-area-inset-ri
       teams.filter(t=> t.apG), t=> t.apW / t.apG, t=> `${awardFmt(t.apW, 0)}-${awardFmt(t.apG - t.apW, 0)} all-play`, t=> `${awardFmt(t.apW / t.apG * 100, 0)}% vs the whole league`));
     add('weekly', buildAward({ id:'pointdiff', icon:'➕', title:'Point Differential King', blurb:'Biggest gap between points scored and points allowed.' },
       teams, t=> t.pf - t.pa, t=> `${t.pf - t.pa >= 0 ? '+' : ''}${awardFmt(t.pf - t.pa)}`, t=> `${awardFmt(t.pf)} for, ${awardFmt(t.pa)} against`));
-    add('weekly', buildAward({ id:'underdog', icon:'🐕', title:'Underdog', blurb:'Most wins over teams that scored more on the season.' },
+    add('weekly', buildAward({ id:'underdog', icon:'👊', title:'Giant Slayer', blurb:'Most wins over teams that scored more on the season.' },
       teams, t=> W(t).underdog, t=> P(W(t).underdog, 'upset'), t=> t.rec, { filter: t=> W(t).underdog > 0 }));
     add('weekly', buildAward({ id:'snakebit', icon:'🐍', title:'Snakebit', blurb:'Most losses to the team that posted the week\'s top score.' },
       teams, t=> W(t).snake, t=> P(W(t).snake, 'loss') + ' to the week\'s best', null, { filter: t=> W(t).snake > 0 }));
@@ -9646,6 +9918,15 @@ body{padding-left:env(safe-area-inset-left);padding-right:env(safe-area-inset-ri
           { filter: t=> standRank[t.rid] - talentRank[t.rid] > 0 && talentRank[t.rid] <= Math.ceil(coachRows.length / 2) }));
       }
 
+      // ---- Standings race (cumulative record each regular-season week) ----
+      {
+        const cum = {}; teams.forEach(t=> cum[t.rid] = { w: 0, l: 0, pf: 0 });
+        WR.race = regWeeks.map(w=>{
+          games.filter(g=> g.week === w).forEach(g=>{ [[g.a.roster_id, g.sa, g.sb], [g.b.roster_id, g.sb, g.sa]].forEach(([rid, me, them])=>{ const c = cum[rid]; if(!c) return; c.pf += me; if(me > them) c.w++; else if(me < them) c.l++; }); });
+          return { w, rows: teams.map(t=> ({ name: t.team, wins: cum[t.rid].w, losses: cum[t.rid].l, pf: Math.round(cum[t.rid].pf) })) };
+        });
+      }
+
       // ---- Golden Yo-Yo: won one, lost one ----
       add('arc', buildAward({ id:'yoyo', icon:'🪀', title:'Golden Yo-Yo', blurb:'Won one, lost one, won one… the most flips between a win and a loss from one week to the next.' },
         teams, t=>{ let f = 0; for(let i = 1; i < t.results.length; i++) if(t.results[i].r !== t.results[i - 1].r) f++; t.flips = f; return f; },
@@ -9687,9 +9968,22 @@ body{padding-left:env(safe-area-inset-left);padding-right:env(safe-area-inset-ri
       // ---- Happy Little Accident (Bob Ross Award): limped into the playoffs ----
       const last4 = regWeeks.slice(-4);
       const limp = teams.filter(t=> playoff.ids.has(t.rid)).map(t=>{ const r = t.results.filter(x=> last4.includes(x.w)); const w = r.filter(x=> x.r === 'W').length; return { rid: t.rid, team: t.team, lw: w, ll: r.filter(x=> x.r === 'L').length, pf: t.pf, rec: t.rec }; });
-      add('arc', buildAward({ id:'happyaccident', icon:'🎨', title:'Happy Little Accident', blurb:'The Bob Ross Award: limped into the playoffs anyway. Worst finish down the stretch among playoff teams.' },
+      add('arc', buildAward({ id:'limpin', icon:'🐕', title:'Underdog', blurb:'The playoff team with the worst finish down the stretch: the worst record over the last four regular-season weeks, and still in.' },
         limp, r=> r.lw * 1000 + pfRank[r.rid], r=> `Went ${r.lw}-${r.ll} down the stretch`, r=> `${r.rec} · ${ordinal(pfRank[r.rid])} in points · still made it`,
         { desc: false, emptyText: 'No playoff field yet.' }));
+      // Happy Little Accident: lived in the bottom 4 of the standings, then snuck into the playoffs late
+      {
+        const rec = {}, low = {};
+        teams.forEach(t=>{ rec[t.rid] = { w: 0, pf: 0 }; low[t.rid] = { n: 0, last: null }; });
+        regWeeks.forEach(w=>{
+          games.filter(g=> g.week === w).forEach(g=>{ [[g.a.roster_id, g.sa, g.sb], [g.b.roster_id, g.sb, g.sa]].forEach(([rid, me, them])=>{ const r = rec[rid]; if(!r) return; r.pf += me; r.w += me > them ? 1 : me === them ? .5 : 0; }); });
+          teams.slice().sort((a, b)=> (rec[b.rid].w - rec[a.rid].w) || (rec[b.rid].pf - rec[a.rid].pf)).slice(-4).forEach(t=>{ low[t.rid].n++; low[t.rid].last = w; });
+        });
+        const bob = teams.filter(t=> playoff.ids.has(t.rid)).map(t=> ({ rid: t.rid, team: t.team, n: low[t.rid].n, last: low[t.rid].last, rec: t.rec }));
+        add('arc', buildAward({ id:'happyaccident', icon:'🎨', title:'Happy Little Accident', blurb:'The Bob Ross Award: spent weeks in the bottom 4 of the standings, then snuck into the playoffs at the last minute.' },
+          bob, r=> r.n * 100 + (r.last || 0), r=> `${P(r.n, 'week')} in the bottom 4`, r=> `Still in the bottom 4 in Week ${r.last} · finished ${r.rec} and made the playoffs`,
+          { filter: r=> r.n > 0, emptyText: 'No playoff team ever sat in the bottom 4.' }));
+      }
 
       // ---- Projections vs. actual ----
       const proj = await loadSeasonStarterProjections(regWeeks, hist).catch(()=> ({}));
@@ -9766,6 +10060,28 @@ body{padding-left:env(safe-area-inset-left);padding-right:env(safe-area-inset-ri
       add('drama', buildAward({ id:'consolation', icon:'🚽', title:'The "Consolation Bracket Merchant" Award', blurb:'Scored more per week in the consolation / toilet bowl bracket than they ever did in the regular season.' },
         consol, r=> r.avgC == null ? null : r.avgC - r.avgR, r=> `+${awardFmt(r.avgC - r.avgR)} pts per week after elimination`, r=> `${awardFmt(r.avgC)} a week in ${P(r.n, 'consolation week')} vs ${awardFmt(r.avgR)} in the regular season`,
         { filter: r=> r.avgC != null && r.avgC > r.avgR, emptyText: poWeeks.length ? 'Nobody got hot in the consolation bracket.' : 'The consolation bracket hasn\'t started yet.' }));
+
+      // ---- Playoff bracket for the Wrapped finale ----
+      {
+        const tn = rid=> T[rid] ? T[rid].team : 'TBD';
+        const rnums = [...new Set(bracket.map(m=> m.r))].sort((a, b)=> a - b);
+        const rounds = rnums.map(r=>{
+          const sc = scoreByWeek[roundWeek(r)] || {};
+          return { r, w: roundWeek(r), games: bracket.filter(m=> m.r === r).sort((a, b)=> (a.m || 0) - (b.m || 0)).map(m=>{
+            const na = typeof m.t1 === 'number', nb = typeof m.t2 === 'number';
+            return { a: na ? tn(m.t1) : 'TBD', b: nb ? tn(m.t2) : 'TBD', sa: na && sc[m.t1] != null ? sc[m.t1] : null, sb: nb && sc[m.t2] != null ? sc[m.t2] : null, seedA: na ? (seedOf[m.t1] || null) : null, seedB: nb ? (seedOf[m.t2] || null) : null, win: m.w != null ? tn(m.w) : null };
+          }) };
+        });
+        const lastRn = rnums[rnums.length - 1];
+        const lastGames = bracket.filter(m=> m.r === lastRn);
+        const fg = lastGames.find(m=> m.p === 1) || (lastGames.length === 1 ? lastGames[0] : null);
+        let fin = null;
+        if(fg && typeof fg.t1 === 'number' && typeof fg.t2 === 'number'){
+          const sc = scoreByWeek[roundWeek(fg.r)] || {};
+          fin = { a: tn(fg.t1), b: tn(fg.t2), w: roundWeek(fg.r), sw: fg.w != null && sc[fg.w] != null ? sc[fg.w] : null, sl: fg.l != null && sc[fg.l] != null ? sc[fg.l] : null };
+        }
+        WR.playoffs = { rounds, byes: byeTeams.map(t=> t.team), champion: fg && fg.w != null ? tn(fg.w) : null, runnerUp: fg && fg.l != null ? tn(fg.l) : null, final: fin };
+      }
 
       // The Heartbreak Double: lost the game AND missed the median by under 2 in the same week
       const hd = {}; teams.forEach(t=> hd[t.rid] = { rid: t.rid, team: t.team, n: 0, weeks: [] });
@@ -10013,7 +10329,7 @@ body{padding-left:env(safe-area-inset-left);padding-right:env(safe-area-inset-ri
     }
 
     // ================= Tone: every award is good, funny or bad =================
-    const FUNNY = new Set(['consolation','showmance','scavenger','manifesto','glassceiling','allboom','luckeff','yoyo','happyaccident','civilwar','rainman','domesweet','holiday','setforget','grinder','loyalty','oldest','daycare','rookies','homer','carried','spoiler','mirror','shopping','wolf','usedcar','dream','kicker',
+    const FUNNY = new Set(['limpin','consolation','showmance','scavenger','manifesto','glassceiling','allboom','luckeff','yoyo','happyaccident','civilwar','rainman','domesweet','holiday','setforget','grinder','loyalty','oldest','daycare','rookies','homer','carried','spoiler','mirror','shopping','wolf','usedcar','dream','kicker',
       'robinhood','onehit','qbhoarder','rbhoarder','wrhoarder','overthinker','rollercoaster','glasscannon','remorse','firesale','faab','dweller','nightowl','lastminute','panic',
       'fraud','almostfamous','perfectlyaverage','robbery','easystreet','snakebit','qbcarousel','negnancy','whiffs','earlybird','fairweather','slowstart','runitback','crowd','medianmerchant','splitpersonality','passport','headlines']);
     const BAD = new Set(['peaked','heartbreakdouble','bartender','outofluck','flop','overhyped','unlucky','cantcatch','bridesmaid','roughness','bestworst','benchmill','wounded','benchboom','ghost','collapse','punchingbag','schedule','catchrelease',
@@ -10149,7 +10465,7 @@ body{padding-left:env(safe-area-inset-left);padding-right:env(safe-area-inset-ri
   }
 
   function recapsStorageKey(){ return 'league-recaps:' + state.leagueId; }
-  const RECAPS_SCHEMA_VERSION = 14;
+  const RECAPS_SCHEMA_VERSION = 16;
 
   async function ensureRecapsFresh(force){
     if(!state.leagueId || !state.matchups || !state.matchups.length) return;
@@ -10317,7 +10633,7 @@ body{padding-left:env(safe-area-inset-left);padding-right:env(safe-area-inset-ri
     homer:'🏟️', rookies:'🍼', oldest:'👴', daycare:'🧸', tdvulture:'🦅', qbhoarder:'🧳', rbhoarder:'🐿️', wrhoarder:'📦', runitback:'🔂', crowd:'🧑‍🤝‍🧑',
     hothand:'🔥', icecold:'🥶', sleeperagent:'🕶️', choke:'😶‍🌫️', faststart:'🏁', slowstart:'🐢', strongfinish:'🏃',
     weeklychamp:'🥇', basement:'🕳️', almostfamous:'🥈', perfectlyaverage:'😐', boomweeks:'💥', rockbottom:'🪨', robbery:'🦹',
-    easystreet:'🛣️', allplay:'🧮', pointdiff:'⚖️', underdog:'🐕', snakebit:'🐍', heartbreak:'💔', blowoutartist:'🔨',
+    easystreet:'🛣️', allplay:'🧮', pointdiff:'⚖️', underdog:'👊', limpin:'🐕', snakebit:'🐍', heartbreak:'💔', blowoutartist:'🔨',
     gunslinger:'🤠', groundpound:'🐂', airraid:'✈️', teblackhole:'🕳️', dst:'🛡️', kickercurse:'🙈', flexgenius:'🧩', qbcarousel:'🎠',
     mediammonster:'📏', medianmonster:'👹', medianmerchant:'🍀', medianvictim:'🥀', splitpersonality:'☯️',
     perfectworld:'🌈', couldawoulda:'🤷', guillotine:'🪓', firstguillotine:'⚰️',
@@ -10535,11 +10851,12 @@ body{padding-left:env(safe-area-inset-left);padding-right:env(safe-area-inset-ri
   function wrLoop(fn){ const tok = WRAP.token, t0 = wrNow(); const step = ()=>{ if(tok !== WRAP.token) return; if(fn(wrNow() - t0) === false) return; requestAnimationFrame(step); }; requestAnimationFrame(step); }
   function wrFxRoot(st){ return (st && st.closest && st.closest('.wr-stage')) || st; }
   function wrFlash(st, color, ms){
+    wrSfx('whoosh');
     const root = wrFxRoot(st); if(!root || wrReduce()) return;
     const f = document.createElement('div'); f.className = 'wr-flash'; f.style.background = color || '#fff'; f.style.animationDuration = (ms || 420) + 'ms';
     root.appendChild(f); wrLater(()=> f.remove(), (ms || 420) + 60);
   }
-  function wrShake(st, big){ const root = wrFxRoot(st); if(!root || wrReduce()) return; root.classList.remove('wr-shk', 'wr-shk-big'); void root.offsetWidth; root.classList.add(big ? 'wr-shk-big' : 'wr-shk'); }
+  function wrShake(st, big){ wrSfx(big ? 'boom' : 'thud'); const root = wrFxRoot(st); if(!root || wrReduce()) return; root.classList.remove('wr-shk', 'wr-shk-big'); void root.offsetWidth; root.classList.add(big ? 'wr-shk-big' : 'wr-shk'); }
   function wrCount(el, target, dur, dec){
     if(!el) return; const d = dec || 0; const fmt = v=> Number(v).toLocaleString('en-US', { minimumFractionDigits: d, maximumFractionDigits: d });
     if(wrReduce()){ el.textContent = fmt(target); return; }
@@ -10574,7 +10891,7 @@ body{padding-left:env(safe-area-inset-left);padding-right:env(safe-area-inset-ri
   }
   function wrFireworks(st, count, gap){
     const pal = [['#FFE27A', '#fff', '#FFB86B'], ['#FF8FB1', '#fff', '#FFE27A'], ['#7CF3D0', '#fff', '#9FB4FF'], ['#9FB4FF', '#fff', '#E2C8FF']];
-    for(let i = 0; i < count; i++) wrLater(()=> wrBurst(st, { at: [.15 + Math.random() * .7, .14 + Math.random() * .36], items: pal[i % pal.length].concat(['✨']), n: 28, speed: 340, gravity: 240, life: 1.3, size: [8, 16] }), i * (gap || 400));
+    for(let i = 0; i < count; i++) wrLater(()=>{ wrSfx('pop'); wrBurst(st, { at: [.15 + Math.random() * .7, .14 + Math.random() * .36], items: pal[i % pal.length].concat(['✨']), n: 28, speed: 340, gravity: 240, life: 1.3, size: [8, 16] }); }, i * (gap || 400));
   }
   function wrConfetti(stage, n){
     if(wrReduce()) return;
@@ -10608,6 +10925,10 @@ body{padding-left:env(safe-area-inset-left);padding-right:env(safe-area-inset-ri
     const W = snapshot.wrapped || {};
     const find = id=> all.find(a=> a.id === id && !a.empty && a.winners && a.winners.length);
     const slides = [];
+    let CHAP = 'season';
+    const pushRaw = slides.push.bind(slides);
+    slides.push = (...xs)=> pushRaw(...xs.map(s=> ({ chapter: CHAP, ...s })));
+    WRAP.cards = {};
     const esc = escapeHtml;
     const f1 = n=> (Math.round((Number(n) || 0) * 10) / 10).toFixed(1);
     const plural = (n, w)=> `${w}${n === 1 ? '' : (w.endsWith('s') ? 'es' : 's')}`;
@@ -10615,7 +10936,7 @@ body{padding-left:env(safe-area-inset-left);padding-right:env(safe-area-inset-ri
     const statue = (a, cls)=> `<div class="wr-statue ${cls || ''}">${trophySvg(a)}</div>`;
     const teamsList = wallTeamCounts(all);
     const nTeams = Array.isArray(W.teams) ? W.teams.length : (W.teams || teamsList.length);
-    const scene = (a, lead, cls, art, mount, revealAt, ms)=> ({ ms: ms || 8200, readyAt: (revealAt || 2600) + 900,
+    const scene = (a, lead, cls, art, mount, revealAt, ms)=> ({ key: a.id, ms: ms || 8200, readyAt: (revealAt || 2600) + 900,
       html: `<div class="wr-kicker">${esc(lead)}</div><div class="wr-scene ${cls}">${art}</div>${wrRevealHtml(a)}`,
       mount: st=>{ const sc = st.querySelector('.wr-scene'); if(mount) mount(st, sc); wrLater(()=> wrReveal(st, a), revealAt || 2600); } });
     // Reading time: ~240 words a minute, counted from when the last text lands.
@@ -10640,7 +10961,7 @@ body{padding-left:env(safe-area-inset-left);padding-right:env(safe-area-inset-ri
     const parseGame = d=> ({ opp: (/over (.+?),\s*Week/.exec(d || '') || [])[1] || 'Their opponent', sc: /([\d.]+)\s*[–-]\s*([\d.]+)/.exec(d || '') || [] });
 
     // ---- Intro: letters drop, a football spirals through ----
-    slides.push({ ms: 5600, readyAt: 2400, html: `<div class="wr-kicker">${esc(league)} · ${esc(season)}</div>
+    slides.push({ key: 'intro', ms: 5600, readyAt: 2400, html: `<div class="wr-kicker">${esc(league)} · ${esc(season)}</div>
       <h1 class="wr-huge wr-drop">${letters('Your season,\nwrapped.')}</h1>
       <p class="wr-lead wr-late">${W.weeks || (snapshot.regWeeks || []).length} weeks. ${nTeams} teams. ${all.length} trophies.<br>Let's relive it.</p>
       <div class="wr-ball">🏈</div>`,
@@ -10653,7 +10974,7 @@ body{padding-left:env(safe-area-inset-left);padding-right:env(safe-area-inset-ri
     if(W.totalPts){
       const odo = n=> [...Math.round(n).toLocaleString('en-US')].map(ch=> /\d/.test(ch) ? `<span class="wr-dg" data-d="${ch}"><span>${'01234567890123456789'.split('').map(x=> `<i>${x}</i>`).join('')}</span></span>` : `<span class="wr-sep">${ch}</span>`).join('');
       const items = [[W.totalPts, 'points scored league-wide'], [W.games || 0, `${plural(W.games, 'matchup')} played`], [W.closeGames || 0, 'decided by under 5 points'], [W.pickups || 0, `waiver & free-agent ${plural(W.pickups, 'pickup')}`], [W.trades || 0, plural(W.trades, 'trade')], [W.avgScore || 0, 'points in an average week']];
-      slides.push({ ms: 7200, readyAt: 4600, html: `<div class="wr-kicker">The season in numbers</div>
+      slides.push({ key: 'numbers', ms: 7200, readyAt: 4600, html: `<div class="wr-kicker">The season in numbers</div>
         <div class="wr-stats odo">${items.map(([v, l])=> `<div class="wr-otile"><b>${odo(v)}</b><span>${esc(l)}</span></div>`).join('')}</div>`,
         mount: st=>{
           st.querySelectorAll('.wr-otile').forEach((tile, k)=> wrLater(()=>{
@@ -10664,12 +10985,13 @@ body{padding-left:env(safe-area-inset-left);padding-right:env(safe-area-inset-ri
         } });
     }
 
+    CHAP = 'moments';
     // ---- The Juggernaut: T-rex stomps everyone else's score flat ----
     const jug = find('juggernaut');
     if(jug && W.jugg && W.jugg.scores && W.jugg.scores.length > 1){
       const max = Math.max(...W.jugg.scores.map(x=> x.s)) || 1;
       const bars = W.jugg.scores.map(x=> `<div class="wr-jbar${x.name === W.jugg.team ? ' hero' : ''}" data-h="${Math.max(8, x.s / max * 100)}"><span class="wr-jval">${f1(x.s)}</span><i></i><span class="wr-jname">${esc(x.name)}</span></div>`).join('');
-      slides.push({ ms: 8800, readyAt: 4800, html: `<div class="wr-kicker">One week. One team. One ridiculous number.</div>
+      slides.push({ key: 'juggernaut', ms: 8800, readyAt: 4800, html: `<div class="wr-kicker">One week. One team. One ridiculous number.</div>
         <div class="wr-award">Week ${W.jugg.week} scoreboard</div>
         <div class="wr-jstage"><div class="wr-jdino">${esc(sculptFor(jug))}</div><div class="wr-jbars">${bars}</div></div>${wrRevealHtml(jug)}`,
         mount: st=>{
@@ -10777,7 +11099,53 @@ body{padding-left:env(safe-area-inset-left);padding-right:env(safe-area-inset-ri
       }
     };
     Object.keys(SCENES).forEach(id=>{ const a = find(id); if(a) slides.push(SCENES[id](a)); });
-
+    // ---- Ted Lasso vs. The Bad Bartender ----
+    const lasso = find('tedlasso') || find('bestcoach'), tender = find('bartender');
+    if(lasso || tender){
+      const half = (a, side)=> a ? `<div class="wr-half ${side}"><div class="wr-halfart">${side === 'l' ? '<div class="wr-believe">BELIEVE</div>' : '<div class="wr-glass">🍸</div><div class="wr-spill"></div>'}</div><div class="wr-halfcap"><span>${esc(a.icon || '')} ${esc(a.title)}</span><b>${a.winners.map(x=> esc(x.team)).join(' & ')}</b><em>${esc(a.winners[0].stat || '')}</em></div></div>` : '';
+      slides.push({ key: 'coachsplit', ms: 9000, readyAt: 3200, html: `<div class="wr-kicker">Same game. Very different coaching.</div><div class="wr-split">${half(lasso, 'l')}${half(tender, 'r')}</div><div class="wr-blurb wr-late">Who got the most out of their roster, and who got the least.</div>`,
+        mount: st=>{
+          wrLater(()=>{ const b = st.querySelector('.wr-believe'); if(b){ b.classList.add('up'); wrShake(st); wrBurst(st, { from: b, items: ['✨', '⭐', '#FFE27A'], n: 14, speed: 300, gravity: 400, life: 1.1 }); } }, 700);
+          wrLater(()=>{ const sp = st.querySelector('.wr-split'); if(sp) sp.classList.add('spill'); const gl = st.querySelector('.wr-glass'); if(gl){ wrSfx('glass'); wrBurst(st, { from: gl, items: ['💧', '#7CF3D0', '#fff'], n: 16, speed: 360, gravity: 900, angle: 10, spread: 120, life: 1.1, size: [10, 22] }); } }, 1700);
+          wrLater(()=> st.querySelectorAll('.wr-half').forEach(h=> h.classList.add('in')), 2300);
+          wrLater(()=> st.querySelectorAll('.wr-late').forEach(e=> e.classList.add('in')), 2900);
+        } });
+    }
+    // ---- The Buzzer Beater: field goal as the clock hits zero ----
+    const buzz = find('buzzer');
+    if(buzz) slides.push(scene(buzz, 'Down big. Last game of the week. Clock running out…', 'sc-buzz', `<div class="wr-clock2"><span>FINAL SLOT</span><b>3.0</b></div><svg class="wr-posts" viewBox="0 0 120 140" aria-hidden="true"><path d="M60 140 V92 M18 92 H102 M18 92 V8 M102 92 V8"/></svg><div class="wr-ball2">🏈</div>`, (st, sc)=>{
+      const c = sc.querySelector('.wr-clock2 b');
+      wrLater(()=> wrLoop(t=>{ const left = Math.max(0, 3 - t / 700); c.textContent = left.toFixed(1); if(left <= 0){ sc.classList.add('buzz'); wrSfx('horn'); wrFlash(st, '#ff3b3b', 400); wrLater(()=>{ wrShake(st, true); wrBurst(st, { from: sc.querySelector('.wr-posts'), items: ['🏈', '💥', '#FFE27A', '#fff'], n: 24, speed: 560, gravity: 700, life: 1.3 }); }, 600); return false; } }), 400);
+    }, 3700, 9000));
+    // ---- Happy Little Accident: Bob Ross paints them into the playoffs ----
+    const bob = find('happyaccident');
+    if(bob) slides.push(scene(bob, 'And now, let\'s paint a happy little playoff team…', 'sc-bob', `<div class="wr-canvas"><svg viewBox="0 0 300 180" class="wr-paint" aria-hidden="true"><path class="p1" d="M0 130 L60 70 L95 105 L140 45 L200 120 L240 85 L300 130"/><path class="p2" d="M0 150 C60 140 120 160 180 148 S260 140 300 150"/><path class="p3" d="M70 150 L70 112 M58 128 L70 108 L82 128 M54 140 L70 116 L86 140"/><path class="p4" d="M230 150 L230 118 M220 132 L230 114 L240 132 M216 144 L230 122 L244 144"/><circle class="p5" cx="250" cy="38" r="16"/></svg><div class="wr-brush">🖌️</div><div class="wr-paintname">${esc(bob.winners[0].team)}</div></div>`, (st, sc)=>{
+      wrLater(()=>{ sc.classList.add('signed'); wrSfx('ding'); }, 2600);
+    }, 3300, 9000));
+    // ---- Weather & venues: a themed scene for each, spotlit one at a time ----
+    const wxs = [['rainman', 'rain'], ['domesweet', 'dome'], ['holiday', 'holiday'], ['civilwar', 'war']].map(([id, k])=> [find(id), k]).filter(x=> x[0]);
+    if(wxs.length >= 2){
+      const helmet = (col, flip)=> `<svg viewBox="0 0 120 100" class="wr-helmet${flip ? ' flip' : ''}" aria-hidden="true"><path d="M18 62 C14 30 40 8 70 10 C98 12 114 34 110 60 L104 70 L60 72 L52 86 L30 86 C22 80 19 72 18 62 Z" fill="${col}"/><path d="M60 72 L104 70 L106 80 L64 84 Z" fill="#e5e5e5"/><path d="M78 72 V84 M90 71 V83" stroke="#9a9a9a" stroke-width="3"/><path d="M40 14 C52 30 54 50 50 70" stroke="#fff" stroke-width="6" fill="none" opacity=".85"/><circle cx="44" cy="52" r="7" fill="#111" opacity=".45"/></svg>`;
+      const vart = {
+        rain: `<div class="wv-rain">${Array.from({ length: 26 }, (_, i)=> `<i style="left:${(i * 37) % 100}%;animation-delay:${((i % 7) * .11).toFixed(2)}s"></i>`).join('')}</div><div class="wv-bolt">⚡</div><div class="wv-umb">☔</div>`,
+        dome: `<svg viewBox="0 0 200 110" class="wv-stadium" aria-hidden="true"><ellipse cx="100" cy="94" rx="94" ry="15" fill="#1e4d2b"/><ellipse cx="100" cy="94" rx="70" ry="9" fill="#2f8a45"/><path d="M100 86 V102 M60 90 V99 M140 90 V99" stroke="#fff" stroke-width="1.5" opacity=".7"/><path d="M6 94 V72 Q100 52 194 72 V94 Q100 80 6 94 Z" fill="#3a3f55"/><path class="wv-roofl" d="M6 72 Q18 12 100 8 V62 Q40 60 6 72 Z"/><path class="wv-roofr" d="M194 72 Q182 12 100 8 V62 Q160 60 194 72 Z"/></svg><div class="wv-lights"><i></i><i></i><i></i><i></i></div>`,
+        holiday: `<div class="wv-string">${Array.from({ length: 9 }, (_, i)=> `<i style="--d:${(i * .15).toFixed(2)}s"></i>`).join('')}</div><div class="wv-snow">${Array.from({ length: 18 }, (_, i)=> `<i style="left:${(i * 53) % 100}%;animation-delay:${((i % 6) * .4).toFixed(1)}s"></i>`).join('')}</div><div class="wv-table"></div><div class="wv-turkey">🦃</div><div class="wv-tree">🎄</div>`,
+        war: `<div class="wv-half red"></div><div class="wv-half blue"></div>${helmet('#c8102e')}${helmet('#1d4ed8', true)}<div class="wv-spark"></div><div class="wv-vs">VS</div>`
+      };
+      const STEPV = 1500;
+      slides.push({ key: 'weather', ms: 900 + wxs.length * STEPV + 3800, readyAt: 600 + wxs.length * STEPV + 700, html: `<div class="wr-kicker">Where the points were scored</div><div class="wr-venues n${wxs.length}">${wxs.map(([a, k])=> `<div class="wr-venue v-${k}"><div class="wv-art">${vart[k]}</div><div class="wv-cap"><span>${esc(a.icon || '')} ${esc(a.title)}</span><b>${a.winners.map(x=> esc(x.team)).join(' & ')}</b><em>${esc(a.winners[0].stat || '')}</em></div></div>`).join('')}</div>`,
+        mount: st=>{
+          const box = st.querySelector('.wr-venues'), cells = st.querySelectorAll('.wr-venue');
+          cells.forEach((c, i)=> wrLater(()=>{
+            cells.forEach(x=> x.classList.remove('focus')); box.classList.add('spot'); c.classList.add('in', 'focus'); wrSfx('whoosh');
+            if(c.classList.contains('v-war')) wrLater(()=>{ c.classList.add('hit'); wrShake(st, true); wrBurst(st, { from: c.querySelector('.wv-vs'), items: ['💥', '⚡', '#fff', '#FFE27A'], n: 18, speed: 420, gravity: 500, life: 1 }); }, 650);
+            if(c.classList.contains('v-rain')) wrLater(()=>{ c.classList.add('hit'); wrFlash(st, '#e8f0ff', 250); wrShake(st); }, 800);
+            if(c.classList.contains('v-dome')) wrLater(()=>{ c.classList.add('hit'); wrSfx('boom'); }, 1100);
+            if(c.classList.contains('v-holiday')) wrLater(()=>{ c.classList.add('hit'); wrSfx('ding'); wrBurst(st, { from: c.querySelector('.wv-turkey'), items: ['❄️', '✨', '#fff'], n: 12, speed: 260, gravity: 300, life: 1.2 }); }, 900);
+          }, 500 + i * STEPV));
+          wrLater(()=>{ cells.forEach(x=> x.classList.remove('focus')); box.classList.remove('spot'); }, 500 + cells.length * STEPV);
+        } });
+    }
     // ---- Passport Stamps: fly each route, stamp each city ----
     const pass = find('passport');
     if(pass){
@@ -10815,11 +11183,12 @@ body{padding-left:env(safe-area-inset-left);padding-right:env(safe-area-inset-ri
         } });
     }
 
+    CHAP = 'conf';
     // ---- AFC vs NFC: helmet clash ----
     const afc = find('conf-afc'), nfc = find('conf-nfc');
     if(afc || nfc){
       const side = (a, k)=> a ? `<div class="wr-cn ${k}"><b>${esc(a.winners[0].team)}</b><span class="pts">0</span><em>${esc(a.winners[0].detail || '')}</em></div>` : `<div class="wr-cn ${k}"></div>`;
-      slides.push({ ms: 7600, readyAt: 3200, bg: 'linear-gradient(90deg,#5a0610 0%,#1a0b1f 50%,#06204a 100%)', html: `<div class="wr-kicker">Conference championship</div>
+      slides.push({ key: 'confclash', ms: 7600, readyAt: 3200, bg: 'linear-gradient(90deg,#5a0610 0%,#1a0b1f 50%,#06204a 100%)', html: `<div class="wr-kicker">Conference championship</div>
         <div class="wr-clash"><div class="wr-cbadge afc">AFC</div><div class="wr-shock"></div><div class="wr-cbadge nfc">NFC</div></div>
         <div class="wr-cnames">${side(afc, 'afc')}${side(nfc, 'nfc')}</div>
         <div class="wr-blurb wr-late">Most starting points from each conference's players.</div>`,
@@ -10831,22 +11200,23 @@ body{padding-left:env(safe-area-inset-left);padding-right:env(safe-area-inset-ri
       // ---- Division champions: slot machine ----
       const divs = ['AFC East', 'AFC North', 'AFC South', 'AFC West', 'NFC East', 'NFC North', 'NFC South', 'NFC West'].map(d=> [d, find('conf-' + d.toLowerCase().replace(/\s+/g, '-'))]).filter(x=> x[1]);
       const names = teamsList.map(t=> t.name);
-      if(divs.length && names.length) slides.push({ ms: 4600 + divs.length * 380, readyAt: 1600 + divs.length * 330, html: `<div class="wr-kicker">Division champions</div><h2 class="wr-h2">Spin the reels 🎰</h2>
+      if(divs.length && names.length) slides.push({ key: 'slots', ms: 4600 + divs.length * 380, readyAt: 1600 + divs.length * 330, html: `<div class="wr-kicker">Division champions</div><h2 class="wr-h2">Spin the reels 🎰</h2>
         <div class="wr-slots">${divs.map(([d, a], i)=>{ const strip = Array.from({ length: 12 }, (_, k)=> names[(k * 3 + i) % names.length]).concat(a.winners[0].team); return `<div class="wr-slot ${d.slice(0, 3).toLowerCase()}"><span class="wr-slot-lbl">${esc(d)}</span><div class="wr-slotwin"><div class="wr-strip">${strip.map(n=> `<div>${esc(n)}</div>`).join('')}</div></div><em>${esc(a.winners[0].stat)}</em></div>`; }).join('')}</div>`,
         mount: st=>{
           st.querySelectorAll('.wr-slot').forEach((sl, i)=>{
             const strip = sl.querySelector('.wr-strip'), n = strip.children.length, dur = 1300 + i * 330;
             wrLater(()=>{ strip.style.transition = `transform ${dur}ms cubic-bezier(.12,.75,.25,1.04)`; strip.style.transform = `translateY(-${(n - 1) * 34}px)`; }, 250);
-            wrLater(()=>{ sl.classList.add('hit'); wrBurst(st, { from: sl, items: ['⭐', '#FFE27A', '#fff'], n: 8, speed: 240, gravity: 400, life: .9, size: [8, 18] }); }, 250 + dur);
+            wrLater(()=>{ sl.classList.add('hit'); wrSfx('ding'); wrBurst(st, { from: sl, items: ['⭐', '#FFE27A', '#fff'], n: 8, speed: 240, gravity: 400, life: .9, size: [8, 18] }); }, 250 + dur);
           });
         } });
     }
 
+    CHAP = 'whatif';
     // ---- Chapter: What if… (perfect lineups, the median, the guillotine) ----
     const reorder = (a, lead, from, to, fromLabel, toLabel, opt)=>{
       opt = opt || {}; const H = 34;
       const hero = opt.hero || a.winners.map(x=> x.team);
-      return { ms: opt.ms || 9600, readyAt: opt.readyAt || 4700, html: `<div class="wr-kicker">${esc(lead)}</div>
+      return { key: a.id, ms: opt.ms || 9600, readyAt: opt.readyAt || 4700, html: `<div class="wr-kicker">${esc(lead)}</div>
         <div class="wr-rlabel"><span class="on">${esc(fromLabel)}</span><span>→</span><span>${esc(toLabel)}</span></div>
         <div class="wr-rank" style="height:${from.length * H}px"><div class="wr-sweep ${opt.sweep || ''}"></div>${from.map((r, i)=>{
           const j = to.findIndex(x=> x.name === r.name), tag = (opt.tags || []).find(t=> t.name === r.name);
@@ -10870,7 +11240,7 @@ body{padding-left:env(safe-area-inset-left);padding-right:env(safe-area-inset-ri
     };
     const pw = find('perfectworld'), mm = find('medianmerchant') || find('medianmonster'), mv = find('medianvictim'), gu = find('guillotine');
     const haveWhatIf = (pw && W.actual && W.perfect) || (mm && W.actual && W.median) || (gu && W.guillotine && W.guillotine.out && W.guillotine.out.length);
-    if(haveWhatIf) slides.push({ ms: 4200, readyAt: 1400, bg: 'linear-gradient(160deg,#120a2a,#2a0f4a 60%,#0a1f3a)', html: `<div class="wr-vhs"><div class="wr-rew">⏪</div><h1 class="wr-huge wr-glitch" data-t="What if…">What if…</h1><p class="wr-lead">Same season. Different rules.</p></div>` });
+    if(haveWhatIf) slides.push({ key: 'whatifintro', ms: 4200, readyAt: 1400, bg: 'linear-gradient(160deg,#120a2a,#2a0f4a 60%,#0a1f3a)', html: `<div class="wr-vhs"><div class="wr-rew">⏪</div><h1 class="wr-huge wr-glitch" data-t="What if…">What if…</h1><p class="wr-lead">Same season. Different rules.</p></div>` });
     if(pw && W.actual && W.perfect) slides.push(reorder(pw, 'In a world of perfect lineups…', W.actual, W.perfect, 'Actual standings', 'Perfect lineups', { sweep: 'rainbow' }));
     if(mm && W.actual && W.median){
       const tags = [{ name: mm.winners[0].team, icon: mm.id === 'medianmerchant' ? '🍀' : '👹' }].concat(mv ? [{ name: mv.winners[0].team, icon: '🥀' }] : []);
@@ -10885,7 +11255,7 @@ body{padding-left:env(safe-area-inset-left);padding-right:env(safe-area-inset-ri
     if(gu && W.guillotine && W.guillotine.out && W.guillotine.out.length){
       const order = W.guillotine.out.map(o=> o.name).concat(W.guillotine.survivors);
       const STEP = 560, outN = W.guillotine.out.length;
-      slides.push({ ms: 1300 + outN * STEP + 3800, readyAt: 1300 + outN * STEP + 1900, html: `<div class="wr-kicker">If we'd been a guillotine league…</div><div class="wr-award">Lowest score each week gets the chop</div>
+      slides.push({ key: 'guillotine', ms: 1300 + outN * STEP + 3800, readyAt: 1300 + outN * STEP + 1900, html: `<div class="wr-kicker">If we'd been a guillotine league…</div><div class="wr-award">Lowest score each week gets the chop</div>
         <div class="wr-guil">${order.map(n=>{ const o = W.guillotine.out.find(x=> x.name === n); return `<div class="wr-grow" data-out="${o ? 1 : 0}"><i class="wr-blade"></i><span class="wr-gname">${esc(n)}</span><span class="wr-gwk">${o ? `Wk ${o.w} · ${f1(o.s)}` : '👑 Survivor'}</span></div>`; }).join('')}</div>${wrRevealHtml(gu)}`,
         mount: st=>{
           const rows = [...st.querySelectorAll('.wr-grow')], outs = rows.filter(r=> r.dataset.out === '1');
@@ -10896,10 +11266,11 @@ body{padding-left:env(safe-area-inset-left);padding-right:env(safe-area-inset-ri
         } });
     }
 
+    CHAP = 'sports';
     // ---- Chapter: What if we played a different sport? ----
     const epl = find('eplchamp'), rel = find('relegated'), f1c = find('f1champ');
     const mont = [['nhlpoints', 'nhl', 'GOAL!'], ['nbaroto', 'nba', 'SWISH!'], ['olympics', 'oly', 'GOLD!'], ['goldenboot', 'boot', 'GOLAZO!']].map(([id, k, shout])=> [find(id), k, shout]).filter(x=> x[0]);
-    if((epl && W.epl) || f1c || mont.length) slides.push({ ms: 4400, readyAt: 1600, bg: 'linear-gradient(160deg,#063a2e,#0d5a3a 55%,#0a2f5a)', html: `<div class="wr-kicker">Chapter two</div><div class="wr-balls">${['⚽', '🏀', '🏒', '🏎️', '🏅', '👟'].map((b, i)=> `<span style="--i:${i}">${b}</span>`).join('')}</div><h1 class="wr-huge">What if we played<br>a different sport?</h1>` });
+    if((epl && W.epl) || f1c || mont.length) slides.push({ key: 'sportsintro', ms: 4400, readyAt: 1600, bg: 'linear-gradient(160deg,#063a2e,#0d5a3a 55%,#0a2f5a)', html: `<div class="wr-kicker">Chapter two</div><div class="wr-balls">${['⚽', '🏀', '🏒', '🏎️', '🏅', '👟'].map((b, i)=> `<span style="--i:${i}">${b}</span>`).join('')}</div><h1 class="wr-huge">What if we played<br>a different sport?</h1>` });
     if(epl && W.actual && W.epl){
       const relNames = rel ? rel.winners.map(x=> x.team) : [];
       slides.push(reorder(epl, 'Premier League rules: 3 for a win, 1 for a draw', W.actual, W.epl, 'Fantasy standings', 'Premier League table', { sweep: 'pitch', ms: rel ? 11400 : 9000, readyAt: rel ? 7200 : 4400,
@@ -10916,7 +11287,7 @@ body{padding-left:env(safe-area-inset-left);padding-right:env(safe-area-inset-ri
     }
     if(f1c){
       const grid = (W.f1 && W.f1.length ? W.f1 : [{ name: f1c.winners[0].team, stat: f1c.winners[0].stat }].concat((f1c.runners || []).map(r=> ({ name: r.team, stat: r.stat })))).slice(0, 6);
-      slides.push({ ms: 9000, readyAt: 2400 + 1200 + 900, html: `<div class="wr-kicker">If every week were a Grand Prix…</div>
+      slides.push({ key: 'f1champ', ms: 9000, readyAt: 2400 + 1200 + 900, html: `<div class="wr-kicker">If every week were a Grand Prix…</div>
         <div class="wr-f1"><div class="wr-flag">🏁</div>${grid.map((g, i)=> `<div class="wr-f1lane"><span class="wr-car"><i>🏎️</i></span><span class="wr-f1name">${esc(g.name)}</span><span class="wr-f1pos">P${i + 1} · ${esc(String(g.stat))}</span></div>`).join('')}</div>${wrRevealHtml(f1c)}`,
         mount: st=>{
           const lanes = [...st.querySelectorAll('.wr-f1lane')], T = i=> 2400 + i * 260;
@@ -10939,7 +11310,7 @@ body{padding-left:env(safe-area-inset-left);padding-right:env(safe-area-inset-ri
         oly: `<div class="wr-medals"><span>🥈</span><span>🥇</span><span>🥉</span></div>`,
         boot: `<div class="wr-goalnet"></div><div class="wr-boot">👟</div><div class="wr-sx"><div class="wr-sy">⚽</div></div>`
       };
-      slides.push({ ms: cutMs.reduce((n, x)=> n + x, 0) + 500, auto: false, html: `<div class="wr-kicker">Meanwhile, in other sports…</div><div class="wr-mont">${mont.map(([a, k, shout])=> `<div class="wr-cut ${k}"><div class="wr-cutart">${art[k]}<div class="wr-shout">${shout}</div></div><div class="wr-cutcap"><span>${esc(a.icon || '')} ${esc(a.title)}</span><b>${a.winners.map(x=> esc(x.team)).join(' & ')}</b><em>${esc(a.winners[0].stat)}</em></div></div>`).join('')}</div>`,
+      slides.push({ key: 'montage', ms: cutMs.reduce((n, x)=> n + x, 0) + 500, auto: false, html: `<div class="wr-kicker">Meanwhile, in other sports…</div><div class="wr-mont">${mont.map(([a, k, shout])=> `<div class="wr-cut ${k}"><div class="wr-cutart">${art[k]}<div class="wr-shout">${shout}</div></div><div class="wr-cutcap"><span>${esc(a.icon || '')} ${esc(a.title)}</span><b>${a.winners.map(x=> esc(x.team)).join(' & ')}</b><em>${esc(a.winners[0].stat)}</em></div></div>`).join('')}</div>`,
         mount: st=>{
           const cuts = st.querySelectorAll('.wr-cut');
           cuts.forEach((c, k)=>{
@@ -10950,19 +11321,52 @@ body{padding-left:env(safe-area-inset-left);padding-right:env(safe-area-inset-ri
         } });
     }
 
+    // ---- The race: standings week by week ----
+    CHAP = 'race';
+    if(W.race && W.race.length > 1){
+      const names = W.race[0].rows.map(r=> r.name), H = 30, STEPR = 650;
+      const maxWins = Math.max(1, ...W.race[W.race.length - 1].rows.map(r=> r.wins));
+      slides.push({ key: 'race', ms: 1200 + W.race.length * STEPR + 3800, readyAt: 600 + W.race.length * STEPR + 600, bg: 'linear-gradient(160deg,#101828,#1d2a4a 60%,#36174a)', html: `<div class="wr-kicker">The race, week by week</div><div class="wr-raceweek">Week <b>1</b></div><div class="wr-race" style="height:${names.length * H}px">${names.map((n, i)=> `<div class="wr-racerow" data-name="${esc(n)}" style="top:${i * H}px"><span class="wr-racebar"><i></i></span><span class="wr-racename">${esc(n)}</span><span class="wr-racerec">0-0</span></div>`).join('')}</div>`,
+        mount: st=>{
+          const rows = {}; st.querySelectorAll('.wr-racerow').forEach(r=> rows[r.dataset.name] = r);
+          const wk = st.querySelector('.wr-raceweek b');
+          W.race.forEach((frame, k)=> wrLater(()=>{
+            wk.textContent = frame.w;
+            frame.rows.slice().sort((a, b)=> (b.wins - a.wins) || (b.pf - a.pf)).forEach((r, i)=>{
+              const el = rows[r.name]; if(!el) return;
+              el.style.top = (i * H) + 'px';
+              el.querySelector('.wr-racebar i').style.width = Math.max(3, r.wins / maxWins * 100) + '%';
+              el.querySelector('.wr-racerec').textContent = `${r.wins}-${r.losses}`;
+              el.classList.toggle('lead', i === 0);
+            });
+            if(k % 3 === 0) wrSfx('thud');
+            if(k === W.race.length - 1){ const lead = st.querySelector('.wr-racerow.lead'); wrShake(st, true); if(lead) wrBurst(st, { from: lead, items: ['🏁', '✨', '#FFE27A', '#fff'], n: 22, speed: 420, gravity: 600, life: 1.2 }); }
+          }, 600 + k * STEPR));
+        } });
+    }
+    CHAP = 'reels';
     // ---- Chapter: team highlight reels ----
     const stats = {}; (W.teamStats || []).forEach(x=> stats[x.name] = x);
     const gOrder = {}; AWARD_GROUPS.forEach((g, i)=> gOrder[g.key] = i);
     const prio = a=> (WALL_HEADLINERS.includes(a.id) ? 0 : 100) + ({ good: 0, funny: 40, bad: 70 }[a.tone || 'good'] || 0) + (gOrder[a.group] ?? 50);
     const mine = teamsList.find(t=> t.rid === state.myRosterId);
     const teamOrder = mine ? [mine].concat(teamsList.filter(t=> t !== mine)) : teamsList.slice().reverse();
-    if(teamOrder.length) slides.push({ ms: 4400, readyAt: 2800, bg: 'radial-gradient(circle at 50% 40%,#2b2b38,#07070b)', html: `<div class="wr-reelintro"><div class="wr-leader"><div class="wr-sweep2"></div><span class="wr-ln">3</span></div><h1 class="wr-huge wr-reeltitle">The highlight<br>reels</h1></div>${mine ? '<p class="wr-lead wr-late">Starting with you.</p>' : ''}`,
+    if(teamOrder.length) slides.push({ key: 'reelintro', ms: 4400, readyAt: 2800, bg: 'radial-gradient(circle at 50% 40%,#2b2b38,#07070b)', html: `<div class="wr-reelintro"><div class="wr-leader"><div class="wr-sweep2"></div><span class="wr-ln">3</span></div><h1 class="wr-huge wr-reeltitle">The highlight<br>reels</h1></div>${mine ? '<p class="wr-lead wr-late">Starting with you.</p>' : ''}`,
       mount: st=>{
         const ln = st.querySelector('.wr-ln');
         wrLater(()=> ln.textContent = '2', 650); wrLater(()=> ln.textContent = '1', 1300);
         wrLater(()=>{ st.querySelector('.wr-leader').classList.add('gone'); st.querySelector('.wr-reeltitle').classList.add('in'); wrFlash(st, '#fff', 300); wrShake(st, true); }, 1950);
         wrLater(()=> st.querySelectorAll('.wr-late').forEach(e=> e.classList.add('in')), 2600);
       } });
+    const ADJ = { nightowl: 'Midnight', lastminute: 'Last-Minute', earlybird: 'Early-Rising', setforget: 'Laid-Back', dream: 'Zen', loyalty: 'Loyal', showmance: 'Romantic', panic: 'Panicky', unlucky: 'Cursed', fraud: 'Lucky', luckeff: 'Lucky', houdini: 'Slippery', clutch: 'Ice-Cold', buzzer: 'Clutch', mnfmiracle: 'Clutch', consistent: 'Steady', rollercoaster: 'Chaotic', yoyo: 'Chaotic', splitpersonality: 'Two-Faced', homer: 'Hometown', rookies: 'Youthful', daycare: 'Youthful', oldest: 'Vintage', juggernaut: 'Explosive', boomweeks: 'Explosive', hothand: 'Red-Hot', icecold: 'Frozen', perfectionist: 'Precise', calledit: 'Precise', bestcoach: 'Wise', tedlasso: 'Believing', bartender: 'Heavy-Handed', benchmill: 'Bench-Rich', facepalm: 'Forgetful', ghost: 'Haunted', wounded: 'Battle-Scarred', robinhood: 'Generous', scavenger: 'Opportunistic', projcrusher: 'Overachieving', overhyped: 'Overhyped', grinder: 'Gritty', phoenix: 'Resurrected', collapse: 'Fading', strongfinish: 'Surging', faststart: 'Fast-Starting', peaked: 'Early-Peaking', darkhorse: 'Underdog', underdog: 'Fearless', limpin: 'Limping', rainman: 'Rain-Soaked', domesweet: 'Indoor', holiday: 'Festive', passport: 'Globetrotting', civilwar: 'Conflicted', headlines: 'Famous', choke: 'Shaky', sleeperagent: 'Sneaky', heartbreak: 'Heartbroken', heartbreakdouble: 'Heartbroken', bridesmaid: 'Almost', almostfamous: 'Almost', cantcatch: 'Snakebitten', snakebit: 'Snakebitten', schedule: 'Snakebitten', glassceiling: 'Capped', allboom: 'Volatile', glasscannon: 'Fragile', overthinker: 'Restless', manifesto: 'Stubborn', firesale: 'Reckless', faab: 'Big-Spending', kingmaker: 'Spiteful', spoiler: 'Spiteful', consolation: 'Too-Late', happyaccident: 'Happy', outofluck: 'Unlucky', medianmonster: 'Steady', allplay: 'Dominant', pointdiff: 'Dominant', streak: 'Unstoppable', blowoutartist: 'Ruthless', roughness: 'Bruised', bestworst: 'Misunderstood', relegated: 'Relegated', f1champ: 'Turbo', eplchamp: 'Continental', perfectworld: 'Dreaming' };
+    const NOUN = { overthinker: 'Tinkerer', shopping: 'Mad Scientist', wolf: 'Day Trader', usedcar: 'Dealmaker', tradewinner: 'Dealmaker', worsttrade: 'Mark', windowshopper: 'Window Shopper', wizard: 'Wizard', freeagent: 'Scout', sleeperpick: 'Talent Scout', bestdraft: 'Draft Guru', worstdraft: 'Gambler', bust: 'Gambler', draftdisaster: 'Gambler', lateround: 'Treasure Hunter', undrafted: 'Treasure Hunter', bestcoach: 'Coach', tedlasso: 'Coach', bartender: 'Bartender', perfectionist: 'Surgeon', calledit: 'Oracle', facepalm: 'Daydreamer', benchmill: 'Hoarder', qbhoarder: 'Hoarder', rbhoarder: 'Hoarder', wrhoarder: 'Hoarder', dweller: 'Collector', juggernaut: 'Juggernaut', highweekly: 'Powerhouse', allplay: 'Powerhouse', weeklychamp: 'Powerhouse', basement: 'Basement Dweller', rockbottom: 'Basement Dweller', blowoutartist: 'Bully', divbully: 'Bully', nemesis: 'Bully', punchingbag: 'Punching Bag', cantcatch: 'Punching Bag', unlucky: 'Tragic Hero', heartbreak: 'Tragic Hero', bridesmaid: 'Bridesmaid', houdini: 'Escape Artist', clutch: 'Closer', buzzer: 'Closer', mnfmiracle: 'Closer', fraud: 'Fraud', schedule: 'Martyr', kingmaker: 'Kingmaker', spoiler: 'Spoiler', nightowl: 'Night Owl', remorse: 'Flipper', catchrelease: 'Flipper', fairweather: 'Flipper', firesale: 'Liquidator', faab: 'Big Spender', homer: 'Superfan', grinder: 'Grinder', consistent: 'Metronome', rollercoaster: 'Wild Card', yoyo: 'Wild Card', luckeff: 'Lottery Winner', phoenix: 'Comeback Kid', collapse: 'Collapse Artist', showmance: 'Matchmaker', scavenger: 'Vulture', buyersmarket: 'Bargain Hunter', manifesto: 'Purist', streak: 'Machine', projcrusher: 'Overachiever', overhyped: 'Hype Man', darkhorse: 'Dark Horse', happyaccident: 'Painter', limpin: 'Underdog', underdog: 'Giant Slayer', setforget: 'Autopilot', dream: 'Autopilot', ghost: 'Ghost Hunter', panic: 'Panic Buyer', robinhood: 'Robin Hood', choke: 'Choker', tdvulture: 'Vulture', kicker: 'Special-Teamer', flexgenius: 'Chess Master', ironman: 'Iron Man', passport: 'Jet-Setter', holiday: 'Holiday Host' };
+    const personaOf = (ranked, s)=>{
+      const adjA = ranked.find(a=> ADJ[a.id]);
+      const nounA = ranked.find(a=> NOUN[a.id] && a !== adjA && NOUN[a.id].indexOf(ADJ[(adjA || {}).id] || '§') < 0);
+      const adj = adjA ? ADJ[adjA.id] : (s.rank && s.of && s.rank <= Math.ceil(s.of / 2) ? 'Quietly Dangerous' : 'Patient');
+      const noun = nounA ? NOUN[nounA.id] : (s.rank && s.rank <= 3 ? 'Contender' : 'Rebuilder');
+      return { adj, noun, from: [adjA, nounA].filter(Boolean) };
+    };
     const REEL_BG = ['linear-gradient(135deg,#0d0d14 0%,#1d1036 60%,#3a0d2e 100%)', 'linear-gradient(135deg,#071318 0%,#0d2a3a 60%,#063a2e 100%)', 'linear-gradient(135deg,#140b05 0%,#3a1d08 60%,#5a0d0d 100%)', 'linear-gradient(135deg,#05080f 0%,#10224a 60%,#2a0f4a 100%)'];
     const gameLine = g=> `${g.won ? 'W' : g.lost ? 'L' : 'T'} ${f1(g.s)}–${f1(g.o)} vs ${esc(g.opp)} · Week ${g.w}`;
     teamOrder.forEach((t, ti)=>{
@@ -10974,8 +11378,11 @@ body{padding-left:env(safe-area-inset-left);padding-right:env(safe-area-inset-ri
       const hi = s.bigWin || s.best, lo = s.worstLoss || s.worst;
       const statOf = a=> (a.winners.find(w=> w.team === t.name) || a.winners[0]).stat || '';
       const cuts = [];
+      const per = personaOf(ranked, s);
       cuts.push({ cls: 'c-open', dur: 2100, html: `<div class="wr-rtag">${you ? 'Your season' : 'Season highlights'}</div><div class="wr-hname">${esc(t.name)}</div>${s.rec ? `<div class="wr-rsub"><b>${esc(s.rec)}</b><span>${ordinal(s.rank)} of ${s.of}</span></div>` : ''}`,
         fx: st=> wrShake(st, true) });
+      cuts.push({ cls: 'c-persona', dur: 3000, html: `<div class="wr-rtag">Manager personality</div><div class="wr-persona"><span class="w1">The</span><span class="w2">${esc(per.adj)}</span><span class="w3">${esc(per.noun)}</span></div>${per.from.length ? `<div class="wr-pchips">${per.from.map(x=> `<span>${esc(x.icon || '')} ${esc(x.title)}</span>`).join('<i>+</i>')}</div>` : ''}`,
+        fx: st=> [150, 550, 950].forEach(ms=> wrLater(()=> wrShake(st), ms + 250)) });
       if(hi) cuts.push({ cls: 'c-high', dur: 2500, html: `<div class="wr-rtag hot">The high 🔥</div><div class="wr-rbig">0</div><div class="wr-rline">${gameLine(hi)}</div>${hi.won ? `<div class="wr-rline dim">Won by ${f1(hi.margin)}</div>` : ''}`,
         fx: (st, el)=>{ wrCount(el.querySelector('.wr-rbig'), hi.s, 900, 1); wrLater(()=>{ wrShake(st, true); wrBurst(st, { from: el.querySelector('.wr-rbig'), items: ['🔥', '💥', '#FFE27A', '#FF6A1A'], n: 26, speed: 600, gravity: 700, life: 1.3 }); }, 900); } });
       if(lo) cuts.push({ cls: 'c-low', cold: true, dur: 2600, html: `<div class="wr-rtag cold">The low 💀</div><div class="wr-rbig wr-glitch" data-t="${f1(lo.s)}">${f1(lo.s)}</div><div class="wr-rline">${gameLine(lo)}</div>${shame ? `<div class="wr-rline dim">Also took home: ${esc(shame.icon || '')} ${esc(shame.title)}</div>` : ''}`,
@@ -11000,10 +11407,21 @@ body{padding-left:env(safe-area-inset-left);padding-right:env(safe-area-inset-ri
           fx: (st, el)=>{ wrCount(el.querySelector('.wr-count b'), won.length, 900, 0); wrLater(()=> wrFireworks(st, 3, 300), 500 + shown.length * 120); } });
       }
       const tick = [s.rec, s.pf != null ? `${Math.round(s.pf).toLocaleString('en-US')} PF` : '', s.avg != null ? `${f1(s.avg)} PPG` : '', s.apPct != null ? `${Math.round(s.apPct * 100)}% all-play` : '', s.streak ? `${s.streak}-game win streak` : '', `${won.length} ${won.length === 1 ? 'trophy' : 'trophies'}`, mvp ? `MVP ${mvp.name}` : ''].filter(Boolean).map(x=> `<span>★ ${esc(x)}</span>`).join('');
-      const READY = { 'c-mvp': 1300, 'c-open': 900, 'c-high': 1100, 'c-low': 1000, 'c-nums': 1300, 'c-case': 1800 };
+      const READY = { 'c-persona': 1700, 'c-mvp': 1300, 'c-open': 900, 'c-high': 1100, 'c-low': 1000, 'c-nums': 1300, 'c-case': 1800 };
       cuts.forEach(c=>{ if(c.cls !== 'c-hw') c.dur = Math.max(c.dur, (READY[c.cls] || 900) + readMs(c.html) - 400); });
+      {
+        const plain = g=> `${g.won ? 'W' : g.lost ? 'L' : 'T'} ${f1(g.s)}–${f1(g.o)} vs ${g.opp} · Week ${g.w}`;
+        const mv = (W.mvp || {})[t.name];
+        WRAP.cards[t.name] = {
+          name: t.name, persona: `The ${per.adj} ${per.noun}`, rec: s.rec || '', rank: s.rank ? `${ordinal(s.rank)} of ${s.of}` : '',
+          stats: s.rec ? [[Math.round(s.pf).toLocaleString('en-US'), 'Points for'], [f1(s.avg), 'Per week'], [s.apPct == null ? '—' : Math.round(s.apPct * 100) + '%', 'All-play']] : [],
+          mvp: mv ? { pid: mv.pid, def: !!mv.def, espn: (state.players[mv.pid] || {}).espn_id || null, name: mv.name, init: String(mv.name || '?').split(/\s+/).map(x=> x[0] || '').join('').slice(0, 2).toUpperCase(), img: mv.def ? `https://sleepercdn.com/images/team_logos/nfl/${encodeURIComponent(String(mv.pid).toLowerCase())}.png` : headshotUrl(mv.pid), line: `${mv.pos} · ${mv.nfl} · ${f1(mv.pts)} pts` } : null,
+          hi: hi ? plain(hi) : '', lo: lo ? plain(lo) : '', count: won.length,
+          trophies: ranked.slice(0, 3).map(x=> ({ icon: sculptFor(x), title: x.title }))
+        };
+      }
       const total = cuts.reduce((n, c)=> n + c.dur, 0);
-      slides.push({ ms: total + 300, auto: false, bg: REEL_BG[ti % REEL_BG.length], html: `<div class="wr-reel"><div class="wr-speed"></div>${cuts.map(c=> `<div class="wr-cutx ${c.cls}">${c.html}</div>`).join('')}<div class="wr-ticker"><div>${tick}${tick}${tick}${tick}</div></div></div>`,
+      slides.push({ key: 'reel', team: t.name, ms: total + 300, auto: false, bg: REEL_BG[ti % REEL_BG.length], html: `<div class="wr-reel"><div class="wr-speed"></div>${cuts.map(c=> `<div class="wr-cutx ${c.cls}">${c.html}</div>`).join('')}<div class="wr-ticker"><div>${tick}${tick}${tick}${tick}</div></div></div>`,
         mount: st=>{
           const reel = st.querySelector('.wr-reel'), els = st.querySelectorAll('.wr-cutx');
           st.querySelectorAll('img.wr-mvpimg').forEach(im=>{ const bad = ()=> im.classList.add('err'); if(im.complete && !im.naturalWidth) bad(); else im.addEventListener('error', bad); });
@@ -11012,10 +11430,11 @@ body{padding-left:env(safe-area-inset-left);padding-right:env(safe-area-inset-ri
         } });
     });
 
+    CHAP = 'trophies';
     // ---- Podium + outro ----
     if(teamsList.length >= 3){
       const [a, b, c] = teamsList;
-      slides.push({ ms: 7800, readyAt: 3000, html: `<div class="wr-kicker">The final trophy count</div>
+      slides.push({ key: 'podium', ms: 7800, readyAt: 3000, html: `<div class="wr-kicker">The final trophy count</div>
         <div class="wr-podium v3">${[[b, 2], [a, 1], [c, 3]].map(([x, k])=> `<div class="wr-pod wr-pod-${k}"><span class="wr-pod-name">${k === 1 ? '<i class="wr-crown">👑</i>' : ''}${esc(x.name)}</span><span class="wr-pod-n">${x.n}</span><div class="wr-pod-step">${k}</div></div>`).join('')}</div>`,
         mount: st=>{
           [[3, 300], [2, 800], [1, 1300]].forEach(([k, ms])=> wrLater(()=>{ st.querySelector('.wr-pod-' + k).classList.add('up'); wrShake(st); }, ms));
@@ -11023,51 +11442,166 @@ body{padding-left:env(safe-area-inset-left);padding-right:env(safe-area-inset-ri
           wrLater(()=>{ wrFlash(st, '#FFE27A', 400); wrShake(st, true); wrFireworks(st, 6, 380); wrConfetti(st, 50); }, 2750);
         } });
     }
+    // ---- Chapter: the playoffs ----
+    CHAP = 'playoffs';
+    const PO = W.playoffs;
+    if(PO && PO.rounds && PO.rounds.length){
+      const dh = find('darkhorse'), pk = find('peaked'), rw = find('choke');
+      const hasW = (a, n)=> a && a.winners.some(x=> x.team === n);
+      const badge = n=> (hasW(dh, n) ? '<i title="Dark Horse">🐎</i>' : '') + (hasW(pk, n) ? '<i title="Peaked Too Early">⏳</i>' : '') + (hasW(rw, n) ? '<i title="The Red Wedding">🗡️</i>' : '');
+      const nR = PO.rounds.length, lastR = PO.rounds[nR - 1].r;
+      const roundName = r=> r === lastR ? 'Final' : r === lastR - 1 ? 'Semifinals' : r === lastR - 2 ? 'Quarterfinals' : `Round ${r}`;
+      const legend = [dh && '🐎 Dark Horse', pk && '⏳ Peaked Too Early', rw && '🗡️ The Red Wedding'].filter(Boolean).join(' · ');
+      slides.push({ key: 'bracket', ms: 1800 + nR * 1500 + 3000, readyAt: 1300 + nR * 1500, bg: 'linear-gradient(160deg,#0b1020,#1a2350 60%,#3a1050)', html: `<div class="wr-kicker">Chapter: the playoffs</div><h2 class="wr-h2">How the bracket played out</h2>${PO.byes.length ? `<div class="wr-byes">First-round byes: ${PO.byes.map(esc).join(', ')}</div>` : ''}<div class="wr-bracket">${PO.rounds.map(rd=> `<div class="wr-round"><span class="wr-rlbl">${roundName(rd.r)} · Wk ${rd.w}</span>${rd.games.map(g=> `<div class="wr-bgame${g.win ? '' : ' tbd'}">${[[g.a, g.sa, g.seedA], [g.b, g.sb, g.seedB]].map(([n, s, sd])=> `<div class="wr-bteam${g.win && g.win === n ? ' w' : g.win ? ' l' : ''}"><span class="wr-bseed">${sd || ''}</span><span class="wr-bname">${esc(n)}${badge(n)}</span><span class="wr-bscore">${s == null ? '' : f1(s)}</span></div>`).join('')}</div>`).join('')}</div>`).join('')}</div>${legend ? `<div class="wr-blegend wr-late">${legend}</div>` : ''}`,
+        mount: st=>{
+          st.querySelectorAll('.wr-round').forEach((rd, k)=> wrLater(()=>{
+            rd.classList.add('in'); wrSfx('whoosh');
+            wrLater(()=>{ rd.classList.add('decided'); rd.querySelectorAll('.wr-bteam.w').forEach(w=> wrBurst(st, { from: w, items: ['#FFE27A', '✨'], n: 6, speed: 200, gravity: 300, life: .8, size: [8, 16] })); if(rd.querySelector('.wr-bteam.l')) wrShake(st); }, 700);
+          }, 600 + k * 1500));
+          wrLater(()=> st.querySelectorAll('.wr-late').forEach(e=> e.classList.add('in')), 900 + nR * 1500);
+        } });
+      if(PO.champion){
+        slides.push({ key: 'champion', level: 3, ms: 11000, readyAt: 4000, bg: 'radial-gradient(circle at 50% 30%,#5a4510,#140d02 70%)', html: `<div class="wr-beams"><i></i><i></i></div><div class="wr-kicker">${esc(league)} · ${esc(season)} champion</div><div class="wr-cup">🏆</div><div class="wr-champ">${esc(PO.champion)}</div>${PO.final && PO.final.sw != null ? `<div class="wr-stat wr-late">def. ${esc(PO.runnerUp || '')} ${f1(PO.final.sw)}–${f1(PO.final.sl)}</div>` : ''}<p class="wr-lead wr-late">League champions. Bow down.</p>`,
+          mount: st=>{
+            wrLater(()=>{ st.querySelector('.wr-champ').classList.add('in'); wrShake(st, true); wrFlash(st, '#FFE27A', 500); wrSfx('cheer'); }, 1800);
+            wrLater(()=>{ wrFireworks(st, 8, 380); wrConfetti(st, 70); }, 2200);
+            wrLater(()=> st.querySelectorAll('.wr-late').forEach(e=> e.classList.add('in')), 3000);
+          } });
+      }else if(PO.final){
+        slides.push({ key: 'champion', ms: 7500, readyAt: 2600, html: `<div class="wr-kicker">The title game</div><div class="wr-cup pending">🏆</div><div class="wr-tg"><b>${esc(PO.final.a)}</b><span>vs</span><b>${esc(PO.final.b)}</b></div><p class="wr-lead">Week ${PO.final.w} · still to be decided</p>`,
+          mount: st=> wrLater(()=>{ wrShake(st); wrSfx('boom'); }, 900) });
+      }
+    }
+    CHAP = 'finale';
     slides.push({ final: true, html: `<h1 class="wr-huge wr-drop">${letters("That's a wrap.")}</h1><p class="wr-lead wr-late">See you next season.</p>
-      <div class="wr-actions"><button type="button" class="wr-btn" data-wr-replay="1">↺ Watch again</button><button type="button" class="wr-btn wr-btn-solid" data-wr-close="1">See every trophy</button></div>`,
+      <div class="wr-actions"><button type="button" class="wr-btn" data-wr-replay="1">↺ Watch again</button><button type="button" class="wr-btn" data-wr-menu="1">☰ Menu</button><button type="button" class="wr-btn wr-btn-solid" data-wr-close="1">See every trophy</button></div>`,
       mount: st=>{ wrLater(()=> st.querySelectorAll('.wr-late').forEach(e=> e.classList.add('in')), 1200); wrFireworks(st, 10, 650); } });
     slides.forEach(s=>{ if(s.final || s.auto === false) return; s.ms = Math.min(WR_MAX_MS, Math.max(s.ms || WRAP_MS, (s.readyAt || 1500) + readMs(s.html))); });
+    // Quick mode: the headline screens, one reel and the finale
+    const QUICK = new Set(['intro', 'numbers', 'juggernaut', 'fraud', 'unlucky', 'blowout', 'nemesis', 'coachsplit', 'confclash', 'whatifintro', 'perfectworld', 'sportsintro', 'eplchamp', 'race', 'reelintro', 'podium', 'bracket', 'champion']);
+    const mineT = teamsList.find(x=> x.rid === state.myRosterId);
+    WRAP.mineName = mineT ? mineT.name : null;
+    const quickReel = WRAP.mineName || (teamsList[0] && teamsList[0].name);
+    slides.forEach(s=>{ s.quick = !!(s.final || QUICK.has(s.key) || (s.team && s.team === quickReel)); });
     return slides.map((s, i)=> ({ ...s, bg: s.bg || WRAP_BG[i % WRAP_BG.length] }));
   }
 
+  // ================= Wrapped player: start menu, modes, chapters, share cards =================
+  const WR_CHAPTERS = [['season', 'Season'], ['moments', 'Big moments'], ['conf', 'Conferences'], ['whatif', 'What if'], ['sports', 'Other sports'], ['race', 'The race'], ['reels', 'Highlight reels'], ['trophies', 'Trophy count'], ['playoffs', 'Playoffs'], ['finale', 'Wrap']];
+  const WR_LEVEL = { season: 2, moments: 2, conf: 2, whatif: 1, sports: 2, race: 3, reels: 3, trophies: 2, playoffs: 3, finale: 2 };
+  function wrSlideMin(list){ return Math.max(1, Math.round(list.reduce((n, s)=> n + (s.ms || WRAP_MS), 0) / 60000)); }
+  function wrModeSlides(mode){
+    const all = WRAP.allSlides || [];
+    if(mode === 'quick') return all.filter(s=> s.quick);
+    if(mode === 'mine') return all.filter(s=> !s.team || s.team === WRAP.mineName);
+    return all.slice();
+  }
   function openWrapped(snapshot, all){
-    WRAP.slides = wrappedSlides(snapshot, all);
-    WRAP.i = 0;
+    WRAP.allSlides = wrappedSlides(snapshot, all);
+    WRAP.slides = []; WRAP.i = 0;
     let host = document.getElementById('wrappedHost');
     if(!host){ host = document.createElement('div'); host.id = 'wrappedHost'; document.body.appendChild(host); }
-    host.innerHTML = `<div class="wr-shell" role="dialog" aria-modal="true" aria-label="Season Wrapped">
-      <div class="wr-bars">${WRAP.slides.map(()=> '<span class="wr-bar"><i></i></span>').join('')}</div>
+    let pref = 'off';
+    try{ pref = localStorage.getItem('wrapped-sound') || 'off'; }catch(e){ pref = 'off'; }
+    WRAP.sound = pref === 'synth' ? 'synth' : 'off'; WRAP.file = null;
+    host.innerHTML = `<div class="wr-shell menu" role="dialog" aria-modal="true" aria-label="Season Wrapped">
+      <div class="wr-bars"></div>
+      <button type="button" class="wr-menubtn" data-wr-chapmenu="1" aria-label="Chapters" aria-expanded="false" aria-haspopup="true">☰</button>
+      <div class="wr-chapmenu" role="menu" hidden></div>
+      <button type="button" class="wr-cardbtn" data-wr-card="1" hidden>⬇ Save card</button>
       <button type="button" class="wr-close" data-wr-close="1" aria-label="Close Season Wrapped">✕</button>
       <button type="button" class="wr-pause" data-wr-pause="1" aria-label="Pause">❚❚</button>
+      <button type="button" class="wr-mute" data-wr-mute="1" aria-label="Mute" hidden>🔊</button>
       <div class="wr-stage" id="wrStage"></div>
       <div class="wr-tap wr-tap-l" data-wr-prev="1"></div><div class="wr-tap wr-tap-r" data-wr-next="1"></div>
     </div>`;
     host.style.display = 'block';
     document.body.classList.add('modal-open');
+    renderWrappedMenu();
+  }
+  function renderWrappedMenu(){
+    const host = document.getElementById('wrappedHost'); if(!host) return;
+    clearTimeout(WRAP.timer); WRAP.token = (WRAP.token || 0) + 1; wrClearTimers(); wrAudioStop();
+    WRAP.menu = true; WRAP.paused = false; WRAP.cardOpen = null;
+    { const ov = host.querySelector('.wr-cardview'); if(ov){ ov.hidden = true; ov.innerHTML = ''; } }
+    const shell = host.querySelector('.wr-shell');
+    shell.classList.add('menu'); shell.classList.remove('final', 'paused'); shell.style.background = WRAP_BG[0];
+    host.querySelector('.wr-cardbtn').hidden = true; host.querySelector('.wr-mute').hidden = true;
+    const esc = escapeHtml, league = (state.league && state.league.name) || 'Your league', season = state.season || '';
+    const mine = WRAP.mineName, m = mode=> wrSlideMin(wrModeSlides(mode));
+    const note = WRAP.sound === 'synth' ? 'An original soundtrack generated live in your browser, plus sound effects. It builds with the show.'
+      : WRAP.sound === 'file' ? 'Plays your song from this device (it is never uploaded), with sound effects on top.'
+      : 'Plays silently. Turn on the soundtrack for original music and sound effects, or pick a song from your device.';
+    host.querySelector('#wrStage').innerHTML = `<div class="wr-slide wr-menu">
+      <div class="wr-kicker">${esc(league)} · ${esc(season)}</div>
+      <h1 class="wr-huge">Season<br>Wrapped</h1>
+      <div class="wr-modes">
+        <button type="button" data-wr-start="full"><b>▶ Full show</b><span>Every chapter · about ${m('full')} min</span></button>
+        <button type="button" data-wr-start="quick"><b>⚡ Quick</b><span>The headlines + ${mine ? 'your' : 'the top'} reel · about ${m('quick')} min</span></button>
+        ${mine ? `<button type="button" data-wr-start="mine"><b>🙋 Just my team</b><span>League chapters, only your reel · about ${m('mine')} min</span></button>` : ''}
+      </div>
+      <div class="wr-sound" role="group" aria-label="Sound">
+        <span class="wr-soundlbl">Sound</span>
+        <button type="button" data-wr-snd="off" aria-pressed="${WRAP.sound === 'off'}">🔇 Off</button>
+        <button type="button" data-wr-snd="synth" aria-pressed="${WRAP.sound === 'synth'}">🎹 Soundtrack</button>
+        <label class="wr-sndfile" aria-pressed="${WRAP.sound === 'file'}"><input type="file" accept="audio/*" data-wr-file>🎵 ${WRAP.file ? esc(WRAP.file.name.length > 22 ? WRAP.file.name.slice(0, 21) + '…' : WRAP.file.name) : 'My own song'}</label>
+      </div>
+      <p class="wr-sndnote">${note}</p>
+    </div>`;
+  }
+  function wrChapMenu(open){
+    const host = document.getElementById('wrappedHost'); if(!host) return;
+    const m = host.querySelector('.wr-chapmenu'), b = host.querySelector('.wr-menubtn');
+    if(!m || !b) return;
+    const isOpen = !m.hidden;
+    if(open === isOpen) return;
+    if(open){ WRAP.chapWasPaused = WRAP.paused; toggleWrappedPause(true); m.hidden = false; b.setAttribute('aria-expanded', 'true'); const on = m.querySelector('.on') || m.querySelector('button'); if(on) on.focus({ preventScroll: true }); }
+    else { m.hidden = true; b.setAttribute('aria-expanded', 'false'); if(!WRAP.chapWasPaused) toggleWrappedPause(false); }
+  }
+  function startWrapped(mode){
+    const host = document.getElementById('wrappedHost'); if(!host) return;
+    WRAP.mode = mode; WRAP.slides = wrModeSlides(mode); WRAP.menu = false;
+    if(!WRAP.slides.length) return;
+    host.querySelector('.wr-shell').classList.remove('menu');
+    host.querySelector('.wr-bars').innerHTML = WRAP.slides.map(()=> '<span class="wr-bar"><i></i></span>').join('');
+    const chs = WR_CHAPTERS.filter(([k])=> WRAP.slides.some(s=> s.chapter === k));
+    host.querySelector('.wr-chapmenu').innerHTML = `<h4>Chapters</h4>${chs.map(([k, l], i)=> { const n = WRAP.slides.filter(s=> s.chapter === k).length; return `<button type="button" role="menuitem" data-wr-chap="${k}"><i>${i + 1}</i>${l}<small>${n} ${n === 1 ? 'screen' : 'screens'}</small></button>`; }).join('')}<hr><button type="button" role="menuitem" data-wr-menu="1"><i>↩</i>Back to the start</button>`;
+    wrChapMenu(false);
+    try{ localStorage.setItem('wrapped-sound', WRAP.sound === 'synth' ? 'synth' : 'off'); }catch(e){}
+    wrAudioStart(WRAP.sound, WRAP.file);
+    const mb = host.querySelector('.wr-mute'); mb.hidden = !WRA.on; mb.textContent = '🔊'; mb.setAttribute('aria-label', 'Mute');
     showWrapped(0);
   }
   function closeWrapped(){
     clearTimeout(WRAP.timer);
-    WRAP.token = (WRAP.token || 0) + 1; wrClearTimers();
+    WRAP.token = (WRAP.token || 0) + 1; wrClearTimers(); wrAudioStop();
+    WRAP.menu = false; WRAP.cardOpen = null;
     const host = document.getElementById('wrappedHost');
     if(host){ host.style.display = 'none'; host.innerHTML = ''; }
     document.body.classList.remove('modal-open');
   }
   function showWrapped(i){
     const host = document.getElementById('wrappedHost');
-    if(!host || !WRAP.slides.length) return;
+    if(!host || !WRAP.slides.length || WRAP.menu) return;
     WRAP.i = Math.max(0, Math.min(i, WRAP.slides.length - 1));
     const s = WRAP.slides[WRAP.i];
     const stage = host.querySelector('#wrStage');
     WRAP.token = (WRAP.token || 0) + 1; wrClearTimers();
-    WRAP.clock = { pausedTotal: 0, pausedAt: 0 }; WRAP.paused = false;
+    WRAP.clock = { pausedTotal: 0, pausedAt: 0 };
+    if(WRAP.paused) wrAudioPause(false);
+    WRAP.paused = false;
     const shellEl = host.querySelector('.wr-shell'); shellEl.classList.remove('paused');
     const pbtn = host.querySelector('.wr-pause'); if(pbtn){ pbtn.textContent = '❚❚'; pbtn.setAttribute('aria-label', 'Pause'); }
     stage.classList.remove('wr-shk', 'wr-shk-big');
-    host.querySelector('.wr-shell').style.background = s.bg;
-    host.querySelector('.wr-shell').classList.toggle('final', !!s.final);
+    shellEl.style.background = s.bg;
+    shellEl.classList.toggle('final', !!s.final);
     stage.innerHTML = `<div class="wr-slide">${s.html}</div>`;
     host.querySelectorAll('.wr-bar').forEach((b, k)=>{ b.classList.toggle('done', k < WRAP.i); b.classList.toggle('now', k === WRAP.i); });
+    host.querySelectorAll('.wr-chapmenu [data-wr-chap]').forEach(b=> b.classList.toggle('on', b.getAttribute('data-wr-chap') === s.chapter));
+    const ct = s.team || (s.final ? WRAP.mineName : null);
+    WRAP.cardTeam = ct && WRAP.cards && WRAP.cards[ct] ? ct : null;
+    const cb = host.querySelector('.wr-cardbtn'); cb.hidden = !WRAP.cardTeam; cb.textContent = s.final ? '⬇ Save my card' : '⬇ Save card';
+    wrAudioLevel(s.level != null ? s.level : (WR_LEVEL[s.chapter] || 1));
     const reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
     stage.querySelectorAll('[data-count]').forEach(el=>{
       const target = Number(el.getAttribute('data-count')) || 0;
@@ -11077,8 +11611,6 @@ body{padding-left:env(safe-area-inset-left);padding-right:env(safe-area-inset-ri
       requestAnimationFrame(step);
     });
     if(typeof s.mount === 'function'){ try{ s.mount(stage.querySelector('.wr-slide')); }catch(err){ console.error(err); } }
-    WRAP.paused = false;
-    host.querySelector('.wr-shell').classList.remove('paused');
     WRAP.curMs = s.ms || WRAP_MS;
     scheduleWrapped(WRAP.curMs);
   }
@@ -11094,7 +11626,7 @@ body{padding-left:env(safe-area-inset-left);padding-right:env(safe-area-inset-ri
   }
   function toggleWrappedPause(force){
     const host = document.getElementById('wrappedHost');
-    if(!host) return;
+    if(!host || WRAP.menu || !WRAP.slides.length) return;
     const pause = force != null ? force : !WRAP.paused;
     const bar = host.querySelector('.wr-bar.now i');
     if(pause && !WRAP.paused){
@@ -11103,11 +11635,11 @@ body{padding-left:env(safe-area-inset-left);padding-right:env(safe-area-inset-ri
       if(bar){ const w = getComputedStyle(bar).width; bar.style.transition = 'none'; bar.style.width = w; }
       if(WRAP.clock) WRAP.clock.pausedAt = performance.now();
       WRAP.paused = true;
-      wrHoldTimers();
+      wrHoldTimers(); wrAudioPause(true);
     }else if(!pause && WRAP.paused){
       if(WRAP.clock) WRAP.clock.pausedTotal += performance.now() - WRAP.clock.pausedAt;
       WRAP.paused = false;
-      wrResumeTimers();
+      wrResumeTimers(); wrAudioPause(false);
       scheduleWrapped(WRAP.remaining);
     }
     host.querySelector('.wr-shell').classList.toggle('paused', WRAP.paused);
@@ -11116,20 +11648,352 @@ body{padding-left:env(safe-area-inset-left);padding-right:env(safe-area-inset-ri
   document.addEventListener('click', e=>{
     if(!e.target.closest || !e.target.closest('#wrappedHost')) return;
     if(e.target.closest('[data-wr-close]')){ closeWrapped(); return; }
+    if(e.target.closest('[data-wr-cvdl]')){ if(WRAP.cardOpen) downloadWrappedCard(WRAP.cardOpen); return; }
+    if(e.target.closest('[data-wr-cvclose]') || e.target.classList.contains('wr-cardview')){ closeWrappedCard(); return; }
+    if(e.target.closest('.wr-cardview')) return;
+    if(e.target.closest('[data-wr-chapmenu]')){ const m = document.querySelector('#wrappedHost .wr-chapmenu'); wrChapMenu(!!(m && m.hidden)); return; }
+    const menuEl = document.querySelector('#wrappedHost .wr-chapmenu');
+    if(menuEl && !menuEl.hidden && !e.target.closest('.wr-chapmenu')){ wrChapMenu(false); return; }
+    const st = e.target.closest('[data-wr-start]'); if(st){ startWrapped(st.getAttribute('data-wr-start')); return; }
+    const sn = e.target.closest('[data-wr-snd]'); if(sn){ WRAP.sound = sn.getAttribute('data-wr-snd'); renderWrappedMenu(); return; }
+    if(e.target.closest('[data-wr-file]') || e.target.closest('.wr-sndfile')) return; // the file picker handles itself
+    const ch = e.target.closest('[data-wr-chap]'); if(ch){ const k = ch.getAttribute('data-wr-chap'); const idx = WRAP.slides.findIndex(s=> s.chapter === k); const mm = document.querySelector('#wrappedHost .wr-chapmenu'); if(mm){ mm.hidden = true; } const mb2 = document.querySelector('#wrappedHost .wr-menubtn'); if(mb2) mb2.setAttribute('aria-expanded', 'false'); if(idx >= 0) showWrapped(idx); return; }
+    if(e.target.closest('[data-wr-card]')){ if(WRAP.cardTeam) openWrappedCard(WRAP.cardTeam); return; }
+    if(e.target.closest('[data-wr-mute]')){ wrAudioMute(); return; }
     if(e.target.closest('[data-wr-replay]')){ showWrapped(0); return; }
+    if(e.target.closest('[data-wr-menu]')){ const mm = document.querySelector('#wrappedHost .wr-chapmenu'); if(mm) mm.hidden = true; renderWrappedMenu(); return; }
     if(e.target.closest('[data-wr-pause]')){ toggleWrappedPause(); return; }
     if(e.target.closest('[data-wr-next]')){ showWrapped(WRAP.i + 1); return; }
     if(e.target.closest('[data-wr-prev]')){ showWrapped(WRAP.i - 1); return; }
   });
+  document.addEventListener('change', e=>{
+    const f = e.target && e.target.closest && e.target.closest('#wrappedHost [data-wr-file]');
+    if(!f) return;
+    const file = f.files && f.files[0];
+    if(file){ WRAP.file = file; WRAP.sound = 'file'; renderWrappedMenu(); }
+  });
   document.addEventListener('keydown', e=>{
     const host = document.getElementById('wrappedHost');
     if(!host || host.style.display !== 'block') return;
-    if(e.key === 'Escape'){ closeWrapped(); }
-    else if(e.key === 'ArrowRight'){ showWrapped(WRAP.i + 1); }
+    if(e.key === 'Escape'){
+      if(WRAP.cardOpen != null){ closeWrappedCard(); return; }
+      const mm = host.querySelector('.wr-chapmenu'); if(mm && !mm.hidden){ wrChapMenu(false); return; }
+      closeWrapped(); return;
+    }
+    if(WRAP.menu || WRAP.cardOpen != null) return;
+    { const mm = host.querySelector('.wr-chapmenu'); if(mm && !mm.hidden) return; }
+    if(e.key === 'ArrowRight'){ showWrapped(WRAP.i + 1); }
     else if(e.key === 'ArrowLeft'){ showWrapped(WRAP.i - 1); }
     else if(e.key === ' '){ e.preventDefault(); toggleWrappedPause(); }
   });
   document.addEventListener('visibilitychange', ()=>{ if(document.hidden) toggleWrappedPause(true); });
+
+  // ---------- Share card: a preview with the MVP's photo, plus a downloadable image ----------
+  function wrCardSources(c){
+    const m = c && c.mvp; if(!m) return [];
+    if(m.def){ const ab = String(m.pid).toLowerCase(); return [`https://sleepercdn.com/images/team_logos/nfl/${encodeURIComponent(ab)}.png`, `https://a.espncdn.com/i/teamlogos/nfl/500/${encodeURIComponent(ab)}.png`]; }
+    const out = [`https://sleepercdn.com/content/nfl/players/${encodeURIComponent(m.pid)}.jpg`];
+    if(m.espn) out.push(`https://a.espncdn.com/i/headshots/nfl/players/full/${encodeURIComponent(m.espn)}.png`);
+    return out;
+  }
+  function wrLoadImg(url, cors){
+    return new Promise(res=>{
+      if(!url) return res(null);
+      const im = new Image(); let done = false;
+      const fin = v=>{ if(!done){ done = true; res(v); } };
+      if(cors) im.crossOrigin = 'anonymous';
+      im.onload = ()=> fin(im); im.onerror = ()=> fin(null);
+      setTimeout(()=> fin(null), 5000);
+      im.src = url;
+    });
+  }
+  async function wrFirstImg(urls, cors){ for(const u of urls){ const im = await wrLoadImg(u, cors); if(im && im.naturalWidth) return im; } return null; }
+  function openWrappedCard(name){
+    const c = WRAP.cards && WRAP.cards[name], host = document.getElementById('wrappedHost');
+    if(!c || !host) return;
+    const esc = escapeHtml, league = (state.league && state.league.name) || 'Season', season = state.season || '';
+    WRAP.cardWasPaused = WRAP.paused; toggleWrappedPause(true);
+    let ov = host.querySelector('.wr-cardview');
+    if(!ov){ ov = document.createElement('div'); ov.className = 'wr-cardview'; host.querySelector('.wr-shell').appendChild(ov); }
+    WRAP.cardOpen = name;
+    const srcs = wrCardSources(c);
+    ov.innerHTML = `<div class="wr-cv" role="img" aria-label="${esc(c.name)} season card">
+        <div class="wr-cvhero${c.mvp && c.mvp.def ? ' def' : ''}">
+          <span class="wr-cvinit">${esc(c.mvp ? c.mvp.init : '🏈')}</span>
+          ${srcs.length ? `<img class="wr-cvimg" alt="" src="${esc(srcs[0])}">` : ''}
+          <div class="wr-cvtop">${esc(league)} · ${esc(season)} Wrapped</div>
+          ${c.mvp ? `<div class="wr-cvmvp"><span>⭐ Team MVP</span><b>${esc(c.mvp.name)}</b><em>${esc(c.mvp.line)}</em></div>` : ''}
+        </div>
+        <div class="wr-cvbody">
+          <div class="wr-cvteam">${esc(c.name)}</div>
+          <div class="wr-cvpersona">${esc(c.persona)}</div>
+          <div class="wr-cvrec"><b>${esc(c.rec)}</b><span>${esc(c.rank)}</span></div>
+          ${c.stats.length ? `<div class="wr-cvstats">${c.stats.map(([v, l])=> `<div><b>${esc(v)}</b><span>${esc(l)}</span></div>`).join('')}</div>` : ''}
+          ${c.hi ? `<div class="wr-cvline hi"><span>🔥 The high</span>${esc(c.hi)}</div>` : ''}
+          ${c.lo ? `<div class="wr-cvline lo"><span>💀 The low</span>${esc(c.lo)}</div>` : ''}
+          <div class="wr-cvtro"><span>🏆 ${c.count} ${c.count === 1 ? 'trophy' : 'trophies'}</span><div>${c.trophies.map(x=> `<div><i>${esc(x.icon)}</i><em>${esc(x.title)}</em></div>`).join('')}</div></div>
+        </div>
+      </div>
+      <div class="wr-cvactions"><button type="button" class="wr-btn wr-btn-solid" data-wr-cvdl="1">⬇ Download image</button><button type="button" class="wr-btn" data-wr-cvclose="1">Close</button></div>
+      <p class="wr-cvnote">A screenshot of this card works too.</p>`;
+    const img = ov.querySelector('.wr-cvimg');
+    if(img){
+      let k = 0;
+      img.addEventListener('load', ()=> img.classList.add('ok'));
+      img.addEventListener('error', ()=>{ k++; if(k < srcs.length) img.src = srcs[k]; else img.remove(); });
+    }
+    ov.hidden = false;
+  }
+  function closeWrappedCard(){
+    const ov = document.querySelector('#wrappedHost .wr-cardview');
+    if(ov){ ov.hidden = true; ov.innerHTML = ''; }
+    if(WRAP.cardOpen != null){ WRAP.cardOpen = null; if(!WRAP.cardWasPaused) toggleWrappedPause(false); }
+  }
+  async function downloadWrappedCard(name){
+    const c = WRAP.cards && WRAP.cards[name]; if(!c) return;
+    const host = document.getElementById('wrappedHost');
+    const btn = host && host.querySelector('[data-wr-cvdl]'), note = host && host.querySelector('.wr-cvnote');
+    if(btn){ btn.textContent = 'Making image…'; btn.disabled = true; }
+    try{
+      const W = 1080, H = 1920, cv = document.createElement('canvas'); cv.width = W; cv.height = H;
+      const g = cv.getContext('2d');
+      const cs = getComputedStyle(document.body);
+      const disp = (cs.getPropertyValue('--font-display') || '').trim() || 'system-ui, sans-serif';
+      const body = (cs.getPropertyValue('--font-body') || '').trim() || 'system-ui, sans-serif';
+      const fnt = (wt, px, fam, it)=> `${it ? 'italic ' : ''}${wt} ${px}px ${fam}`;
+      const fit = (txt, wt, px, fam, maxW, it)=>{ let s = px; g.font = fnt(wt, s, fam, it); while(g.measureText(txt).width > maxW && s > 18){ s -= 2; g.font = fnt(wt, s, fam, it); } return s; };
+      const rr = (x, y, w, h, r)=>{ g.beginPath(); if(g.roundRect) g.roundRect(x, y, w, h, r); else g.rect(x, y, w, h); };
+      const grad = g.createLinearGradient(0, 0, W, H); grad.addColorStop(0, '#1d1036'); grad.addColorStop(.55, '#3a0d2e'); grad.addColorStop(1, '#0d2a3a');
+      g.fillStyle = grad; g.fillRect(0, 0, W, H);
+      // hero photo
+      const HERO = 1000;
+      const hg = g.createLinearGradient(0, 0, 0, HERO); hg.addColorStop(0, '#3a3550'); hg.addColorStop(1, '#1a1726'); g.fillStyle = hg; g.fillRect(0, 0, W, HERO);
+      const srcs = wrCardSources(c);
+      const photo = srcs.length ? await wrFirstImg(srcs, true) : null;
+      if(photo){
+        if(c.mvp && c.mvp.def){ const s = Math.min(W * .7 / photo.width, HERO * .7 / photo.height); g.drawImage(photo, (W - photo.width * s) / 2, (HERO - photo.height * s) / 2 - 40, photo.width * s, photo.height * s); }
+        else { const s = Math.max(W / photo.width, HERO / photo.height); const iw = photo.width * s, ih = photo.height * s; g.drawImage(photo, (W - iw) / 2, Math.min(0, (HERO - ih) * .15), iw, ih); }
+      }else if(c.mvp){
+        g.fillStyle = 'rgba(255,255,255,.3)'; g.font = fnt(900, 420, disp); g.textAlign = 'center'; g.textBaseline = 'middle'; g.fillText(c.mvp.init, W / 2, HERO / 2); g.textBaseline = 'alphabetic';
+      }
+      const fade = g.createLinearGradient(0, 0, 0, HERO); fade.addColorStop(0, 'rgba(0,0,0,.45)'); fade.addColorStop(.25, 'rgba(0,0,0,0)'); fade.addColorStop(.55, 'rgba(29,16,54,0)'); fade.addColorStop(1, '#1d1036');
+      g.fillStyle = fade; g.fillRect(0, 0, W, HERO);
+      g.save(); g.globalAlpha = .06; g.strokeStyle = '#fff'; g.lineWidth = 4;
+      for(let x = -H; x < W + H; x += 70){ g.beginPath(); g.moveTo(x, HERO); g.lineTo(x - (H - HERO) * .45, H); g.stroke(); }
+      g.restore();
+      g.textAlign = 'center'; g.fillStyle = '#fff';
+      const league = (state.league && state.league.name) || 'Season', season = state.season || '';
+      g.font = fnt(800, 32, body); g.shadowColor = 'rgba(0,0,0,.6)'; g.shadowBlur = 12;
+      g.fillText(`${league} · ${season} WRAPPED`.toUpperCase(), W / 2, 80);
+      if(c.mvp){
+        g.fillStyle = '#FFD45A'; g.font = fnt(900, 32, body); g.fillText('⭐ TEAM MVP', W / 2, 850);
+        g.fillStyle = '#fff'; fit(c.mvp.name.toUpperCase(), 900, 92, disp, W - 120, true); g.fillText(c.mvp.name.toUpperCase(), W / 2, 940);
+        g.font = fnt(700, 32, body); g.globalAlpha = .9; g.fillText(c.mvp.line, W / 2, 990); g.globalAlpha = 1;
+      }
+      g.shadowBlur = 0;
+      // team + personality + record
+      const nm = c.name.toUpperCase();
+      fit(nm, 900, 104, disp, W - 120, true);
+      g.fillStyle = 'rgba(255,60,90,.75)'; g.fillText(nm, W / 2 + 6, 1120 + 6); g.fillStyle = '#fff'; g.fillText(nm, W / 2, 1120);
+      fit(c.persona, 800, 42, body, W - 240);
+      const pw = Math.min(W - 120, g.measureText(c.persona).width + 80);
+      g.fillStyle = '#FFE27A'; rr(W / 2 - pw / 2, 1152, pw, 76, 38); g.fill();
+      g.fillStyle = '#2a1a00'; g.fillText(c.persona, W / 2, 1204);
+      g.fillStyle = '#fff'; g.font = fnt(900, 84, disp, true); g.fillText(c.rec || '', W / 2, 1330);
+      g.font = fnt(700, 32, body); g.globalAlpha = .85; g.fillText(c.rank || '', W / 2, 1376); g.globalAlpha = 1;
+      // stats
+      const stats = c.stats.slice(0, 3);
+      if(stats.length){
+        const colW = (W - 120) / stats.length, sy = 1420;
+        stats.forEach(([v, l], i)=>{
+          const x = 60 + colW * i;
+          g.fillStyle = 'rgba(255,255,255,.1)'; rr(x + 10, sy, colW - 20, 130, 22); g.fill();
+          g.fillStyle = '#fff'; g.font = fnt(900, 58, disp, true); g.fillText(v, x + colW / 2, sy + 72);
+          g.font = fnt(800, 22, body); g.globalAlpha = .8; g.fillText(l.toUpperCase(), x + colW / 2, sy + 108); g.globalAlpha = 1;
+        });
+      }
+      g.textAlign = 'left';
+      const line = (label, txt, y, col)=>{ g.fillStyle = col; g.font = fnt(900, 26, body); g.fillText(label, 80, y); g.fillStyle = '#fff'; fit(txt, 700, 32, body, W - 160); g.fillText(txt, 80, y + 40); };
+      if(c.hi) line('🔥 THE HIGH', c.hi, 1610, '#FFB86B');
+      if(c.lo) line('💀 THE LOW', c.lo, 1696, '#B8CEFF');
+      g.textAlign = 'center';
+      g.fillStyle = '#FFD45A'; g.font = fnt(900, 28, body); g.fillText(`🏆 ${c.count} ${c.count === 1 ? 'TROPHY' : 'TROPHIES'}`, W / 2, 1790);
+      const tr = c.trophies.slice(0, 3), tw = (W - 120) / Math.max(1, tr.length);
+      tr.forEach((x, i)=>{
+        const cx = 60 + tw * i + tw / 2;
+        g.font = `64px ${body}`; g.fillText(x.icon, cx, 1856);
+        g.fillStyle = '#fff'; fit(x.title, 800, 24, body, tw - 20); g.fillText(x.title, cx, 1896); g.fillStyle = '#FFD45A';
+      });
+      const blob = await new Promise(res=>{ try{ cv.toBlob(res, 'image/png'); }catch(e){ res(null); } });
+      if(!blob) throw new Error('canvas');
+      const fname = `${c.name} Wrapped ${season}`.replace(/[^\p{L}\p{N} ._-]/gu, '').replace(/\s+/g, ' ').trim() + '.png';
+      let shared = false;
+      try{
+        const file = new File([blob], fname, { type: 'image/png' });
+        if(navigator.canShare && navigator.canShare({ files: [file] }) && /Mobi|Android|iPhone|iPad/i.test(navigator.userAgent)){ await navigator.share({ files: [file], title: `${c.name} · Season Wrapped` }); shared = true; }
+      }catch(e){ shared = e && e.name === 'AbortError'; }
+      if(!shared) downloadBlob(blob, fname);
+      if(note) note.textContent = (!photo && srcs.length)
+        ? 'Saved. Your browser kept the player photo out of the download, so take a screenshot of the card above if you want the photo in it.'
+        : 'Saved.';
+      if(btn) btn.textContent = '✓ Saved';
+    }catch(e){
+      console.error(e);
+      if(note) note.textContent = 'Couldn\'t make the image here. A screenshot of the card above works instead.';
+      if(btn) btn.textContent = '⬇ Download image';
+    }
+    if(btn) setTimeout(()=>{ btn.textContent = '⬇ Download image'; btn.disabled = false; }, 2000);
+  }
+
+  // ================= Sound: a generated soundtrack + effects (Web Audio, no recordings) =================
+  // 124 BPM four-on-the-floor dance-pop in F minor (Fm · Db · Ab · Eb), with sidechain pumping,
+  // supersaw stabs, offbeat bass and a plucked lead. Level 1 = filtered build, 2 = full groove, 3 = the drop.
+  const WRA = { ctx: null, master: null, music: null, pump: null, fx: null, verb: null, delay: null, noise: null, seq: null, step: 0, nextT: 0, level: 2, shownLevel: 2, on: false, el: null, url: null, muted: false, last: {} };
+  const WR_BPM = 124, WR_16 = 60 / WR_BPM / 4;
+  const WR_PROG = [[41, [53, 56, 60]], [37, [49, 53, 56]], [44, [56, 60, 63]], [39, [51, 55, 58]]]; // bass root, chord (Fm Db Ab Eb)
+  const wrHz = m=> 440 * Math.pow(2, (m - 69) / 12);
+  function wrAudioStart(mode, file){
+    wrAudioStop();
+    if(mode !== 'synth' && mode !== 'file') return;
+    try{
+      const AC = window.AudioContext || window.webkitAudioContext; if(!AC) return;
+      const ctx = WRA.ctx = new AC();
+      const comp = ctx.createDynamicsCompressor(); comp.threshold.value = -10; comp.knee.value = 6; comp.ratio.value = 6; comp.attack.value = .003; comp.release.value = .15;
+      WRA.master = ctx.createGain(); WRA.master.gain.value = .85;
+      comp.connect(WRA.master); WRA.master.connect(ctx.destination);
+      WRA.music = ctx.createGain(); WRA.music.gain.value = .6; WRA.music.connect(comp);
+      WRA.pump = ctx.createGain(); WRA.pump.gain.value = 1; WRA.pump.connect(WRA.music);   // sidechained bus (pads, stabs, bass)
+      WRA.fx = ctx.createGain(); WRA.fx.gain.value = mode === 'file' ? .55 : .7; WRA.fx.connect(comp);
+      // white noise
+      const buf = ctx.createBuffer(1, ctx.sampleRate, ctx.sampleRate), d = buf.getChannelData(0);
+      for(let i = 0; i < d.length; i++) d[i] = Math.random() * 2 - 1;
+      WRA.noise = buf;
+      // small room reverb from a decaying-noise impulse
+      const ir = ctx.createBuffer(2, ctx.sampleRate * 1.6, ctx.sampleRate);
+      for(let ch = 0; ch < 2; ch++){ const x = ir.getChannelData(ch); for(let i = 0; i < x.length; i++) x[i] = (Math.random() * 2 - 1) * Math.pow(1 - i / x.length, 3); }
+      const conv = ctx.createConvolver(); conv.buffer = ir; const vg = ctx.createGain(); vg.gain.value = .22; conv.connect(vg); vg.connect(WRA.music); WRA.verb = conv;
+      // dotted-eighth delay for stabs and lead
+      const dl = ctx.createDelay(1); dl.delayTime.value = WR_16 * 3; const fb = ctx.createGain(); fb.gain.value = .32; const dw = ctx.createGain(); dw.gain.value = .22;
+      dl.connect(fb); fb.connect(dl); dl.connect(dw); dw.connect(WRA.pump); WRA.delay = dl;
+      WRA.on = true; WRA.muted = false; WRA.last = {};
+      if(ctx.state === 'suspended') ctx.resume();
+      if(mode === 'synth'){ WRA.step = 0; WRA.nextT = ctx.currentTime + .15; WRA.seq = setInterval(wrSeqTick, 25); }
+      else if(file){ WRA.url = URL.createObjectURL(file); const el = WRA.el = new Audio(WRA.url); el.loop = true; el.volume = .85; el.play().catch(()=>{}); }
+    }catch(e){ WRA.on = false; }
+  }
+  function wrAudioStop(){
+    clearInterval(WRA.seq); WRA.seq = null;
+    if(WRA.el){ try{ WRA.el.pause(); }catch(e){} WRA.el = null; }
+    if(WRA.url){ try{ URL.revokeObjectURL(WRA.url); }catch(e){} WRA.url = null; }
+    if(WRA.ctx){ try{ WRA.ctx.close(); }catch(e){} }
+    WRA.ctx = null; WRA.on = false;
+  }
+  function wrAudioPause(p){
+    if(!WRA.on || !WRA.ctx) return;
+    try{
+      if(p){ WRA.ctx.suspend(); if(WRA.el) WRA.el.pause(); }
+      else { WRA.ctx.resume(); if(WRA.el && !WRA.muted) WRA.el.play().catch(()=>{}); }
+    }catch(e){}
+  }
+  function wrAudioMute(){
+    if(!WRA.on || !WRA.ctx) return;
+    WRA.muted = !WRA.muted;
+    WRA.master.gain.setTargetAtTime(WRA.muted ? 0 : .85, WRA.ctx.currentTime, .05);
+    if(WRA.el) WRA.el.muted = WRA.muted;
+    const b = document.querySelector('#wrappedHost .wr-mute');
+    if(b){ b.textContent = WRA.muted ? '🔇' : '🔊'; b.setAttribute('aria-label', WRA.muted ? 'Unmute' : 'Mute'); }
+  }
+  function wrAudioLevel(n){
+    if(WRA.on && n >= 3 && WRA.level < 3) wrSfx('riser');
+    WRA.level = n;
+  }
+  function wrEnv(g, t, a, peak, dur){ g.gain.setValueAtTime(.0001, t); g.gain.exponentialRampToValueAtTime(Math.max(.0002, peak), t + a); g.gain.exponentialRampToValueAtTime(.0001, t + a + dur); }
+  function wrOsc(type, f, t, dur, peak, dest, o){
+    o = o || {};
+    const c = WRA.ctx, os = c.createOscillator(), g = c.createGain();
+    os.type = type; os.frequency.setValueAtTime(f, t);
+    if(o.to) os.frequency.exponentialRampToValueAtTime(o.to, t + (o.glide || dur));
+    if(o.detune) os.detune.value = o.detune;
+    let node = os;
+    if(o.lp){ const fl = c.createBiquadFilter(); fl.type = 'lowpass'; fl.frequency.setValueAtTime(o.lp, t); if(o.lpTo) fl.frequency.exponentialRampToValueAtTime(o.lpTo, t + (o.a || .005) + dur); fl.Q.value = o.q || .7; os.connect(fl); node = fl; }
+    node.connect(g); g.connect(dest);
+    if(o.send) g.connect(o.send);
+    const a = o.a || .005; wrEnv(g, t, a, peak, dur);
+    os.start(t); os.stop(t + a + dur + .05);
+  }
+  function wrNoise(t, dur, peak, dest, type, freq, q, a, o){
+    const c = WRA.ctx, s = c.createBufferSource(), f = c.createBiquadFilter(), g = c.createGain();
+    s.buffer = WRA.noise; f.type = type; f.frequency.setValueAtTime(freq, t); f.Q.value = q || .7;
+    if(o && o.to) f.frequency.exponentialRampToValueAtTime(o.to, t + dur);
+    s.connect(f); f.connect(g); g.connect(dest);
+    if(o && o.send) g.connect(o.send);
+    wrEnv(g, t, a || .002, peak, dur);
+    s.start(t, Math.random() * .5); s.stop(t + (a || .002) + dur + .05);
+    return { f, g };
+  }
+  function wrSeqTick(){
+    const c = WRA.ctx; if(!c || c.state !== 'running') return;
+    try{ while(WRA.nextT < c.currentTime + .12){ wrPlayStep(WRA.step, WRA.nextT); WRA.nextT += WR_16; WRA.step++; } }catch(e){}
+  }
+  function wrPlayStep(step, t){
+    const L = WRA.level, s = step % 16, bar = Math.floor(step / 16), [root, chord] = WR_PROG[bar % 4];
+    const M = WRA.music, P = WRA.pump, V = WRA.verb, D = WRA.delay;
+    const swing = (s % 2) ? WR_16 * .08 : 0; t += swing;
+    // kick + sidechain pump on every beat
+    if(s % 4 === 0){
+      wrOsc('sine', 165, t, .28, 1, M, { to: 44, glide: .09 });
+      wrNoise(t, .02, .25, M, 'highpass', 3000);
+      P.gain.cancelScheduledValues(t); P.gain.setValueAtTime(.22, t); P.gain.linearRampToValueAtTime(1, t + WR_16 * 3);
+    }
+    // claps on 2 and 4
+    if(L >= 2 && (s === 4 || s === 12)){ [0, .011, .022].forEach(dt=> wrNoise(t + dt, .05, .32, M, 'bandpass', 1300, 1.2)); wrNoise(t + .03, .22, .2, M, 'bandpass', 1500, .8, .002, { send: V }); }
+    // hats: closed 16ths, open on the off-beats
+    wrNoise(t, .03, (s % 4 === 2 ? .1 : .055) * (L >= 2 ? 1 : .7), M, 'highpass', 8500);
+    if(L >= 2 && s % 4 === 2) wrNoise(t, .16, .1, M, 'highpass', 7000);
+    if(L >= 3 && s >= 12 && bar % 4 === 3) wrNoise(t, .05, .2, M, 'bandpass', 2200, 1.5); // snare fill into the next phrase
+    // off-beat bass (rolling 16ths in the drop)
+    const bassHit = L >= 3 ? (s % 4 !== 0) : (s % 4 === 2);
+    if(bassHit){ wrOsc('sawtooth', wrHz(root), t, WR_16 * .9, .3, P, { lp: 260, lpTo: 900, q: 6 }); wrOsc('square', wrHz(root - 12), t, WR_16 * .9, .18, P, { lp: 200 }); }
+    // supersaw chord stabs: x..x..x...x.x...
+    const stabs = [0, 3, 6, 10, 12];
+    if(stabs.includes(s)){
+      const cut = L >= 3 ? 5200 : L >= 2 ? 2600 : 1100;
+      chord.forEach(n=> [-14, -6, 0, 6, 14].forEach(dt=> wrOsc('sawtooth', wrHz(n + 12), t, WR_16 * 1.4, .022, P, { lp: cut, detune: dt, send: D })));
+    }
+    // long pad underneath in the build
+    if(L === 1 && s === 0) chord.forEach(n=> [-8, 8].forEach(dt=> wrOsc('sawtooth', wrHz(n), t, WR_16 * 15, .03, P, { a: .4, lp: 900, detune: dt, send: V })));
+    // plucked lead arp in the drop
+    if(L >= 3 && s % 2 === 0){
+      const seq = [0, 1, 2, 1, 2, 0, 2, 1], n = chord[seq[(s / 2) % 8]] + 24;
+      wrOsc('square', wrHz(n), t, .14, .05, P, { lp: 3500, lpTo: 900, send: D });
+    }
+    // crash on the downbeat of each 4-bar phrase in the drop
+    if(L >= 3 && s === 0 && bar % 4 === 0) wrNoise(t, 1.6, .14, M, 'highpass', 5000, .7, .002, { send: V });
+  }
+  function wrSfx(kind){
+    if(!WRA.on || WRA.muted || !WRA.ctx || WRA.ctx.state !== 'running') return;
+    const c = WRA.ctx, t = c.currentTime, F = WRA.fx, now = performance.now();
+    if(WRA.last[kind] && now - WRA.last[kind] < 110) return;
+    WRA.last[kind] = now;
+    try{
+      if(kind === 'whoosh'){ wrNoise(t, .35, .2, F, 'bandpass', 500, 1.2, .08, { to: 4500 }); }
+      else if(kind === 'boom'){ wrOsc('sine', 95, t, .6, .9, F, { to: 32, glide: .5 }); wrNoise(t, .45, .35, F, 'lowpass', 400, .7, .002, { send: WRA.verb }); }
+      else if(kind === 'thud'){ wrOsc('sine', 130, t, .22, .5, F, { to: 50, glide: .18 }); }
+      else if(kind === 'pop'){ wrOsc('triangle', 500 + Math.random() * 500, t, .1, .18, F, { to: 150, glide: .1 }); wrNoise(t, .12, .1, F, 'highpass', 3000); }
+      else if(kind === 'ding'){ wrOsc('sine', 1320, t, .7, .16, F, { send: WRA.verb }); wrOsc('sine', 1980, t, .5, .07, F); }
+      else if(kind === 'horn'){ wrOsc('square', 220, t, .9, .13, F, { lp: 1400, a: .02 }); wrOsc('square', 233, t, .9, .11, F, { lp: 1400, a: .02 }); }
+      else if(kind === 'glass'){ wrNoise(t, .25, .28, F, 'highpass', 4000); [2600, 3300, 4100].forEach((f, i)=> wrOsc('sine', f, t + i * .03, .3, .05, F)); }
+      else if(kind === 'riser'){ wrNoise(t, 1.6, .18, F, 'highpass', 400, 2, .9, { to: 9000 }); wrOsc('sawtooth', 220, t, 1.6, .05, F, { a: 1, to: 880, glide: 1.6, lp: 3000 }); }
+      else if(kind === 'cheer'){
+        const s = c.createBufferSource(), f = c.createBiquadFilter(), g = c.createGain();
+        s.buffer = WRA.noise; s.loop = true; f.type = 'bandpass'; f.frequency.value = 1300; f.Q.value = .6;
+        s.connect(f); f.connect(g); g.connect(F);
+        g.gain.setValueAtTime(.0001, t); g.gain.exponentialRampToValueAtTime(.38, t + .8); g.gain.setValueAtTime(.38, t + 2.6); g.gain.exponentialRampToValueAtTime(.0001, t + 4.5);
+        s.start(t); s.stop(t + 4.6);
+        [0, .5, 1.1, 1.7].forEach(dd=> wrOsc('triangle', 600 + Math.random() * 300, t + dd, .25, .05, F, { to: 900, glide: .2 }));
+      }
+    }catch(e){}
+  }
 
   function wallTeamCounts(awards){
     const teams = (state.rosters || []).map(r=> ({ rid: r.roster_id, name: ownerLabel(r.owner_id), n: 0 }));
