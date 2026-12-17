@@ -2381,16 +2381,19 @@ body{padding-left:env(safe-area-inset-left);padding-right:env(safe-area-inset-ri
 @media (max-width:600px){ .tw-cats{margin:-6px -12px 12px;padding:0 12px 2px;} .tw-cat{min-height:44px;} }
 
 /* ---------- Trophy wall top actions ---------- */
-.tw-actions{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:14px;}
+.tw-actions{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-bottom:14px;}
+.tw-slot{align-items:flex-end;}
+.tw-slot.t-xl:not(.open) .tw-svg{filter:drop-shadow(0 6px 10px rgba(0,0,0,.65)) drop-shadow(0 0 14px rgba(255,226,140,.28));}
 .wr-launch{display:inline-flex;align-items:center;gap:10px;border:none;border-radius:999px;padding:12px 22px;min-height:48px;cursor:pointer;color:#fff;
   font:800 15px var(--font-body);background:linear-gradient(120deg,#7b2ff7,#f107a3,#ff8a00);background-size:200% 200%;animation:wrShift 6s ease infinite;box-shadow:0 8px 24px rgba(241,7,163,.35);}
 .wr-launch:hover{filter:brightness(1.08);}
 @keyframes wrShift{0%{background-position:0% 50%;}50%{background-position:100% 50%;}100%{background-position:0% 50%;}}
-.tw-export{min-height:48px;}
+.tw-export{min-height:34px;padding:5px 12px;font-size:12px;margin-left:auto;opacity:.8;}
+.tw-export:hover{opacity:1;}
 
 /* ---------- Season Wrapped overlay ---------- */
 #wrappedHost{display:none;position:fixed;inset:0;z-index:960;}
-.wr-shell{position:absolute;inset:0;overflow:hidden;color:#fff;transition:background .6s ease;
+.wr-shell{position:absolute;inset:0;overflow:hidden;overflow:clip;color:#fff;transition:background .6s ease;
   padding:max(14px, env(safe-area-inset-top)) max(16px, env(safe-area-inset-right)) max(16px, env(safe-area-inset-bottom)) max(16px, env(safe-area-inset-left));}
 .wr-shell::before,.wr-shell::after{content:'';position:absolute;border-radius:50%;filter:blur(40px);opacity:.45;pointer-events:none;}
 .wr-shell::before{width:60vmax;height:60vmax;left:-20vmax;top:-20vmax;background:rgba(255,255,255,.25);animation:wrBlob 12s ease-in-out infinite alternate;}
@@ -3238,6 +3241,135 @@ body{padding-left:env(safe-area-inset-left);padding-right:env(safe-area-inset-ri
 .wr-cvtro em{font-style:normal;font:800 2.3cqw var(--font-body);}
 .wr-cvactions{display:flex;gap:10px;flex-wrap:wrap;justify-content:center;}
 .wr-cvnote{font-size:13px;opacity:.85;margin:0;max-width:420px;text-align:center;}
+
+/* ================= Wrapped v6: Spotify-style share card ================= */
+.wr-cv{background:#1c1c1e !important;text-align:left !important;}
+.wr-cvart{position:relative;height:47%;flex:none;overflow:hidden;background:#121214;}
+.wr-cvswirl{position:absolute;inset:-20%;background:
+  radial-gradient(ellipse 40% 30% at 15% 20%, transparent 38%, var(--s1) 46%, transparent 62%),
+  radial-gradient(ellipse 45% 35% at 90% 30%, transparent 34%, var(--s2) 43%, transparent 60%),
+  radial-gradient(ellipse 60% 40% at 50% 100%, transparent 30%, var(--s3) 41%, transparent 60%),
+  radial-gradient(ellipse 35% 45% at 0% 85%, transparent 34%, var(--s4) 45%, transparent 62%),
+  radial-gradient(ellipse 30% 25% at 75% 75%, transparent 30%, var(--s1) 43%, transparent 60%);
+  filter:blur(3cqw) saturate(1.3);animation:wrSwirl 14s ease-in-out infinite alternate;}
+@keyframes wrSwirl{to{transform:rotate(8deg) scale(1.08);}}
+.wr-cvart::after{content:'';position:absolute;inset:0;z-index:1;background:linear-gradient(180deg,transparent 58%,#1c1c1e);}
+.wr-cvgrain{position:absolute;inset:0;z-index:1;opacity:.4;mix-blend-mode:overlay;background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='160' height='160'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/></filter><rect width='100%25' height='100%25' filter='url(%23n)'/></svg>");}
+.wr-cvphoto{position:absolute;z-index:2;left:50%;top:47%;width:46cqw;height:46cqw;border-radius:50%;transform:translate(-50%,-50%);overflow:hidden;background:#2a2a30;box-shadow:0 2cqw 5cqw rgba(0,0,0,.5);display:grid;place-items:center;}
+.wr-cvphoto span{font:900 17cqw var(--font-display);color:rgba(255,255,255,.75);}
+.wr-cvphoto img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 15%;opacity:0;transition:opacity .3s;}
+.wr-cvphoto img.ok{opacity:1;}
+.wr-cvphoto.def{background:#fff;} .wr-cvphoto.def img{object-fit:contain;padding:18%;}
+.wr-cv .wr-cvbody{justify-content:flex-start;align-items:stretch;gap:4.5cqw;padding:1cqw 7.4cqw 5.5cqw;}
+.wr-cv .wr-cvteam{font:900 7cqw var(--font-display);font-style:normal;text-transform:none;text-shadow:none;color:#fff;line-height:1.05;}
+.wr-cvcols{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:4cqw;}
+.wr-cvlbl{display:block;font:500 3.1cqw var(--font-body);color:var(--acc);margin-bottom:1.4cqw;}
+.wr-cvcols ol{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:1.1cqw;}
+.wr-cvcols li{display:flex;gap:2cqw;min-width:0;font:800 3.8cqw var(--font-body);color:var(--acc);white-space:nowrap;}
+.wr-cvcols li i{font-style:normal;flex:none;}
+.wr-cvcols li span{overflow:hidden;text-overflow:ellipsis;min-width:0;}
+.wr-cvbig{display:block;font:900 7.4cqw var(--font-display);color:var(--acc);line-height:1;}
+.wr-cvmid{display:block;font:900 5cqw var(--font-display);color:var(--acc);line-height:1.05;}
+.wr-cvsub{display:block;font:600 2.8cqw var(--font-body);color:var(--acc);margin-top:.8cqw;}
+.wr-cvfoot{margin-top:auto;display:flex;align-items:center;justify-content:space-between;gap:3cqw;}
+.wr-cvlogo{flex:none;width:9cqw;height:9cqw;border-radius:50%;background:var(--acc);display:grid;place-items:center;font-size:5cqw;}
+.wr-cvfoot span:last-child{font:900 3.4cqw var(--font-body);color:var(--acc);text-transform:uppercase;text-align:right;}
+
+/* ================= Wrapped v7 ================= */
+/* ceremony button (top left, transparent) */
+.wr-cerbtn{position:absolute;z-index:6;top:max(26px, calc(env(safe-area-inset-top) + 12px));left:max(16px, env(safe-area-inset-left));min-height:44px;padding:0 14px;display:inline-flex;align-items:center;gap:6px;border-radius:999px;border:1px solid rgba(255,255,255,.35);background:transparent;color:#fff;font:800 13px var(--font-body);cursor:pointer;}
+.wr-cerbtn:hover{background:rgba(255,255,255,.1);}
+.wr-cerbtn.set{border-color:#FFE27A;color:#FFE27A;}
+.wr-cardbtn{left:calc(max(16px, env(safe-area-inset-left)) + 136px) !important;}
+@media (max-width:600px){ .wr-cerbtn b{display:none;} .wr-cerbtn{width:44px;padding:0;justify-content:center;} .wr-cardbtn{left:calc(max(16px, env(safe-area-inset-left)) + 52px) !important;} }
+.wr-cersetnote{font-size:13px;font-weight:700;opacity:.92;margin:14px 0 0;}
+/* ceremony form */
+.wr-cerform{position:absolute;inset:0;z-index:21;background:rgba(5,5,12,.88);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);display:flex;align-items:center;justify-content:center;padding:16px;}
+.wr-cerform[hidden]{display:none;}
+.wr-cerbox{width:min(640px,100%);max-height:calc(100dvh - 32px);overflow:auto;background:#17131f;border-radius:20px;padding:20px;box-shadow:0 30px 60px rgba(0,0,0,.6);text-align:left;}
+.wr-cerbox h2{margin:0 0 6px;font:900 24px var(--font-display);}
+.wr-cerbox > p{margin:0 0 14px;font-size:14px;opacity:.85;line-height:1.45;}
+.wr-cerrows{display:flex;flex-direction:column;gap:10px;}
+.wr-cerrow{display:grid;grid-template-columns:minmax(0,1fr);gap:6px;padding:12px;border-radius:14px;background:rgba(255,255,255,.06);}
+.wr-cername{display:flex;justify-content:space-between;gap:8px;align-items:baseline;}
+.wr-cername b{font-size:16px;} .wr-cername span{font-size:12px;opacity:.7;white-space:nowrap;}
+.wr-cerfield{display:flex;flex-direction:column;gap:4px;}
+.wr-cerfield span{font:700 11px var(--font-body);letter-spacing:.08em;text-transform:uppercase;opacity:.7;}
+.wr-cerfield input{min-height:44px;padding:0 12px;border-radius:10px;border:1px solid rgba(255,255,255,.2);background:rgba(0,0,0,.35);color:#fff;font-size:16px;}
+.wr-cerfield input:focus{outline:2px solid #FFE27A;outline-offset:1px;}
+.wr-cerwide{grid-column:1 / -1;}
+.wr-cerfield em{font-style:normal;letter-spacing:.04em;margin-left:6px;opacity:.9;text-transform:none;}
+.wr-cerfield em.over{color:#FF8A8A;opacity:1;}
+.wr-cerpicks{display:flex;flex-wrap:wrap;gap:6px;max-height:150px;overflow:auto;padding:2px;}
+.wr-cerpicks small{font-size:13px;opacity:.7;}
+.wr-cerpick{min-height:36px;padding:6px 12px;border-radius:999px;border:1px solid rgba(255,255,255,.22);background:rgba(0,0,0,.3);color:#fff;font:700 13px var(--font-body);cursor:pointer;text-align:left;}
+.wr-cerpick:hover:not(:disabled){border-color:#FFE27A;}
+.wr-cerpick.on{background:#FFE27A;color:#2b1f05;border-color:#FFE27A;}
+.wr-cerpick.on::before{content:'✓ ';}
+.wr-cerpick:disabled{opacity:.35;cursor:default;}
+.wr-cerbtns{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px;position:sticky;bottom:-20px;background:#17131f;padding:10px 0 4px;}
+@media (min-width:601px){ .wr-cerrow{grid-template-columns:minmax(0,1fr) minmax(0,1fr);} .wr-cername{grid-column:1 / -1;} }
+/* ceremony slides */
+.wr-carpet{position:fixed;left:50%;bottom:0;width:min(60vw,420px);height:0;transform:translateX(-50%) perspective(400px) rotateX(55deg);transform-origin:bottom;background:linear-gradient(180deg,#8b0a1e,#c8102e 40%,#7a0718);box-shadow:inset 0 0 0 6px #d4a537,0 0 40px rgba(200,16,46,.5);pointer-events:none;z-index:0;}
+.wr-slide > .wr-carpet{animation:none !important;}
+.wr-carpet.roll{transition:height 1.2s cubic-bezier(.3,.8,.3,1);height:85vh;}
+.wr-carpet.rolled{height:85vh;opacity:.55;}
+.wr-drum{font-size:clamp(70px,16vw,120px);line-height:1;opacity:0;}
+.wr-slide > .wr-drum{animation:none !important;}
+.wr-drum.on{opacity:1;animation:wrDrum .07s linear infinite !important;}
+@keyframes wrDrum{50%{transform:translate(2px,-2px) rotate(2deg);}}
+.wr-cerline,.wr-certeam,.wr-cerstats,.wr-certros,.wr-ceraward,.wr-cernote,.wr-taphint{position:relative;z-index:1;}
+.wr-slide > .wr-cerline,.wr-slide > .wr-certeam,.wr-slide > .wr-cerstats,.wr-slide > .wr-certros,.wr-slide > .wr-ceraward,.wr-slide > .wr-cernote,.wr-slide > .wr-taphint{animation:none !important;}
+.wr-cerline{opacity:0;transform:scale(.9);transition:opacity 1.2s ease,transform 1.2s ease;color:#FFE27A;text-shadow:0 0 30px rgba(255,200,80,.5);}
+.wr-cerline.in{opacity:1;transform:none;}
+.wr-taphint{opacity:0;font:800 13px var(--font-body);letter-spacing:.14em;text-transform:uppercase;margin-top:18px;transition:opacity .6s;}
+.wr-taphint.in{opacity:.85;animation:wrPulseOp 1.6s ease-in-out infinite !important;}
+@keyframes wrPulseOp{50%{opacity:.4;}}
+.wr-certeam{font:900 clamp(40px,10vw,92px) var(--font-display);font-style:italic;text-transform:uppercase;line-height:.95;transform:skewX(-8deg);opacity:0;text-shadow:4px 4px 0 rgba(200,16,46,.8);white-space:nowrap;padding:0 10px;box-sizing:border-box;margin:4px 0 12px;}
+.wr-certeam.in{animation:wrNameSlam .6s cubic-bezier(.2,1.3,.4,1) both !important;}
+.wr-cerstats{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;opacity:0;transform:translateY(16px);transition:all .5s ease;}
+.wr-cerstats.in{opacity:1;transform:none;}
+.wr-cerstats span{display:flex;flex-direction:column;align-items:center;padding:8px 14px;border-radius:12px;background:rgba(0,0,0,.35);font-size:12px;font-weight:700;opacity:.95;}
+.wr-cerstats b{font:900 20px var(--font-display);}
+.wr-certros{display:flex;justify-content:center;align-items:flex-end;gap:clamp(6px,3vw,30px);margin:14px auto 4px;}
+.wr-certro{display:flex;flex-direction:column;align-items:center;opacity:0;transform:translateY(60px) scale(.5);transition:all .8s cubic-bezier(.2,1.3,.4,1);}
+.wr-certro.in{opacity:1;transform:none;}
+.wr-certrophy{width:min(38vw,190px);height:min(49vw,247px);filter:drop-shadow(0 0 30px rgba(255,210,80,.7));}
+.wr-certros.n2 .wr-certrophy{width:min(34vw,168px);height:min(44vw,218px);}
+.wr-certros.n3 .wr-certrophy{width:min(28vw,148px);height:min(36.4vw,192px);}
+.wr-cerlabel{font:800 clamp(12px,2.8vw,17px) var(--font-body);color:#FFE27A;max-width:min(30vw,180px);line-height:1.15;margin-top:6px;text-shadow:0 2px 6px rgba(0,0,0,.6);}
+.wr-certrophy .tw-svg{width:100%;height:100%;}
+.wr-ceraward{font:900 clamp(26px,6.4vw,52px) var(--font-display);white-space:nowrap;padding:0 10px;box-sizing:border-box;text-shadow:0 0 24px rgba(255,200,80,.55);margin-top:6px;color:#FFE27A;opacity:0;transform:scale(1.6);transition:all .45s cubic-bezier(.2,1.4,.4,1);}
+.wr-ceraward.in{opacity:1;transform:none;}
+.wr-cernote{font-size:15px;font-style:italic;opacity:0;margin-top:6px;transition:opacity .6s .3s;}
+.wr-cernote.in{opacity:.9;}
+/* share cards: deck of three */
+.wr-cvhead{font:900 clamp(20px,4.6vw,30px) var(--font-display);color:#fff;}
+.wr-cvdeck{width:min(86vw, calc((100dvh - 220px) * .5625));overflow:hidden;border-radius:18px;touch-action:pan-y;}
+.wr-cvtrack{display:flex;transition:transform .4s cubic-bezier(.3,.8,.3,1);}
+.wr-cvdeck .wr-cv{flex:none;width:100% !important;}
+.wr-cvdots{display:flex;gap:8px;}
+.wr-cvdots button{width:10px;height:10px;border-radius:50%;border:none;background:rgba(255,255,255,.35);padding:0;cursor:pointer;}
+.wr-cvdots button.on{background:#fff;}
+.wr-cvarrow{width:44px;height:44px;border-radius:50%;border:1px solid rgba(255,255,255,.35);background:transparent;color:#fff;font-size:22px;cursor:pointer;}
+.wr-cvart.a1{height:34%;} .wr-cvart.a2{height:40%;}
+.wr-cvsq{position:absolute;z-index:2;left:50%;top:46%;width:43cqw;height:43cqw;transform:translate(-50%,-50%);overflow:hidden;background:#2a2a30;box-shadow:0 2cqw 5cqw rgba(0,0,0,.5);display:grid;place-items:center;}
+.wr-cvsq span{font:900 20cqw var(--font-display);color:rgba(255,255,255,.75);}
+.wr-cvsq img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 15%;opacity:0;transition:opacity .3s;}
+.wr-cvsq img.ok{opacity:1;}
+.wr-cvsq.def{background:#fff;} .wr-cvsq.def img{object-fit:contain;padding:16%;}
+.wr-cvphoto.sm{width:37cqw;height:37cqw;top:50%;}
+.wr-cvphoto.emo{width:43cqw;height:43cqw;top:50%;background:#26262c;}
+.wr-cvphoto.emo span{font-size:22cqw;color:#fff;}
+.wr-cvgrid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:4.5cqw 4cqw;}
+.wr-cvval{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;font:900 4.6cqw var(--font-display);color:var(--acc);line-height:1.1;}
+.wr-cvpers{display:block;font:900 6.6cqw var(--font-display);color:var(--acc);line-height:1.05;}
+.wr-cvfull{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:1cqw;}
+.wr-cvfull li{display:flex;gap:2.4cqw;align-items:baseline;font:800 3.9cqw var(--font-body);color:var(--acc);min-width:0;}
+.wr-cvfull li i{font-style:normal;flex:none;}
+.wr-cvfull li span{flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
+.wr-cvfull li em{font-style:normal;font-weight:700;font-size:3.2cqw;flex:none;}
+.wr-cv.v1 .wr-cvbody,.wr-cv.v2 .wr-cvbody{gap:4cqw;}
 </style>
 </head>
 <body>
@@ -9586,7 +9718,7 @@ body{padding-left:env(safe-area-inset-left);padding-right:env(safe-area-inset-ri
     });
     const posAward = (id, icon, title, pos, blurb, desc)=> add('position', buildAward({ id, icon, title, blurb },
       posRoom, r=> r.by[pos], r=> `${awardFmt(r.by[pos])} ${pos} pts`, null, { desc }));
-    posAward('gunslinger', '🎯', 'Gunslinger', 'QB', 'Most points from the quarterback slot(s).', true);
+    posAward('gunslinger', '💪', 'The Golden Arm', 'QB', 'Most points from the quarterback slot(s).', true);
     posAward('groundpound', '🐂', 'Ground and Pound', 'RB', 'Most points from running backs in the lineup.', true);
     posAward('airraid', '✈️', 'Air Raid', 'WR', 'Most points from wide receivers in the lineup.', true);
     posAward('teblackhole', '⚫', 'TE Black Hole', 'TE', 'Fewest points from the tight end spot.', false);
@@ -10187,10 +10319,11 @@ body{padding-left:env(safe-area-inset-left);padding-right:env(safe-area-inset-ri
           if(m.roster_id !== t.rid) return;
           realStarters(m).forEach(pid=>{ const pts = (m.players_points && m.players_points[pid]) || 0; tot[pid] = (tot[pid] || 0) + pts; starts[pid] = (starts[pid] || 0) + 1; teamPts += pts; });
         }));
-        const best = Object.keys(tot).sort((a, b)=> tot[b] - tot[a])[0];
+        const sortedP = Object.keys(tot).sort((a, b)=> tot[b] - tot[a]);
+        const best = sortedP[0];
         if(!best) return;
         const p = state.players[best] || {};
-        mvp[t.team] = { pid: best, name: awardName(best), pos: p.position || '', nfl: p.position === 'DEF' ? best : (p.team || 'FA'), pts: Math.round(tot[best] * 10) / 10, starts: starts[best], share: teamPts ? tot[best] / teamPts : 0, def: p.position === 'DEF' };
+        mvp[t.team] = { top: sortedP.slice(0, 5).map(pid=> ({ name: awardName(pid), pts: Math.round(tot[pid]) })), pid: best, name: awardName(best), pos: p.position || '', nfl: p.position === 'DEF' ? best : (p.team || 'FA'), pts: Math.round(tot[best] * 10) / 10, starts: starts[best], share: teamPts ? tot[best] / teamPts : 0, def: p.position === 'DEF' };
       });
       WR.mvp = mvp;
     }
@@ -10309,7 +10442,7 @@ body{padding-left:env(safe-area-inset-left);padding-right:env(safe-area-inset-ri
         const wins = gs.filter(g=> g.won), losses = gs.filter(g=> g.lost);
         return {
           name: t.team, rid: t.rid, rec: t.rec, pf: t.pf, pa: t.pa, avg: t.avg, rank: standRank[t.rid], of: nTeams,
-          apPct: t.apG ? t.apW / t.apG : null, streak: t.streak,
+          apPct: t.apG ? t.apW / t.apG : null, streak: t.streak, luck: t.luck, eff: t.eff, moves: (t.trades || 0) + (t.waivers || 0) + (t.fas || 0),
           best: by(g=> g.s, 1), worst: by(g=> g.s, -1),
           bigWin: wins.length ? wins.sort((x,y)=> y.margin - x.margin)[0] : null,
           worstLoss: losses.length ? losses.sort((x,y)=> y.margin - x.margin)[0] : null
@@ -10465,7 +10598,7 @@ body{padding-left:env(safe-area-inset-left);padding-right:env(safe-area-inset-ri
   }
 
   function recapsStorageKey(){ return 'league-recaps:' + state.leagueId; }
-  const RECAPS_SCHEMA_VERSION = 16;
+  const RECAPS_SCHEMA_VERSION = 19;
 
   async function ensureRecapsFresh(force){
     if(!state.leagueId || !state.matchups || !state.matchups.length) return;
@@ -10634,7 +10767,7 @@ body{padding-left:env(safe-area-inset-left);padding-right:env(safe-area-inset-ri
     hothand:'🔥', icecold:'🥶', sleeperagent:'🕶️', choke:'😶‍🌫️', faststart:'🏁', slowstart:'🐢', strongfinish:'🏃',
     weeklychamp:'🥇', basement:'🕳️', almostfamous:'🥈', perfectlyaverage:'😐', boomweeks:'💥', rockbottom:'🪨', robbery:'🦹',
     easystreet:'🛣️', allplay:'🧮', pointdiff:'⚖️', underdog:'👊', limpin:'🐕', snakebit:'🐍', heartbreak:'💔', blowoutartist:'🔨',
-    gunslinger:'🤠', groundpound:'🐂', airraid:'✈️', teblackhole:'🕳️', dst:'🛡️', kickercurse:'🙈', flexgenius:'🧩', qbcarousel:'🎠',
+    gunslinger:'💪', groundpound:'🐂', airraid:'✈️', teblackhole:'🕳️', dst:'🛡️', kickercurse:'🙈', flexgenius:'🧩', qbcarousel:'🎠',
     mediammonster:'📏', medianmonster:'👹', medianmerchant:'🍀', medianvictim:'🥀', splitpersonality:'☯️',
     perfectworld:'🌈', couldawoulda:'🤷', guillotine:'🪓', firstguillotine:'⚰️',
     passport:'🌍', headlines:'📰', eplchamp:'⚽', relegated:'🪂', nhlpoints:'🏒', f1champ:'🏎️', olympics:'🏅', nbaroto:'🏀', goldenboot:'👟'
@@ -10667,7 +10800,17 @@ body{padding-left:env(safe-area-inset-left);padding-right:env(safe-area-inset-ri
     if(lines.length > 3){ lines = [lines[0], lines[1], lines.slice(2).join(' ')]; size = 5.4; }
     return { lines, size };
   }
-  function trophySvg(a){
+  // Statue size on the shelf: headline trophies stand tall, the rest vary so the case looks collected, not printed.
+  const WALL_MAJOR = new Set(['juggernaut', 'f1champ', 'perfectworld', 'eplchamp', 'guillotine', 'champion', 'bestcoach', 'mvp']);
+  function wallTier(a){
+    if(a.custom) return 'l';
+    if(WALL_MAJOR.has(a.id)) return 'xl';
+    const h = wallHash(String(a.id || a.title));
+    const opts = a.tone === 'bad' ? ['s', 'm', 's'] : a.tone === 'funny' ? ['m', 's', 'l'] : ['l', 'm', 'l'];
+    return opts[h % 3];
+  }
+  const WALL_STATUE = { xl: 80, l: 66, m: 54, s: 44 };
+  function trophySvg(a, tier){
     const id = 'ts' + wallHash((a.id || a.title) + (a.winners && a.winners[0] ? a.winners[0].team : '')).toString(36);
     const metal = STATUE_METALS[statueMetal(a)];
     const tbl = ch=> metal.map(h=> (parseInt(h.slice(ch * 2 + 1, ch * 2 + 3), 16) / 255).toFixed(3)).join(' ');
@@ -10677,7 +10820,7 @@ body{padding-left:env(safe-area-inset-left);padding-right:env(safe-area-inset-ri
     const plaqueH = Math.max(14, n * lh + 6);
     const plaqueY = 110 - plaqueH / 2;
     const textY = lines.map((_, j)=> 110 - (n * lh) / 2 + lh * (j + 0.78));
-    return `<svg class="tw-svg" viewBox="0 0 100 130" role="img" aria-hidden="true" xmlns="http://www.w3.org/2000/svg"><defs>
+    return `<svg class="tw-svg" viewBox="0 0 100 130" preserveAspectRatio="xMidYMax meet" role="img" aria-hidden="true" xmlns="http://www.w3.org/2000/svg"><defs>
       <filter id="${id}f" x="-15%" y="-15%" width="130%" height="130%" color-interpolation-filters="sRGB">
         <feColorMatrix in="SourceGraphic" type="matrix" values=".3 .59 .11 0 0  .3 .59 .11 0 0  .3 .59 .11 0 0  0 0 0 1 0" result="g"/>
         <feComponentTransfer in="g" result="metal"><feFuncR type="table" tableValues="${tbl(0)}"/><feFuncG type="table" tableValues="${tbl(1)}"/><feFuncB type="table" tableValues="${tbl(2)}"/></feComponentTransfer>
@@ -10696,7 +10839,7 @@ body{padding-left:env(safe-area-inset-left);padding-right:env(safe-area-inset-ri
       <path d="M12 88 H88 L94 94 H6 Z" fill="#4a5059"/>
       <rect x="11" y="${plaqueY.toFixed(1)}" width="78" height="${plaqueH.toFixed(1)}" rx="1.8" fill="url(#${id}p)" stroke="#6b5214" stroke-width=".6"/>
       ${lines.map((l, j)=> `<text x="50" y="${textY[j].toFixed(1)}" text-anchor="middle" font-family="Archivo, Arial, sans-serif" font-weight="800" font-size="${size}" fill="#2b1f05"${l.length * size * 0.62 > 74 ? ' textLength="74" lengthAdjust="spacingAndGlyphs"' : ''}>${escapeHtml(l)}</text>`).join('')}
-      <text x="50" y="78" text-anchor="middle" font-size="58" filter="url(#${id}f)">${escapeHtml(sculptFor(a))}</text>
+      <text x="50" y="${(85.5 - .12 * (WALL_STATUE[tier] || 58)).toFixed(1)}" text-anchor="middle" font-size="${WALL_STATUE[tier] || 58}" filter="url(#${id}f)">${escapeHtml(sculptFor(a))}</text>
     </svg>`;
   }
 
@@ -10893,6 +11036,19 @@ body{padding-left:env(safe-area-inset-left);padding-right:env(safe-area-inset-ri
     const pal = [['#FFE27A', '#fff', '#FFB86B'], ['#FF8FB1', '#fff', '#FFE27A'], ['#7CF3D0', '#fff', '#9FB4FF'], ['#9FB4FF', '#fff', '#E2C8FF']];
     for(let i = 0; i < count; i++) wrLater(()=>{ wrSfx('pop'); wrBurst(st, { at: [.15 + Math.random() * .7, .14 + Math.random() * .36], items: pal[i % pal.length].concat(['✨']), n: 28, speed: 340, gravity: 240, life: 1.3, size: [8, 16] }); }, i * (gap || 400));
   }
+  // Shrink a name until it fits on one line; only wrap (at spaces) if it would get too small.
+  const WR_FIT = [['.wr-certeam', 26], ['.wr-ceraward', 20], ['.wr-hname', 26], ['.wr-champ', 26], ['.wr-mvpname', 20], ['.wr-winner', 18], ['.wr-pod-name', 10], ['.wr-cn b', 13], ['.wr-duo b', 12], ['.wr-halfcap b', 12], ['.wr-qcell b', 11], ['.wv-cap b', 11], ['.wr-div b', 10], ['.sc-nem .wr-fighter', 12]];
+  function wrFit(el, min){
+    if(!el || !el.isConnected) return;
+    el.style.fontSize = ''; el.style.whiteSpace = 'nowrap'; el.style.overflowWrap = 'normal'; el.style.maxWidth = '100%';
+    if(getComputedStyle(el).display === 'inline') el.style.display = 'inline-block';
+    const w = el.clientWidth; if(!w) return;
+    let fs = parseFloat(getComputedStyle(el).fontSize) || 16;
+    for(let k = 0; k < 6 && el.scrollWidth > w + 1 && fs > min; k++){ fs = Math.max(min, Math.floor(fs * w / el.scrollWidth * .97)); el.style.fontSize = fs + 'px'; }
+    if(el.scrollWidth > w + 1){ el.style.whiteSpace = 'normal'; if(el.scrollWidth > w + 1) el.style.overflowWrap = 'anywhere'; }
+  }
+  function wrFitAll(root){ if(!root) return; WR_FIT.forEach(([sel, min])=> root.querySelectorAll(sel).forEach(el=> wrFit(el, min))); }
+  window.addEventListener('resize', ()=>{ const st = document.querySelector('#wrappedHost #wrStage'); if(st && st.isConnected) wrFitAll(st); });
   function wrConfetti(stage, n){
     if(wrReduce()) return;
     const box = document.createElement('div'); box.className = 'wr-confetti';
@@ -11417,6 +11573,10 @@ body{padding-left:env(safe-area-inset-left);padding-right:env(safe-area-inset-ri
           stats: s.rec ? [[Math.round(s.pf).toLocaleString('en-US'), 'Points for'], [f1(s.avg), 'Per week'], [s.apPct == null ? '—' : Math.round(s.apPct * 100) + '%', 'All-play']] : [],
           mvp: mv ? { pid: mv.pid, def: !!mv.def, espn: (state.players[mv.pid] || {}).espn_id || null, name: mv.name, init: String(mv.name || '?').split(/\s+/).map(x=> x[0] || '').join('').slice(0, 2).toUpperCase(), img: mv.def ? `https://sleepercdn.com/images/team_logos/nfl/${encodeURIComponent(String(mv.pid).toLowerCase())}.png` : headshotUrl(mv.pid), line: `${mv.pos} · ${mv.nfl} · ${f1(mv.pts)} pts` } : null,
           hi: hi ? plain(hi) : '', lo: lo ? plain(lo) : '', count: won.length,
+          ai: ti, accent: WR_ACCENTS[ti % WR_ACCENTS.length],
+          topPlayers: mv && Array.isArray(mv.top) ? mv.top.map(x=> typeof x === 'string' ? { name: x, pts: '' } : x) : (mv ? [{ name: mv.name, pts: Math.round(mv.pts) }] : []),
+          topTrophies: ranked.slice(0, 5).map(x=> x.title), topIcon: ranked[0] ? sculptFor(ranked[0]) : '🏆',
+          best: s.best ? { s: s.best.s, w: s.best.w, opp: s.best.opp } : null, eff: s.eff, luck: s.luck, moves: s.moves, ap: s.apPct,
           trophies: ranked.slice(0, 3).map(x=> ({ icon: sculptFor(x), title: x.title }))
         };
       }
@@ -11473,12 +11633,68 @@ body{padding-left:env(safe-area-inset-left);padding-right:env(safe-area-inset-ri
       }
     }
     CHAP = 'finale';
+    // ---- Chapter: the award ceremony (only when someone has filled in the 🏆 form) ----
+    {
+      const byRank = (W.teamStats || []).slice().sort((a, b)=> (b.rank || 0) - (a.rank || 0)).map(x=> x.name);
+      WRAP.cerOrder = byRank.length ? byRank : teamsList.map(x=> x.name).reverse();
+      WRAP.cerSuggest = {}; WRAP.cerInfo = {};
+      WRAP.cerOrder.forEach(n=>{
+        WRAP.cerSuggest[n] = all.filter(a=> a.winners.some(w=> w.team === n)).map(a=> a.title);
+        const s = stats[n]; WRAP.cerInfo[n] = s && s.rec ? `${s.rec} · ${ordinal(s.rank)} of ${s.of}` : '';
+      });
+      const cer = WRAP.cer || {};
+      WRAP.cerAll = [...new Set(all.map(a=> a.title))].sort((a, b)=> a.localeCompare(b));
+      const presented = WRAP.cerOrder.filter(n=>{ const e = wrCerEntry(cer[n]); return e.title || e.awards.length; });
+      if(presented.length){
+        CHAP = 'ceremony';
+        slides.push({ key: 'cerintro', manual: true, ceremony: 'intro', bg: '#000', html: `<div class="wr-carpet"></div><div class="wr-drum" aria-hidden="true">🥁</div><h1 class="wr-huge wr-cerline">Time to roll out<br>the red carpet</h1><p class="wr-taphint">Tap to begin the ceremony</p>`,
+          mount: st=>{
+            wrLater(()=>{ st.querySelector('.wr-drum').classList.add('on'); wrSfx('drumroll'); }, 900);
+            wrLater(()=>{ st.querySelector('.wr-drum').classList.remove('on'); st.querySelector('.wr-carpet').classList.add('roll'); wrSfx('crash'); }, 4300);
+            wrLater(()=> st.querySelector('.wr-cerline').classList.add('in'), 4700);
+            wrLater(()=> st.querySelector('.wr-taphint').classList.add('in'), 6000);
+          } });
+        presented.forEach((n, i)=>{
+          const s = stats[n] || {}, e = wrCerEntry(cer[n]);
+          const list = e.awards.length ? e.awards : [e.title];
+          const tros = list.map(t=> all.find(a=> a.title.toLowerCase() === t.toLowerCase()) || { id: 'cer-' + wallHash(n + t).toString(36), title: t, icon: '🏆', tone: 'good', winners: [{ team: n }] });
+          const big = e.title || (list.length === 1 ? list[0] : '');
+          const labels = e.awards.length && (list.length > 1 || e.title);
+          const mv = (W.mvp || {})[n], cnt = all.filter(a=> a.winners.some(w=> w.team === n)).length;
+          const chips = [
+            s.rec ? `<span><b>${esc(s.rec)}</b>${ordinal(s.rank)} of ${s.of}</span>` : '',
+            s.pf != null ? `<span><b>${Math.round(s.pf).toLocaleString('en-US')}</b>points for</span>` : '',
+            mv ? `<span><b>${esc(mv.name)}</b>team MVP</span>` : '',
+            `<span><b>${cnt}</b>${cnt === 1 ? 'trophy' : 'trophies'} this season</span>`
+          ].join('');
+          slides.push({ key: 'cer', cerTeam: n, manual: true, level: 3, bg: 'radial-gradient(circle at 50% 18%,#6b0d1a,#1a0306 72%)', html: `<div class="wr-carpet rolled"></div><div class="wr-beams"><i></i><i></i></div><div class="wr-kicker">Award ${i + 1} of ${presented.length} · now presenting</div><div class="wr-certeam">${esc(n)}</div><div class="wr-cerstats">${chips}</div><div class="wr-certros n${tros.length}">${tros.map((tro, j)=> `<div class="wr-certro"><div class="wr-certrophy">${trophySvg(tro)}</div>${labels ? `<div class="wr-cerlabel">${esc(list[j])}</div>` : ''}</div>`).join('')}</div>${big ? `<div class="wr-ceraward">${esc(big)}</div>` : ''}${e.note ? `<div class="wr-cernote">“${esc(e.note)}”</div>` : ''}<p class="wr-taphint">${i + 1 < presented.length ? 'Tap for the next award' : 'Tap to finish'}</p>`,
+            mount: st=>{
+              if(i === 0) wrMusicRestart();
+              wrSfx('crash');
+              wrLater(()=>{ st.querySelector('.wr-certeam').classList.add('in'); wrShake(st, true); }, 300);
+              wrLater(()=> st.querySelector('.wr-cerstats').classList.add('in'), 1000);
+              const ros = st.querySelectorAll('.wr-certro'), gap = 900, tEnd = 1800 + (ros.length - 1) * gap;
+              ros.forEach((ro, j)=> wrLater(()=>{
+                ro.classList.add('in'); wrSfx(j === ros.length - 1 && !big ? 'cheer' : 'boom'); wrFlash(st, '#FFE27A', 300);
+                wrBurst(st, { from: ro.querySelector('.wr-certrophy'), items: ['✨', '#FFE27A', '#fff', sculptFor(tros[j])], n: 22, speed: 480, gravity: 600, life: 1.3 });
+              }, 1800 + j * gap));
+              wrLater(()=>{
+                const aw = st.querySelector('.wr-ceraward'); if(aw){ aw.classList.add('in'); wrSfx('cheer'); wrShake(st); }
+                const nt = st.querySelector('.wr-cernote'); if(nt) nt.classList.add('in');
+                wrConfetti(st, 50);
+              }, tEnd + 750);
+              wrLater(()=> st.querySelector('.wr-taphint').classList.add('in'), tEnd + 1700);
+            } });
+        });
+      }
+      CHAP = 'finale';
+    }
     slides.push({ final: true, html: `<h1 class="wr-huge wr-drop">${letters("That's a wrap.")}</h1><p class="wr-lead wr-late">See you next season.</p>
       <div class="wr-actions"><button type="button" class="wr-btn" data-wr-replay="1">↺ Watch again</button><button type="button" class="wr-btn" data-wr-menu="1">☰ Menu</button><button type="button" class="wr-btn wr-btn-solid" data-wr-close="1">See every trophy</button></div>`,
       mount: st=>{ wrLater(()=> st.querySelectorAll('.wr-late').forEach(e=> e.classList.add('in')), 1200); wrFireworks(st, 10, 650); } });
     slides.forEach(s=>{ if(s.final || s.auto === false) return; s.ms = Math.min(WR_MAX_MS, Math.max(s.ms || WRAP_MS, (s.readyAt || 1500) + readMs(s.html))); });
     // Quick mode: the headline screens, one reel and the finale
-    const QUICK = new Set(['intro', 'numbers', 'juggernaut', 'fraud', 'unlucky', 'blowout', 'nemesis', 'coachsplit', 'confclash', 'whatifintro', 'perfectworld', 'sportsintro', 'eplchamp', 'race', 'reelintro', 'podium', 'bracket', 'champion']);
+    const QUICK = new Set(['intro', 'numbers', 'juggernaut', 'fraud', 'unlucky', 'blowout', 'nemesis', 'coachsplit', 'confclash', 'whatifintro', 'perfectworld', 'sportsintro', 'eplchamp', 'race', 'reelintro', 'podium', 'bracket', 'champion', 'cerintro', 'cer']);
     const mineT = teamsList.find(x=> x.rid === state.myRosterId);
     WRAP.mineName = mineT ? mineT.name : null;
     const quickReel = WRAP.mineName || (teamsList[0] && teamsList[0].name);
@@ -11487,8 +11703,8 @@ body{padding-left:env(safe-area-inset-left);padding-right:env(safe-area-inset-ri
   }
 
   // ================= Wrapped player: start menu, modes, chapters, share cards =================
-  const WR_CHAPTERS = [['season', 'Season'], ['moments', 'Big moments'], ['conf', 'Conferences'], ['whatif', 'What if'], ['sports', 'Other sports'], ['race', 'The race'], ['reels', 'Highlight reels'], ['trophies', 'Trophy count'], ['playoffs', 'Playoffs'], ['finale', 'Wrap']];
-  const WR_LEVEL = { season: 2, moments: 2, conf: 2, whatif: 1, sports: 2, race: 3, reels: 3, trophies: 2, playoffs: 3, finale: 2 };
+  const WR_CHAPTERS = [['season', 'Season'], ['moments', 'Big moments'], ['conf', 'Conferences'], ['whatif', 'What if'], ['sports', 'Other sports'], ['race', 'The race'], ['reels', 'Highlight reels'], ['trophies', 'Trophy count'], ['playoffs', 'Playoffs'], ['ceremony', 'Award ceremony'], ['finale', 'Wrap']];
+  const WR_LEVEL = { season: 2, moments: 2, conf: 2, whatif: 1, sports: 2, race: 3, reels: 3, trophies: 2, playoffs: 3, ceremony: 3, finale: 2 };
   function wrSlideMin(list){ return Math.max(1, Math.round(list.reduce((n, s)=> n + (s.ms || WRAP_MS), 0) / 60000)); }
   function wrModeSlides(mode){
     const all = WRAP.allSlides || [];
@@ -11496,19 +11712,22 @@ body{padding-left:env(safe-area-inset-left);padding-right:env(safe-area-inset-ri
     if(mode === 'mine') return all.filter(s=> !s.team || s.team === WRAP.mineName);
     return all.slice();
   }
-  function openWrapped(snapshot, all){
+  async function openWrapped(snapshot, all){
+    WRAP.snapshot = snapshot; WRAP.all = all; WRAP.mode = null;
+    WRAP.cer = await wrLoadCeremony();
     WRAP.allSlides = wrappedSlides(snapshot, all);
     WRAP.slides = []; WRAP.i = 0;
     let host = document.getElementById('wrappedHost');
     if(!host){ host = document.createElement('div'); host.id = 'wrappedHost'; document.body.appendChild(host); }
     let pref = 'off';
     try{ pref = localStorage.getItem('wrapped-sound') || 'off'; }catch(e){ pref = 'off'; }
-    WRAP.sound = pref === 'synth' ? 'synth' : 'off'; WRAP.file = null;
+    WRAP.sound = (pref === 'synth' || pref === 'dance') ? pref : 'off'; WRAP.file = null;
     host.innerHTML = `<div class="wr-shell menu" role="dialog" aria-modal="true" aria-label="Season Wrapped">
       <div class="wr-bars"></div>
       <button type="button" class="wr-menubtn" data-wr-chapmenu="1" aria-label="Chapters" aria-expanded="false" aria-haspopup="true">☰</button>
       <div class="wr-chapmenu" role="menu" hidden></div>
-      <button type="button" class="wr-cardbtn" data-wr-card="1" hidden>⬇ Save card</button>
+      <button type="button" class="wr-cerbtn" data-wr-cer="1" aria-label="Set up the award ceremony"><span aria-hidden="true">🏆</span><b>Ceremony</b></button>
+      <button type="button" class="wr-cardbtn" data-wr-card="1" hidden>⬇ Save cards</button>
       <button type="button" class="wr-close" data-wr-close="1" aria-label="Close Season Wrapped">✕</button>
       <button type="button" class="wr-pause" data-wr-pause="1" aria-label="Pause">❚❚</button>
       <button type="button" class="wr-mute" data-wr-mute="1" aria-label="Mute" hidden>🔊</button>
@@ -11517,19 +11736,22 @@ body{padding-left:env(safe-area-inset-left);padding-right:env(safe-area-inset-ri
     </div>`;
     host.style.display = 'block';
     document.body.classList.add('modal-open');
+    { const sh = host.querySelector('.wr-shell'); sh.addEventListener('scroll', ()=>{ if(sh.scrollLeft || sh.scrollTop){ sh.scrollLeft = 0; sh.scrollTop = 0; } }); }
     renderWrappedMenu();
   }
   function renderWrappedMenu(){
     const host = document.getElementById('wrappedHost'); if(!host) return;
     clearTimeout(WRAP.timer); WRAP.token = (WRAP.token || 0) + 1; wrClearTimers(); wrAudioStop();
-    WRAP.menu = true; WRAP.paused = false; WRAP.cardOpen = null;
+    WRAP.menu = true; WRAP.paused = false; WRAP.cardOpen = null; WRAP.cerFormOpen = false;
+    { const fo = host.querySelector('.wr-cerform'); if(fo){ fo.hidden = true; fo.innerHTML = ''; } }
     { const ov = host.querySelector('.wr-cardview'); if(ov){ ov.hidden = true; ov.innerHTML = ''; } }
     const shell = host.querySelector('.wr-shell');
     shell.classList.add('menu'); shell.classList.remove('final', 'paused'); shell.style.background = WRAP_BG[0];
     host.querySelector('.wr-cardbtn').hidden = true; host.querySelector('.wr-mute').hidden = true;
     const esc = escapeHtml, league = (state.league && state.league.name) || 'Your league', season = state.season || '';
     const mine = WRAP.mineName, m = mode=> wrSlideMin(wrModeSlides(mode));
-    const note = WRAP.sound === 'synth' ? 'An original soundtrack generated live in your browser, plus sound effects. It builds with the show.'
+    const note = WRAP.sound === 'synth' ? 'Stadium: an original hard trap beat at 140 BPM (festival-trap style: heavy kick and 808 bass, clap on beat 3, a big supersaw lead and brass hits, no vocals) generated live in your browser, plus sound effects. It builds with the show.'
+      : WRAP.sound === 'dance' ? 'Dance: an original four-on-the-floor dance-pop track generated live in your browser, plus sound effects.'
       : WRAP.sound === 'file' ? 'Plays your song from this device (it is never uploaded), with sound effects on top.'
       : 'Plays silently. Turn on the soundtrack for original music and sound effects, or pick a song from your device.';
     host.querySelector('#wrStage').innerHTML = `<div class="wr-slide wr-menu">
@@ -11543,11 +11765,14 @@ body{padding-left:env(safe-area-inset-left);padding-right:env(safe-area-inset-ri
       <div class="wr-sound" role="group" aria-label="Sound">
         <span class="wr-soundlbl">Sound</span>
         <button type="button" data-wr-snd="off" aria-pressed="${WRAP.sound === 'off'}">🔇 Off</button>
-        <button type="button" data-wr-snd="synth" aria-pressed="${WRAP.sound === 'synth'}">🎹 Soundtrack</button>
+        <button type="button" data-wr-snd="synth" aria-pressed="${WRAP.sound === 'synth'}">🏟️ Stadium</button>
+        <button type="button" data-wr-snd="dance" aria-pressed="${WRAP.sound === 'dance'}">🎹 Dance</button>
         <label class="wr-sndfile" aria-pressed="${WRAP.sound === 'file'}"><input type="file" accept="audio/*" data-wr-file>🎵 ${WRAP.file ? esc(WRAP.file.name.length > 22 ? WRAP.file.name.slice(0, 21) + '…' : WRAP.file.name) : 'My own song'}</label>
       </div>
       <p class="wr-sndnote">${note}</p>
+      ${(()=>{ const n = Object.keys(WRAP.cer || {}).filter(k=>{ const e = wrCerEntry(WRAP.cer[k]); return e.title || e.awards.length; }).length; return n ? `<p class="wr-cersetnote">🏆 Award ceremony ready: ${n} ${n === 1 ? 'team' : 'teams'}, plays after the playoffs.</p>` : `<p class="wr-cersetnote">Handing out real trophies? Set up the award ceremony with the 🏆 button.</p>`; })()}
     </div>`;
+    const cbtn = host.querySelector('.wr-cerbtn'); if(cbtn) cbtn.classList.toggle('set', Object.keys(WRAP.cer || {}).length > 0);
   }
   function wrChapMenu(open){
     const host = document.getElementById('wrappedHost'); if(!host) return;
@@ -11563,11 +11788,9 @@ body{padding-left:env(safe-area-inset-left);padding-right:env(safe-area-inset-ri
     WRAP.mode = mode; WRAP.slides = wrModeSlides(mode); WRAP.menu = false;
     if(!WRAP.slides.length) return;
     host.querySelector('.wr-shell').classList.remove('menu');
-    host.querySelector('.wr-bars').innerHTML = WRAP.slides.map(()=> '<span class="wr-bar"><i></i></span>').join('');
-    const chs = WR_CHAPTERS.filter(([k])=> WRAP.slides.some(s=> s.chapter === k));
-    host.querySelector('.wr-chapmenu').innerHTML = `<h4>Chapters</h4>${chs.map(([k, l], i)=> { const n = WRAP.slides.filter(s=> s.chapter === k).length; return `<button type="button" role="menuitem" data-wr-chap="${k}"><i>${i + 1}</i>${l}<small>${n} ${n === 1 ? 'screen' : 'screens'}</small></button>`; }).join('')}<hr><button type="button" role="menuitem" data-wr-menu="1"><i>↩</i>Back to the start</button>`;
+    wrBuildChrome();
     wrChapMenu(false);
-    try{ localStorage.setItem('wrapped-sound', WRAP.sound === 'synth' ? 'synth' : 'off'); }catch(e){}
+    try{ localStorage.setItem('wrapped-sound', (WRAP.sound === 'synth' || WRAP.sound === 'dance') ? WRAP.sound : 'off'); }catch(e){}
     wrAudioStart(WRAP.sound, WRAP.file);
     const mb = host.querySelector('.wr-mute'); mb.hidden = !WRA.on; mb.textContent = '🔊'; mb.setAttribute('aria-label', 'Mute');
     showWrapped(0);
@@ -11575,7 +11798,7 @@ body{padding-left:env(safe-area-inset-left);padding-right:env(safe-area-inset-ri
   function closeWrapped(){
     clearTimeout(WRAP.timer);
     WRAP.token = (WRAP.token || 0) + 1; wrClearTimers(); wrAudioStop();
-    WRAP.menu = false; WRAP.cardOpen = null;
+    WRAP.menu = false; WRAP.cardOpen = null; WRAP.cerFormOpen = false;
     const host = document.getElementById('wrappedHost');
     if(host){ host.style.display = 'none'; host.innerHTML = ''; }
     document.body.classList.remove('modal-open');
@@ -11596,12 +11819,14 @@ body{padding-left:env(safe-area-inset-left);padding-right:env(safe-area-inset-ri
     shellEl.style.background = s.bg;
     shellEl.classList.toggle('final', !!s.final);
     stage.innerHTML = `<div class="wr-slide">${s.html}</div>`;
+    wrFitAll(stage); { const tk = WRAP.token; setTimeout(()=>{ if(WRAP.token === tk) wrFitAll(stage); }, 450); }
     host.querySelectorAll('.wr-bar').forEach((b, k)=>{ b.classList.toggle('done', k < WRAP.i); b.classList.toggle('now', k === WRAP.i); });
     host.querySelectorAll('.wr-chapmenu [data-wr-chap]').forEach(b=> b.classList.toggle('on', b.getAttribute('data-wr-chap') === s.chapter));
     const ct = s.team || (s.final ? WRAP.mineName : null);
     WRAP.cardTeam = ct && WRAP.cards && WRAP.cards[ct] ? ct : null;
-    const cb = host.querySelector('.wr-cardbtn'); cb.hidden = !WRAP.cardTeam; cb.textContent = s.final ? '⬇ Save my card' : '⬇ Save card';
+    const cb = host.querySelector('.wr-cardbtn'); cb.hidden = !WRAP.cardTeam; cb.textContent = s.final ? '⬇ Save my cards' : '⬇ Save cards';
     wrAudioLevel(s.level != null ? s.level : (WR_LEVEL[s.chapter] || 1));
+    wrMusicFade(s.ceremony === 'intro' ? 0 : 1, s.ceremony === 'intro' ? 1.5 : .4);
     const reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
     stage.querySelectorAll('[data-count]').forEach(el=>{
       const target = Number(el.getAttribute('data-count')) || 0;
@@ -11621,7 +11846,7 @@ body{padding-left:env(safe-area-inset-left);padding-right:env(safe-area-inset-ri
     const full = WRAP.curMs || WRAP_MS;
     if(bar){ bar.style.transition = 'none'; bar.style.width = ((1 - ms / full) * 100) + '%'; void bar.offsetWidth; bar.style.transition = `width ${ms}ms linear`; bar.style.width = '100%'; }
     WRAP.startedAt = Date.now(); WRAP.remaining = ms;
-    if(WRAP.slides[WRAP.i] && WRAP.slides[WRAP.i].final){ if(bar){ bar.style.transition = 'none'; bar.style.width = '100%'; } return; }
+    if(WRAP.slides[WRAP.i] && (WRAP.slides[WRAP.i].final || WRAP.slides[WRAP.i].manual)){ if(bar){ bar.style.transition = 'none'; bar.style.width = '100%'; } return; }
     WRAP.timer = setTimeout(()=> showWrapped(WRAP.i + 1), ms);
   }
   function toggleWrappedPause(force){
@@ -11645,9 +11870,26 @@ body{padding-left:env(safe-area-inset-left);padding-right:env(safe-area-inset-ri
     host.querySelector('.wr-shell').classList.toggle('paused', WRAP.paused);
     const pb = host.querySelector('.wr-pause'); if(pb){ pb.textContent = WRAP.paused ? '▶' : '❚❚'; pb.setAttribute('aria-label', WRAP.paused ? 'Play' : 'Pause'); }
   }
+  document.addEventListener('input', e=>{ const a = e.target.closest && e.target.closest('#wrappedHost .wr-cerform [data-cer-award]'); if(a) wrCerCount(a.getAttribute('data-cer-award')); });
   document.addEventListener('click', e=>{
     if(!e.target.closest || !e.target.closest('#wrappedHost')) return;
     if(e.target.closest('[data-wr-close]')){ closeWrapped(); return; }
+    if(e.target.closest('[data-wr-cer]')){ openCeremonyForm(); return; }
+    if(e.target.closest('.wr-cerform')){
+      const pk = e.target.closest('[data-cer-pick]');
+      if(pk){ wrCerPick(pk); return; }
+      if(e.target.closest('[data-cer-save]')) saveCeremonyForm();
+      else if(e.target.closest('[data-cer-clear]')){
+        document.querySelectorAll('#wrappedHost .wr-cerform input').forEach(i=> i.value = '');
+        document.querySelectorAll('#wrappedHost .wr-cerform .wr-cerpick.on').forEach(b=>{ b.classList.remove('on'); b.removeAttribute('data-ord'); b.setAttribute('aria-pressed', 'false'); });
+        (WRAP.cerOrder || []).forEach((_, i)=> wrCerCount(i));
+      }
+      else if(e.target.closest('[data-cer-cancel]') || e.target.classList.contains('wr-cerform')) closeCeremonyForm();
+      return;
+    }
+    { const go = e.target.closest('[data-cv-go]'); if(go){ wrCardGo(+go.getAttribute('data-cv-go')); return; } }
+    if(e.target.closest('[data-cv-prev]')){ wrCardGo((WRAP.cardIdx || 0) - 1); return; }
+    if(e.target.closest('[data-cv-next]')){ wrCardGo((WRAP.cardIdx || 0) + 1); return; }
     if(e.target.closest('[data-wr-cvdl]')){ if(WRAP.cardOpen) downloadWrappedCard(WRAP.cardOpen); return; }
     if(e.target.closest('[data-wr-cvclose]') || e.target.classList.contains('wr-cardview')){ closeWrappedCard(); return; }
     if(e.target.closest('.wr-cardview')) return;
@@ -11675,6 +11917,9 @@ body{padding-left:env(safe-area-inset-left);padding-right:env(safe-area-inset-ri
   document.addEventListener('keydown', e=>{
     const host = document.getElementById('wrappedHost');
     if(!host || host.style.display !== 'block') return;
+    if(e.key === 'Escape' && WRAP.cerFormOpen){ closeCeremonyForm(); return; }
+    if(WRAP.cerFormOpen || (e.target && e.target.closest && e.target.closest('input, textarea, select'))) return;
+    if(WRAP.cardOpen != null && (e.key === 'ArrowRight' || e.key === 'ArrowLeft')){ wrCardGo((WRAP.cardIdx || 0) + (e.key === 'ArrowRight' ? 1 : -1)); return; }
     if(e.key === 'Escape'){
       if(WRAP.cardOpen != null){ closeWrappedCard(); return; }
       const mm = host.querySelector('.wr-chapmenu'); if(mm && !mm.hidden){ wrChapMenu(false); return; }
@@ -11688,7 +11933,10 @@ body{padding-left:env(safe-area-inset-left);padding-right:env(safe-area-inset-ri
   });
   document.addEventListener('visibilitychange', ()=>{ if(document.hidden) toggleWrappedPause(true); });
 
-  // ---------- Share card: a preview with the MVP's photo, plus a downloadable image ----------
+  // ---------- Share cards (Spotify-style): three per team — Top Moments, Top Lists, Manager Self ----------
+  const WR_ACCENTS = ['#F59B8B', '#A6A8F8', '#D4EF7B', '#7FE0D3', '#F7C873'];
+  const WR_SWIRLS = [['#ff4d3d', '#22c55e', '#3b82f6', '#f59e0b'], ['#6366f1', '#a3e635', '#f472b6', '#22d3ee'], ['#22d3ee', '#ef4444', '#84cc16', '#8b5cf6'], ['#14b8a6', '#f97316', '#6366f1', '#eab308'], ['#f43f5e', '#06b6d4', '#facc15', '#7c3aed']];
+  const WR_CARD_NAMES = ['Top Moments', 'Top Lists', 'Manager Self'];
   function wrCardSources(c){
     const m = c && c.mvp; if(!m) return [];
     if(m.def){ const ab = String(m.pid).toLowerCase(); return [`https://sleepercdn.com/images/team_logos/nfl/${encodeURIComponent(ab)}.png`, `https://a.espncdn.com/i/teamlogos/nfl/500/${encodeURIComponent(ab)}.png`]; }
@@ -11708,41 +11956,81 @@ body{padding-left:env(safe-area-inset-left);padding-right:env(safe-area-inset-ri
     });
   }
   async function wrFirstImg(urls, cors){ for(const u of urls){ const im = await wrLoadImg(u, cors); if(im && im.naturalWidth) return im; } return null; }
+  function wrCardStats(c){
+    const f1 = n=> (Math.round((Number(n) || 0) * 10) / 10).toFixed(1);
+    return {
+      eff: c.eff != null ? Math.round(c.eff * 100) + '%' : '—',
+      luck: c.luck != null ? `${c.luck >= 0 ? '+' : ''}${f1(c.luck)}` : '—',
+      luckSub: c.luck == null ? '' : c.luck >= .5 ? 'wins above their scoring' : c.luck <= -.5 ? 'wins below their scoring' : 'right where scoring put them',
+      moves: c.moves != null ? String(c.moves) : '—',
+      ap: c.ap != null ? Math.round(c.ap * 100) + '%' : '—',
+      bestVal: c.best ? f1(c.best.s) : '—',
+      bestSub: c.best ? `Week ${c.best.w} vs ${c.best.opp}` : ''
+    };
+  }
+  function wrCardHtml(c, v){
+    const esc = escapeHtml, srcs = wrCardSources(c), k = (c.ai + v) % WR_SWIRLS.length, sw = WR_SWIRLS[k], acc = WR_ACCENTS[k], X = wrCardStats(c);
+    const img = srcs.length ? `<img alt="" src="${esc(srcs[0])}" data-srcs="${esc(JSON.stringify(srcs))}">` : '';
+    const init = esc(c.mvp ? c.mvp.init : '🏈');
+    const foot = `<div class="wr-cvfoot"><span class="wr-cvlogo">🏈</span><span>${esc(((state.league && state.league.name) || 'Season'))} · Wrapped ${esc(state.season || '')}</span></div>`;
+    const top = c.topPlayers && c.topPlayers[0];
+    let art = '', body = '';
+    if(v === 0){
+      art = `<div class="wr-cvart a0"><div class="wr-cvswirl"></div><div class="wr-cvgrain"></div><div class="wr-cvsq${c.mvp && c.mvp.def ? ' def' : ''}"><span>${init}</span>${img}</div></div>`;
+      body = `<div class="wr-cvteam">${esc(c.name)}</div>
+        <div class="wr-cvgrid">
+          <div><span class="wr-cvlbl">Top Player</span><b class="wr-cvval">${esc(top ? top.name : '—')}</b><span class="wr-cvsub">${top ? `${top.pts.toLocaleString('en-US')} pts · team MVP` : ''}</span></div>
+          <div><span class="wr-cvlbl">Top Trophy</span><b class="wr-cvval">${esc(c.topTrophies[0] || '—')}</b><span class="wr-cvsub">${c.count ? `1 of ${c.count} ${c.count === 1 ? 'trophy' : 'trophies'}` : ''}</span></div>
+          <div><span class="wr-cvlbl">Best Week</span><b class="wr-cvbig">${esc(X.bestVal)}</b><span class="wr-cvsub">${esc(X.bestSub)}</span></div>
+          <div><span class="wr-cvlbl">Record</span><b class="wr-cvbig">${esc(c.rec || '—')}</b><span class="wr-cvsub">${esc(c.rank)}</span></div>
+        </div>`;
+    }else if(v === 1){
+      art = `<div class="wr-cvart a1"><div class="wr-cvswirl"></div><div class="wr-cvgrain"></div><div class="wr-cvphoto sm${c.mvp && c.mvp.def ? ' def' : ''}"><span>${init}</span>${img}</div></div>`;
+      body = `<div class="wr-cvteam">${esc(c.name)}</div>
+        <div><span class="wr-cvlbl">Top Players</span><ol class="wr-cvfull">${(c.topPlayers.length ? c.topPlayers : [{ name: '—', pts: '' }]).map((p, i)=> `<li><i>${i + 1}</i><span>${esc(p.name)}</span><em>${p.pts !== '' ? p.pts.toLocaleString('en-US') : ''}</em></li>`).join('')}</ol></div>
+        <div><span class="wr-cvlbl">Trophy Case</span><ol class="wr-cvfull">${(c.topTrophies.length ? c.topTrophies : ['—']).map((t, i)=> `<li><i>${i + 1}</i><span>${esc(t)}</span></li>`).join('')}</ol></div>`;
+    }else{
+      art = `<div class="wr-cvart a2"><div class="wr-cvswirl"></div><div class="wr-cvgrain"></div><div class="wr-cvphoto emo"><span>${esc(c.topIcon || '🏆')}</span></div></div>`;
+      body = `<div class="wr-cvteam">${esc(c.name)}</div>
+        <div><span class="wr-cvlbl">Manager Personality</span><b class="wr-cvpers">${esc(c.persona.replace(/^The /, ''))}</b></div>
+        <div class="wr-cvgrid">
+          <div><span class="wr-cvlbl">Lineup Efficiency</span><b class="wr-cvbig">${esc(X.eff)}</b><span class="wr-cvsub">of their best possible points</span></div>
+          <div><span class="wr-cvlbl">Luck</span><b class="wr-cvbig">${esc(X.luck)}</b><span class="wr-cvsub">${esc(X.luckSub)}</span></div>
+          <div><span class="wr-cvlbl">Moves Made</span><b class="wr-cvbig">${esc(X.moves)}</b><span class="wr-cvsub">trades, claims and adds</span></div>
+          <div><span class="wr-cvlbl">All-Play</span><b class="wr-cvbig">${esc(X.ap)}</b><span class="wr-cvsub">wins vs every team, every week</span></div>
+        </div>`;
+    }
+    return `<div class="wr-cv v${v}" style="--acc:${acc};--s1:${sw[0]};--s2:${sw[1]};--s3:${sw[2]};--s4:${sw[3]}" role="img" aria-label="${esc(c.name)} ${WR_CARD_NAMES[v]} card">${art}<div class="wr-cvbody">${body}${foot}</div></div>`;
+  }
   function openWrappedCard(name){
     const c = WRAP.cards && WRAP.cards[name], host = document.getElementById('wrappedHost');
     if(!c || !host) return;
-    const esc = escapeHtml, league = (state.league && state.league.name) || 'Season', season = state.season || '';
     WRAP.cardWasPaused = WRAP.paused; toggleWrappedPause(true);
     let ov = host.querySelector('.wr-cardview');
     if(!ov){ ov = document.createElement('div'); ov.className = 'wr-cardview'; host.querySelector('.wr-shell').appendChild(ov); }
-    WRAP.cardOpen = name;
-    const srcs = wrCardSources(c);
-    ov.innerHTML = `<div class="wr-cv" role="img" aria-label="${esc(c.name)} season card">
-        <div class="wr-cvhero${c.mvp && c.mvp.def ? ' def' : ''}">
-          <span class="wr-cvinit">${esc(c.mvp ? c.mvp.init : '🏈')}</span>
-          ${srcs.length ? `<img class="wr-cvimg" alt="" src="${esc(srcs[0])}">` : ''}
-          <div class="wr-cvtop">${esc(league)} · ${esc(season)} Wrapped</div>
-          ${c.mvp ? `<div class="wr-cvmvp"><span>⭐ Team MVP</span><b>${esc(c.mvp.name)}</b><em>${esc(c.mvp.line)}</em></div>` : ''}
-        </div>
-        <div class="wr-cvbody">
-          <div class="wr-cvteam">${esc(c.name)}</div>
-          <div class="wr-cvpersona">${esc(c.persona)}</div>
-          <div class="wr-cvrec"><b>${esc(c.rec)}</b><span>${esc(c.rank)}</span></div>
-          ${c.stats.length ? `<div class="wr-cvstats">${c.stats.map(([v, l])=> `<div><b>${esc(v)}</b><span>${esc(l)}</span></div>`).join('')}</div>` : ''}
-          ${c.hi ? `<div class="wr-cvline hi"><span>🔥 The high</span>${esc(c.hi)}</div>` : ''}
-          ${c.lo ? `<div class="wr-cvline lo"><span>💀 The low</span>${esc(c.lo)}</div>` : ''}
-          <div class="wr-cvtro"><span>🏆 ${c.count} ${c.count === 1 ? 'trophy' : 'trophies'}</span><div>${c.trophies.map(x=> `<div><i>${esc(x.icon)}</i><em>${esc(x.title)}</em></div>`).join('')}</div></div>
-        </div>
-      </div>
-      <div class="wr-cvactions"><button type="button" class="wr-btn wr-btn-solid" data-wr-cvdl="1">⬇ Download image</button><button type="button" class="wr-btn" data-wr-cvclose="1">Close</button></div>
-      <p class="wr-cvnote">A screenshot of this card works too.</p>`;
-    const img = ov.querySelector('.wr-cvimg');
-    if(img){
-      let k = 0;
+    WRAP.cardOpen = name; WRAP.cardIdx = 0;
+    ov.innerHTML = `<div class="wr-cvhead">${WR_CARD_NAMES[0]}</div>
+      <div class="wr-cvdeck"><div class="wr-cvtrack">${[0, 1, 2].map(v=> wrCardHtml(c, v)).join('')}</div></div>
+      <div class="wr-cvdots">${[0, 1, 2].map(v=> `<button type="button" data-cv-go="${v}" aria-label="${WR_CARD_NAMES[v]}"${v === 0 ? ' class="on"' : ''}></button>`).join('')}</div>
+      <div class="wr-cvactions"><button type="button" class="wr-cvarrow" data-cv-prev="1" aria-label="Previous card">‹</button><button type="button" class="wr-btn wr-btn-solid" data-wr-cvdl="1">⬇ Download this card</button><button type="button" class="wr-cvarrow" data-cv-next="1" aria-label="Next card">›</button><button type="button" class="wr-btn" data-wr-cvclose="1">Close</button></div>
+      <p class="wr-cvnote">Swipe or use the arrows for all 3 cards. A screenshot works too.</p>`;
+    ov.querySelectorAll('.wr-cvsq img, .wr-cvphoto img').forEach(img=>{
+      const srcs = JSON.parse(img.getAttribute('data-srcs') || '[]'); let k = 0;
       img.addEventListener('load', ()=> img.classList.add('ok'));
       img.addEventListener('error', ()=>{ k++; if(k < srcs.length) img.src = srcs[k]; else img.remove(); });
-    }
+    });
+    const deck = ov.querySelector('.wr-cvdeck'); let sx = null;
+    deck.addEventListener('pointerdown', e=>{ sx = e.clientX; });
+    deck.addEventListener('pointerup', e=>{ if(sx == null) return; const d = e.clientX - sx; sx = null; if(Math.abs(d) > 40) wrCardGo(WRAP.cardIdx + (d < 0 ? 1 : -1)); });
     ov.hidden = false;
+  }
+  function wrCardGo(k){
+    const ov = document.querySelector('#wrappedHost .wr-cardview'); if(!ov) return;
+    WRAP.cardIdx = Math.max(0, Math.min(2, k));
+    ov.querySelector('.wr-cvtrack').style.transform = `translateX(-${WRAP.cardIdx * 100}%)`;
+    ov.querySelectorAll('[data-cv-go]').forEach((b, i)=> b.classList.toggle('on', i === WRAP.cardIdx));
+    ov.querySelector('.wr-cvhead').textContent = WR_CARD_NAMES[WRAP.cardIdx];
+    const note = ov.querySelector('.wr-cvnote'); if(note) note.textContent = 'Swipe or use the arrows for all 3 cards. A screenshot works too.';
   }
   function closeWrappedCard(){
     const ov = document.querySelector('#wrappedHost .wr-cardview');
@@ -11751,118 +12039,150 @@ body{padding-left:env(safe-area-inset-left);padding-right:env(safe-area-inset-ri
   }
   async function downloadWrappedCard(name){
     const c = WRAP.cards && WRAP.cards[name]; if(!c) return;
+    const v = WRAP.cardIdx || 0;
     const host = document.getElementById('wrappedHost');
     const btn = host && host.querySelector('[data-wr-cvdl]'), note = host && host.querySelector('.wr-cvnote');
     if(btn){ btn.textContent = 'Making image…'; btn.disabled = true; }
     try{
-      const W = 1080, H = 1920, cv = document.createElement('canvas'); cv.width = W; cv.height = H;
+      const W = 1080, H = 1920, ART = [880, 640, 760][v], cv = document.createElement('canvas'); cv.width = W; cv.height = H;
       const g = cv.getContext('2d');
       const cs = getComputedStyle(document.body);
       const disp = (cs.getPropertyValue('--font-display') || '').trim() || 'system-ui, sans-serif';
       const body = (cs.getPropertyValue('--font-body') || '').trim() || 'system-ui, sans-serif';
-      const fnt = (wt, px, fam, it)=> `${it ? 'italic ' : ''}${wt} ${px}px ${fam}`;
-      const fit = (txt, wt, px, fam, maxW, it)=>{ let s = px; g.font = fnt(wt, s, fam, it); while(g.measureText(txt).width > maxW && s > 18){ s -= 2; g.font = fnt(wt, s, fam, it); } return s; };
-      const rr = (x, y, w, h, r)=>{ g.beginPath(); if(g.roundRect) g.roundRect(x, y, w, h, r); else g.rect(x, y, w, h); };
-      const grad = g.createLinearGradient(0, 0, W, H); grad.addColorStop(0, '#1d1036'); grad.addColorStop(.55, '#3a0d2e'); grad.addColorStop(1, '#0d2a3a');
-      g.fillStyle = grad; g.fillRect(0, 0, W, H);
-      // hero photo
-      const HERO = 1000;
-      const hg = g.createLinearGradient(0, 0, 0, HERO); hg.addColorStop(0, '#3a3550'); hg.addColorStop(1, '#1a1726'); g.fillStyle = hg; g.fillRect(0, 0, W, HERO);
-      const srcs = wrCardSources(c);
-      const photo = srcs.length ? await wrFirstImg(srcs, true) : null;
-      if(photo){
-        if(c.mvp && c.mvp.def){ const s = Math.min(W * .7 / photo.width, HERO * .7 / photo.height); g.drawImage(photo, (W - photo.width * s) / 2, (HERO - photo.height * s) / 2 - 40, photo.width * s, photo.height * s); }
-        else { const s = Math.max(W / photo.width, HERO / photo.height); const iw = photo.width * s, ih = photo.height * s; g.drawImage(photo, (W - iw) / 2, Math.min(0, (HERO - ih) * .15), iw, ih); }
-      }else if(c.mvp){
-        g.fillStyle = 'rgba(255,255,255,.3)'; g.font = fnt(900, 420, disp); g.textAlign = 'center'; g.textBaseline = 'middle'; g.fillText(c.mvp.init, W / 2, HERO / 2); g.textBaseline = 'alphabetic';
-      }
-      const fade = g.createLinearGradient(0, 0, 0, HERO); fade.addColorStop(0, 'rgba(0,0,0,.45)'); fade.addColorStop(.25, 'rgba(0,0,0,0)'); fade.addColorStop(.55, 'rgba(29,16,54,0)'); fade.addColorStop(1, '#1d1036');
-      g.fillStyle = fade; g.fillRect(0, 0, W, HERO);
-      g.save(); g.globalAlpha = .06; g.strokeStyle = '#fff'; g.lineWidth = 4;
-      for(let x = -H; x < W + H; x += 70){ g.beginPath(); g.moveTo(x, HERO); g.lineTo(x - (H - HERO) * .45, H); g.stroke(); }
-      g.restore();
-      g.textAlign = 'center'; g.fillStyle = '#fff';
-      const league = (state.league && state.league.name) || 'Season', season = state.season || '';
-      g.font = fnt(800, 32, body); g.shadowColor = 'rgba(0,0,0,.6)'; g.shadowBlur = 12;
-      g.fillText(`${league} · ${season} WRAPPED`.toUpperCase(), W / 2, 80);
-      if(c.mvp){
-        g.fillStyle = '#FFD45A'; g.font = fnt(900, 32, body); g.fillText('⭐ TEAM MVP', W / 2, 850);
-        g.fillStyle = '#fff'; fit(c.mvp.name.toUpperCase(), 900, 92, disp, W - 120, true); g.fillText(c.mvp.name.toUpperCase(), W / 2, 940);
-        g.font = fnt(700, 32, body); g.globalAlpha = .9; g.fillText(c.mvp.line, W / 2, 990); g.globalAlpha = 1;
-      }
-      g.shadowBlur = 0;
-      // team + personality + record
-      const nm = c.name.toUpperCase();
-      fit(nm, 900, 104, disp, W - 120, true);
-      g.fillStyle = 'rgba(255,60,90,.75)'; g.fillText(nm, W / 2 + 6, 1120 + 6); g.fillStyle = '#fff'; g.fillText(nm, W / 2, 1120);
-      fit(c.persona, 800, 42, body, W - 240);
-      const pw = Math.min(W - 120, g.measureText(c.persona).width + 80);
-      g.fillStyle = '#FFE27A'; rr(W / 2 - pw / 2, 1152, pw, 76, 38); g.fill();
-      g.fillStyle = '#2a1a00'; g.fillText(c.persona, W / 2, 1204);
-      g.fillStyle = '#fff'; g.font = fnt(900, 84, disp, true); g.fillText(c.rec || '', W / 2, 1330);
-      g.font = fnt(700, 32, body); g.globalAlpha = .85; g.fillText(c.rank || '', W / 2, 1376); g.globalAlpha = 1;
-      // stats
-      const stats = c.stats.slice(0, 3);
-      if(stats.length){
-        const colW = (W - 120) / stats.length, sy = 1420;
-        stats.forEach(([v, l], i)=>{
-          const x = 60 + colW * i;
-          g.fillStyle = 'rgba(255,255,255,.1)'; rr(x + 10, sy, colW - 20, 130, 22); g.fill();
-          g.fillStyle = '#fff'; g.font = fnt(900, 58, disp, true); g.fillText(v, x + colW / 2, sy + 72);
-          g.font = fnt(800, 22, body); g.globalAlpha = .8; g.fillText(l.toUpperCase(), x + colW / 2, sy + 108); g.globalAlpha = 1;
-        });
-      }
-      g.textAlign = 'left';
-      const line = (label, txt, y, col)=>{ g.fillStyle = col; g.font = fnt(900, 26, body); g.fillText(label, 80, y); g.fillStyle = '#fff'; fit(txt, 700, 32, body, W - 160); g.fillText(txt, 80, y + 40); };
-      if(c.hi) line('🔥 THE HIGH', c.hi, 1610, '#FFB86B');
-      if(c.lo) line('💀 THE LOW', c.lo, 1696, '#B8CEFF');
-      g.textAlign = 'center';
-      g.fillStyle = '#FFD45A'; g.font = fnt(900, 28, body); g.fillText(`🏆 ${c.count} ${c.count === 1 ? 'TROPHY' : 'TROPHIES'}`, W / 2, 1790);
-      const tr = c.trophies.slice(0, 3), tw = (W - 120) / Math.max(1, tr.length);
-      tr.forEach((x, i)=>{
-        const cx = 60 + tw * i + tw / 2;
-        g.font = `64px ${body}`; g.fillText(x.icon, cx, 1856);
-        g.fillStyle = '#fff'; fit(x.title, 800, 24, body, tw - 20); g.fillText(x.title, cx, 1896); g.fillStyle = '#FFD45A';
+      const fnt = (wt, px, fam)=> `${wt} ${px}px ${fam}`;
+      const fit = (txt, wt, px, fam, maxW)=>{ let s = px; g.font = fnt(wt, s, fam); while(g.measureText(txt).width > maxW && s > 18){ s -= 2; g.font = fnt(wt, s, fam); } return s; };
+      const ell = (txt, maxW)=>{ txt = String(txt); if(g.measureText(txt).width <= maxW) return txt; let s = txt; while(s.length > 1 && g.measureText(s + '…').width > maxW) s = s.slice(0, -1); return s + '…'; };
+      const wrapTxt = (txt, x, y, maxW, lh, maxLines)=>{
+        const words = String(txt).split(/\s+/); let line = ''; const lines = [];
+        words.forEach(w=>{ const t2 = line ? line + ' ' + w : w; if(g.measureText(t2).width > maxW && line){ lines.push(line); line = w; } else line = t2; });
+        if(line) lines.push(line);
+        const out = lines.slice(0, maxLines); if(lines.length > maxLines) out[maxLines - 1] = ell(out[maxLines - 1] + ' ' + lines.slice(maxLines).join(' '), maxW);
+        out.forEach((l, i)=> g.fillText(l, x, y + i * lh)); return out.length;
+      };
+      const k = (c.ai + v) % WR_SWIRLS.length, acc = WR_ACCENTS[k], sw = WR_SWIRLS[k], X = wrCardStats(c);
+      g.fillStyle = '#1c1c1e'; g.fillRect(0, 0, W, H);
+      // swirl artwork
+      g.save(); g.beginPath(); g.rect(0, 0, W, ART); g.clip();
+      g.fillStyle = '#121214'; g.fillRect(0, 0, W, ART);
+      try{ g.filter = 'blur(16px)'; }catch(e){}
+      g.globalCompositeOperation = 'screen';
+      [[W * .15, ART * .2, sw[0]], [W * .9, ART * .3, sw[1]], [W * .5, ART * .95, sw[2]], [W * .05, ART * .85, sw[3]], [W * .75, ART * .75, sw[0]]].forEach(([x, y, col], i)=>{
+        for(let q = 0; q < 4; q++){ g.strokeStyle = col; g.globalAlpha = .9 - q * .15; g.lineWidth = 64 - q * 10; g.beginPath(); g.ellipse(x, y, 160 + q * 110 + i * 20, 110 + q * 80, (i * .7) % Math.PI, 0, Math.PI * 2); g.stroke(); }
       });
+      g.globalAlpha = 1; g.globalCompositeOperation = 'source-over'; try{ g.filter = 'none'; }catch(e){}
+      const fade = g.createLinearGradient(0, ART * .55, 0, ART); fade.addColorStop(0, 'rgba(28,28,30,0)'); fade.addColorStop(1, '#1c1c1e');
+      g.fillStyle = fade; g.fillRect(0, 0, W, ART);
+      g.restore();
+      const tile = document.createElement('canvas'); tile.width = tile.height = 160;
+      const tg = tile.getContext('2d'), id = tg.createImageData(160, 160);
+      for(let i = 0; i < id.data.length; i += 4){ const n = Math.random() * 255; id.data[i] = id.data[i + 1] = id.data[i + 2] = n; id.data[i + 3] = 26; }
+      tg.putImageData(id, 0, 0); g.fillStyle = g.createPattern(tile, 'repeat'); g.fillRect(0, 0, W, H);
+      // the picture: square photo, circle photo, or the top trophy
+      const srcs = wrCardSources(c);
+      const photo = (v < 2 && srcs.length) ? await wrFirstImg(srcs, true) : null;
+      const drawPhoto = (x, y, w, h)=>{
+        if(photo){
+          if(c.mvp && c.mvp.def){ g.fillStyle = '#fff'; g.fillRect(x, y, w, h); const s = Math.min(.65 * w / photo.width, .65 * h / photo.height); g.drawImage(photo, x + (w - photo.width * s) / 2, y + (h - photo.height * s) / 2, photo.width * s, photo.height * s); }
+          else { const s = Math.max(w / photo.width, h / photo.height); const iw = photo.width * s, ih = photo.height * s; g.drawImage(photo, x + (w - iw) / 2, y - (ih - h) * .12, iw, ih); }
+        }else if(c.mvp){ g.fillStyle = '#2a2a30'; g.fillRect(x, y, w, h); g.fillStyle = 'rgba(255,255,255,.75)'; g.font = fnt(900, Math.round(w * .38), disp); g.textAlign = 'center'; g.textBaseline = 'middle'; g.fillText(c.mvp.init, x + w / 2, y + h / 2 + 6); g.textBaseline = 'alphabetic'; }
+      };
+      g.save(); g.shadowColor = 'rgba(0,0,0,.5)'; g.shadowBlur = 40;
+      if(v === 0){ g.fillStyle = '#2a2a30'; g.fillRect(310, 150, 460, 460); g.shadowBlur = 0; g.beginPath(); g.rect(310, 150, 460, 460); g.clip(); drawPhoto(310, 150, 460, 460); }
+      else { const cx = W / 2, cy = v === 1 ? 300 : 360, r = v === 1 ? 200 : 230; g.beginPath(); g.arc(cx, cy, r, 0, Math.PI * 2); g.fillStyle = '#2a2a30'; g.fill(); g.shadowBlur = 0; g.clip();
+        if(v === 1) drawPhoto(cx - r, cy - r, 2 * r, 2 * r);
+        else { g.fillStyle = '#26262c'; g.fillRect(cx - r, cy - r, 2 * r, 2 * r); g.font = `${Math.round(r * 1.05)}px ${body}`; g.textAlign = 'center'; g.textBaseline = 'middle'; g.fillText(c.topIcon || '🏆', cx, cy + 10); g.textBaseline = 'alphabetic'; } }
+      g.restore();
+      // body
+      g.textAlign = 'left';
+      const L = 80, R = 570, CW = 430;
+      const teamY = ART + 90;
+      g.fillStyle = '#fff'; fit(c.name, 900, 70, disp, W - 160); g.fillText(c.name, L, teamY);
+      const cell = (x, y, label, val, sub, big)=>{
+        g.fillStyle = acc; g.font = fnt(500, 32, body); g.fillText(label, x, y);
+        let yy = y + (big ? 86 : 66);
+        if(big){ g.font = fnt(900, 84, disp); g.fillText(ell(val, CW), x, yy); yy += 46; }
+        else { g.font = fnt(900, 48, disp); const n = wrapTxt(val, x, yy, CW, 54, 2); yy += (n - 1) * 54 + 44; }
+        g.font = fnt(600, 28, body); g.fillText(ell(sub || '', CW), x, yy);
+      };
+      if(v === 0){
+        const top = c.topPlayers && c.topPlayers[0];
+        cell(L, teamY + 100, 'Top Player', top ? top.name : '—', top ? `${top.pts.toLocaleString('en-US')} pts · team MVP` : '');
+        cell(R, teamY + 100, 'Top Trophy', c.topTrophies[0] || '—', c.count ? `1 of ${c.count} ${c.count === 1 ? 'trophy' : 'trophies'}` : '');
+        cell(L, teamY + 420, 'Best Week', X.bestVal, X.bestSub, true);
+        cell(R, teamY + 420, 'Record', c.rec || '—', c.rank, true);
+      }else if(v === 1){
+        let y = teamY + 100;
+        g.fillStyle = acc; g.font = fnt(500, 32, body); g.fillText('Top Players', L, y); y += 70;
+        (c.topPlayers.length ? c.topPlayers : [{ name: '—', pts: '' }]).slice(0, 5).forEach((p, i)=>{
+          g.font = fnt(800, 44, body); g.textAlign = 'left'; g.fillText(String(i + 1), L, y);
+          g.fillText(ell(p.name, W - 2 * L - 220), L + 50, y);
+          g.textAlign = 'right'; g.font = fnt(700, 36, body); g.fillText(p.pts !== '' ? `${p.pts.toLocaleString('en-US')} pts` : '', W - L, y); g.textAlign = 'left';
+          y += 62;
+        });
+        y += 50; g.font = fnt(500, 32, body); g.fillText('Trophy Case', L, y); y += 70;
+        (c.topTrophies.length ? c.topTrophies : ['—']).slice(0, 5).forEach((t, i)=>{
+          g.font = fnt(800, 44, body); g.fillText(String(i + 1), L, y);
+          fit(t, 800, 44, body, W - 2 * L - 50); g.fillText(ell(t, W - 2 * L - 50), L + 50, y); y += 62;
+        });
+      }else{
+        g.fillStyle = acc; g.font = fnt(500, 32, body); g.fillText('Manager Personality', L, teamY + 100);
+        g.font = fnt(900, 72, disp); wrapTxt(c.persona.replace(/^The /, ''), L, teamY + 180, W - 2 * L, 78, 2);
+        cell(L, teamY + 380, 'Lineup Efficiency', X.eff, 'of their best possible points', true);
+        cell(R, teamY + 380, 'Luck', X.luck, X.luckSub, true);
+        cell(L, teamY + 640, 'Moves Made', X.moves, 'trades, claims and adds', true);
+        cell(R, teamY + 640, 'All-Play', X.ap, 'wins vs every team, every week', true);
+      }
+      // footer
+      g.beginPath(); g.arc(130, 1820, 50, 0, Math.PI * 2); g.fillStyle = acc; g.fill();
+      g.font = `52px ${body}`; g.textAlign = 'center'; g.textBaseline = 'middle'; g.fillText('🏈', 130, 1824); g.textBaseline = 'alphabetic';
+      const ft = `${(state.league && state.league.name) || 'Season'} · Wrapped ${state.season || ''}`.toUpperCase();
+      g.textAlign = 'right'; g.fillStyle = acc; fit(ft, 900, 40, body, W - 320); g.fillText(ft, W - 80, 1836);
       const blob = await new Promise(res=>{ try{ cv.toBlob(res, 'image/png'); }catch(e){ res(null); } });
       if(!blob) throw new Error('canvas');
-      const fname = `${c.name} Wrapped ${season}`.replace(/[^\p{L}\p{N} ._-]/gu, '').replace(/\s+/g, ' ').trim() + '.png';
+      const fname = `${c.name} ${WR_CARD_NAMES[v]} ${state.season || ''}`.replace(/[^\p{L}\p{N} ._-]/gu, '').replace(/\s+/g, ' ').trim() + '.png';
       let shared = false;
       try{
         const file = new File([blob], fname, { type: 'image/png' });
         if(navigator.canShare && navigator.canShare({ files: [file] }) && /Mobi|Android|iPhone|iPad/i.test(navigator.userAgent)){ await navigator.share({ files: [file], title: `${c.name} · Season Wrapped` }); shared = true; }
       }catch(e){ shared = e && e.name === 'AbortError'; }
       if(!shared) downloadBlob(blob, fname);
-      if(note) note.textContent = (!photo && srcs.length)
+      if(note) note.textContent = (v < 2 && !photo && srcs.length)
         ? 'Saved. Your browser kept the player photo out of the download, so take a screenshot of the card above if you want the photo in it.'
         : 'Saved.';
       if(btn) btn.textContent = '✓ Saved';
     }catch(e){
       console.error(e);
       if(note) note.textContent = 'Couldn\'t make the image here. A screenshot of the card above works instead.';
-      if(btn) btn.textContent = '⬇ Download image';
     }
-    if(btn) setTimeout(()=>{ btn.textContent = '⬇ Download image'; btn.disabled = false; }, 2000);
+    if(btn) setTimeout(()=>{ btn.textContent = '⬇ Download this card'; btn.disabled = false; }, 2000);
   }
 
   // ================= Sound: a generated soundtrack + effects (Web Audio, no recordings) =================
   // 124 BPM four-on-the-floor dance-pop in F minor (Fm · Db · Ab · Eb), with sidechain pumping,
   // supersaw stabs, offbeat bass and a plucked lead. Level 1 = filtered build, 2 = full groove, 3 = the drop.
   const WRA = { ctx: null, master: null, music: null, pump: null, fx: null, verb: null, delay: null, noise: null, seq: null, step: 0, nextT: 0, level: 2, shownLevel: 2, on: false, el: null, url: null, muted: false, last: {} };
-  const WR_BPM = 124, WR_16 = 60 / WR_BPM / 4;
+  let WR_16 = 60 / 124 / 4;
   const WR_PROG = [[41, [53, 56, 60]], [37, [49, 53, 56]], [44, [56, 60, 63]], [39, [51, 55, 58]]]; // bass root, chord (Fm Db Ab Eb)
   const wrHz = m=> 440 * Math.pow(2, (m - 69) / 12);
   function wrAudioStart(mode, file){
     wrAudioStop();
-    if(mode !== 'synth' && mode !== 'file') return;
+    if(mode !== 'synth' && mode !== 'dance' && mode !== 'file') return;
     try{
       const AC = window.AudioContext || window.webkitAudioContext; if(!AC) return;
+      WRA.style = mode === 'dance' ? 'dance' : 'stadium';
+      WR_16 = 60 / (WRA.style === 'dance' ? 124 : 140) / 4;
       const ctx = WRA.ctx = new AC();
       const comp = ctx.createDynamicsCompressor(); comp.threshold.value = -10; comp.knee.value = 6; comp.ratio.value = 6; comp.attack.value = .003; comp.release.value = .15;
       WRA.master = ctx.createGain(); WRA.master.gain.value = .85;
       comp.connect(WRA.master); WRA.master.connect(ctx.destination);
       WRA.music = ctx.createGain(); WRA.music.gain.value = .6; WRA.music.connect(comp);
       WRA.pump = ctx.createGain(); WRA.pump.gain.value = 1; WRA.pump.connect(WRA.music);   // sidechained bus (pads, stabs, bass)
+      { // 808 drive: soft clip then a lowpass
+        const ws = ctx.createWaveShaper(), curve = new Float32Array(1024);
+        for(let i = 0; i < 1024; i++){ const x = i / 512 - 1; curve[i] = Math.tanh((WRA.style === 'stadium' ? 3.4 : 2.2) * x); }
+        ws.curve = curve; const lp8 = ctx.createBiquadFilter(); lp8.type = 'lowpass'; lp8.frequency.value = 1100; const g8 = ctx.createGain(); g8.gain.value = WRA.style === 'stadium' ? .85 : .75;
+        ws.connect(lp8); lp8.connect(g8); g8.connect(WRA.music); WRA.drive = ws;
+      }
       WRA.fx = ctx.createGain(); WRA.fx.gain.value = mode === 'file' ? .55 : .7; WRA.fx.connect(comp);
       // white noise
       const buf = ctx.createBuffer(1, ctx.sampleRate, ctx.sampleRate), d = buf.getChannelData(0);
@@ -11877,7 +12197,7 @@ body{padding-left:env(safe-area-inset-left);padding-right:env(safe-area-inset-ri
       dl.connect(fb); fb.connect(dl); dl.connect(dw); dw.connect(WRA.pump); WRA.delay = dl;
       WRA.on = true; WRA.muted = false; WRA.last = {};
       if(ctx.state === 'suspended') ctx.resume();
-      if(mode === 'synth'){ WRA.step = 0; WRA.nextT = ctx.currentTime + .15; WRA.seq = setInterval(wrSeqTick, 25); }
+      if(mode === 'synth' || mode === 'dance'){ WRA.step = 0; WRA.nextT = ctx.currentTime + .15; WRA.seq = setInterval(wrSeqTick, 25); }
       else if(file){ WRA.url = URL.createObjectURL(file); const el = WRA.el = new Audio(WRA.url); el.loop = true; el.volume = .85; el.play().catch(()=>{}); }
     }catch(e){ WRA.on = false; }
   }
@@ -11933,7 +12253,7 @@ body{padding-left:env(safe-area-inset-left);padding-right:env(safe-area-inset-ri
   }
   function wrSeqTick(){
     const c = WRA.ctx; if(!c || c.state !== 'running') return;
-    try{ while(WRA.nextT < c.currentTime + .12){ wrPlayStep(WRA.step, WRA.nextT); WRA.nextT += WR_16; WRA.step++; } }catch(e){}
+    try{ while(WRA.nextT < c.currentTime + .12){ (WRA.style === 'dance' ? wrPlayStep : wrPlayStadium)(WRA.step, WRA.nextT); WRA.nextT += WR_16; WRA.step++; } }catch(e){}
   }
   function wrPlayStep(step, t){
     const L = WRA.level, s = step % 16, bar = Math.floor(step / 16), [root, chord] = WR_PROG[bar % 4];
@@ -11979,20 +12299,206 @@ body{padding-left:env(safe-area-inset-left);padding-right:env(safe-area-inset-ri
       if(kind === 'whoosh'){ wrNoise(t, .35, .2, F, 'bandpass', 500, 1.2, .08, { to: 4500 }); }
       else if(kind === 'boom'){ wrOsc('sine', 95, t, .6, .9, F, { to: 32, glide: .5 }); wrNoise(t, .45, .35, F, 'lowpass', 400, .7, .002, { send: WRA.verb }); }
       else if(kind === 'thud'){ wrOsc('sine', 130, t, .22, .5, F, { to: 50, glide: .18 }); }
-      else if(kind === 'pop'){ wrOsc('triangle', 500 + Math.random() * 500, t, .1, .18, F, { to: 150, glide: .1 }); wrNoise(t, .12, .1, F, 'highpass', 3000); }
+      else if(kind === 'pop'){ wrOsc('triangle', 500 + Math.random() * 500, t, .1, .12, F, { to: 150, glide: .1 }); wrOsc('sine', 140, t, .14, .22, F, { to: 50, glide: .12 }); }
       else if(kind === 'ding'){ wrOsc('sine', 1320, t, .7, .16, F, { send: WRA.verb }); wrOsc('sine', 1980, t, .5, .07, F); }
       else if(kind === 'horn'){ wrOsc('square', 220, t, .9, .13, F, { lp: 1400, a: .02 }); wrOsc('square', 233, t, .9, .11, F, { lp: 1400, a: .02 }); }
       else if(kind === 'glass'){ wrNoise(t, .25, .28, F, 'highpass', 4000); [2600, 3300, 4100].forEach((f, i)=> wrOsc('sine', f, t + i * .03, .3, .05, F)); }
+      else if(kind === 'drumroll'){ let tt = t; while(tt < t + 3.2){ const pr = (tt - t) / 3.2; wrNoise(tt, .06, .06 + .3 * pr, F, 'bandpass', 1900, .9); wrOsc('triangle', 180, tt, .04, .05 + .1 * pr, F); tt += Math.max(.032, .1 - .07 * pr); } }
+      else if(kind === 'crash'){ wrNoise(t, .7, .16, F, 'highpass', 5000, .7, .002); wrOsc('sine', 70, t, .7, .8, F, { to: 32, glide: .5 }); wrOsc('sawtooth', 65.4, t, .5, .06, F, { lp: 600 }); }
       else if(kind === 'riser'){ wrNoise(t, 1.6, .18, F, 'highpass', 400, 2, .9, { to: 9000 }); wrOsc('sawtooth', 220, t, 1.6, .05, F, { a: 1, to: 880, glide: 1.6, lp: 3000 }); }
-      else if(kind === 'cheer'){
-        const s = c.createBufferSource(), f = c.createBiquadFilter(), g = c.createGain();
-        s.buffer = WRA.noise; s.loop = true; f.type = 'bandpass'; f.frequency.value = 1300; f.Q.value = .6;
-        s.connect(f); f.connect(g); g.connect(F);
-        g.gain.setValueAtTime(.0001, t); g.gain.exponentialRampToValueAtTime(.38, t + .8); g.gain.setValueAtTime(.38, t + 2.6); g.gain.exponentialRampToValueAtTime(.0001, t + 4.5);
-        s.start(t); s.stop(t + 4.6);
-        [0, .5, 1.1, 1.7].forEach(dd=> wrOsc('triangle', 600 + Math.random() * 300, t + dd, .25, .05, F, { to: 900, glide: .2 }));
+      else if(kind === 'cheer'){ // a stadium "hit": sub drop, dark brass chord and a three-clap stomp (no crowd noise)
+        wrOsc('sine', 92, t, 1, .9, F, { to: 36, glide: .7 });
+        [48, 60, 63, 67].forEach(n=> [-9, 9].forEach(dt=> wrOsc('sawtooth', wrHz(n), t, .6, .045, F, { lp: 3000, lpTo: 600, detune: dt, send: WRA.verb })));
+        [0, .11, .22].forEach(d=> { wrNoise(t + d, .08, .3, F, 'bandpass', 1300, 1.2); wrOsc('sine', 120, t + d, .12, .35, F, { to: 55, glide: .1 }); });
       }
     }catch(e){}
+  }
+
+  // ---- Stadium track: an original hard trap instrumental, 140 BPM half-time, C minor / phrygian ----
+  // Festival-trap style: heavy kick, distorted 808 + clean sub, clap/snare on beat 3, a wide supersaw lead,
+  // reese bass and brass hits in the drop. No vocals.
+  // Level 1 = dark pad intro, 2 = the beat (filtered lead), 3 = the drop.
+  const TRAP_ROOT = [36, 36, 37, 34];                                   // C C Db Bb
+  const TRAP_CH = [[48, 51, 55], [48, 51, 55], [49, 53, 56], [46, 50, 53]];
+    function wr808(t, midi, dur, glideTo, glideAt, peak){
+    const c = WRA.ctx, o = c.createOscillator(), g = c.createGain(), f = wrHz(midi);
+    o.type = 'sine'; o.frequency.setValueAtTime(f * 2.5, t); o.frequency.exponentialRampToValueAtTime(f, t + .04);
+    if(glideTo){ o.frequency.setValueAtTime(f, t + (glideAt || .05)); o.frequency.exponentialRampToValueAtTime(wrHz(glideTo), t + (glideAt || .05) + Math.min(.14, dur * .5)); }
+    o.connect(g); g.connect(WRA.drive);
+    const p = peak || .95;
+    g.gain.setValueAtTime(.0001, t); g.gain.exponentialRampToValueAtTime(p, t + .004); g.gain.setValueAtTime(p, t + dur * .75); g.gain.exponentialRampToValueAtTime(.0001, t + dur);
+    o.start(t); o.stop(t + dur + .05);
+  }
+  function wrTrapHat(t, v){ wrNoise(t, .07, v * 5, WRA.music, 'highpass', 6500); }
+  // Sustained voice (attack, hold, release) so long notes actually ring instead of decaying like a pluck.
+  function wrSus(type, f, t, dur, peak, dest, o){
+    o = o || {};
+    const c = WRA.ctx, os = c.createOscillator(), g = c.createGain();
+    os.type = type; os.frequency.setValueAtTime(f, t); if(o.detune) os.detune.value = o.detune;
+    let node = os;
+    if(o.lp){ const fl = c.createBiquadFilter(); fl.type = 'lowpass'; fl.Q.value = o.q || .7; fl.frequency.setValueAtTime(o.lp, t); if(o.lpTo) fl.frequency.linearRampToValueAtTime(o.lpTo, t + dur); os.connect(fl); node = fl; }
+    node.connect(g); g.connect(dest); if(o.send) g.connect(o.send);
+    const a = o.a || .01, r = o.r || .08;
+    g.gain.setValueAtTime(0, t); g.gain.linearRampToValueAtTime(peak, t + a); g.gain.setValueAtTime(peak, t + Math.max(a, dur - r)); g.gain.linearRampToValueAtTime(0, t + dur);
+    os.start(t); os.stop(t + dur + .05);
+  }
+  // Festival-trap lead: long sustained supersaw notes, [step, midi, length in 16ths] per 2-bar phrase
+  const TRAP_LEAD = [[[0, 72, 6], [6, 75, 4], [10, 74, 6]], [[0, 68, 6], [6, 67, 4], [10, 70, 5]]];
+  function wrSupersaw(t, midi, dur, peak, cut, cutTo){
+    const f = wrHz(midi);
+    [-18, -7, 0, 7, 18].forEach(dt=> wrSus('sawtooth', f, t, dur, peak, WRA.music, { a: .02, r: .06, lp: cut, lpTo: cutTo || cut * .75, detune: dt, send: WRA.verb }));
+    wrSus('sawtooth', f / 2, t, dur, peak * 1.1, WRA.music, { a: .02, r: .06, lp: cut * .6 });
+  }
+  function wrPlayStadium(step, t){
+    const L = WRA.level, s = step % 16, bar = Math.floor(step / 16), M = WRA.music, V = WRA.verb, root = TRAP_ROOT[bar % 4], chord = TRAP_CH[bar % 4], ph = bar % 4;
+    // dark pad
+    if(s === 0) chord.forEach(n=> [-9, 9].forEach(dt=> wrSus('sawtooth', wrHz(n + 12), t, WR_16 * 16, L === 1 ? .035 : .008, M, { a: .4, r: .3, lp: L === 1 ? 900 : 1200, detune: dt, send: V })));
+    // hats: simple ticking 8ths, one roll at the end of each 4-bar phrase
+    if(L === 1){ if(s % 4 === 0) wrTrapHat(t, .03); }
+    else if(ph === 3 && s >= 12) [0, .5].forEach(k=> wrTrapHat(t + k * WR_16, .03 + (s - 12) * .01));
+    else if(s % 2 === 0) wrTrapHat(t, s % 4 === 0 ? .055 : .035);
+    if(L >= 2){
+      // big kick, longer body
+      if(s === 0 || s === 10 || (L >= 3 && s === 6)){ wrOsc('sine', 150, t, .32, 1.1, M, { to: 44, glide: .08 }); wrNoise(t, .02, .3, M, 'highpass', 2500); }
+      // clap + snare on beat 3
+      if(s === 8 || (L >= 3 && ph === 3 && s === 14)){
+        const v = s === 8 ? 1 : .55;
+        [0, .011, .022].forEach(d=> wrNoise(t + d, .16, .8 * v, M, 'bandpass', 1400, 1.1));
+        wrNoise(t + .03, .7, .4 * v, M, 'bandpass', 1600, .9, .002, { send: V });
+        wrNoise(t, .35, 1 * v, M, 'highpass', 2600);
+        wrOsc('triangle', 200, t, .12, .45 * v, M, { to: 140, glide: .08 });
+      }
+      // the 808 + a clean sub underneath it
+      const hit = (st, len, glide)=>{ wr808(t, root, WR_16 * len, glide || null, .06, 1.1); wrSus('sine', wrHz(root), t, WR_16 * len, .4, M, { a: .006, r: .05 }); };
+      if(s === 0) hit(0, 6);
+      if(s === 6) hit(6, 4);
+      if(s === 10) hit(10, 4);
+      if(s === 14){ const nx = TRAP_ROOT[(bar + 1) % 4]; hit(14, 2, L >= 3 && nx !== root ? nx : null); }
+      // growly reese bass in the drop
+      if(L >= 3 && s === 0) [-14, 14].forEach(dt=> wrSus('sawtooth', wrHz(root + 12), t, WR_16 * 16, .03, M, { a: .02, r: .05, lp: 380, lpTo: 700, q: 3, detune: dt }));
+      // brass hits on the downbeats
+      if(s === 0 && (L >= 3 || ph === 0)){
+        chord.forEach(n=> [-8, 8].forEach(dt=> wrOsc('sawtooth', wrHz(n + 12), t, .6, .07, M, { lp: 3000, lpTo: 600, detune: dt, send: V })));
+        wrOsc('sine', 75, t, .9, .4, M, { to: 32, glide: .7 });
+      }
+    }
+    // supersaw lead: filtered texture in the groove, wide open in the drop
+    { const nt = TRAP_LEAD[bar % 2].find(x=> x[0] === s); if(nt) wrSupersaw(t, nt[1], WR_16 * nt[2], L >= 3 ? .045 : L === 2 ? .025 : .05, L >= 3 ? 3400 : L === 2 ? 1300 : 750); }
+    // riser into each new phrase in the drop
+    if(L >= 3 && ph === 3 && s === 8) wrNoise(t, WR_16 * 8, .07, M, 'highpass', 500, 1.5, WR_16 * 7, { to: 7000 });
+  }
+
+  // ================= Award ceremony: set up in a form, played after the playoffs =================
+  function wrCerKey(){ return `wrapped-ceremony:${state.leagueId}:${state.season}`; }
+  async function wrLoadCeremony(){
+    try{ const r = await storageGet(wrCerKey(), true); if(r && r.value){ const v = JSON.parse(r.value); if(v && typeof v === 'object') return v; } }catch(e){}
+    return {};
+  }
+  function wrBuildChrome(){
+    const host = document.getElementById('wrappedHost'); if(!host) return;
+    host.querySelector('.wr-bars').innerHTML = WRAP.slides.map(()=> '<span class="wr-bar"><i></i></span>').join('');
+    const chs = WR_CHAPTERS.filter(([k])=> WRAP.slides.some(s=> s.chapter === k));
+    host.querySelector('.wr-chapmenu').innerHTML = `<h4>Chapters</h4>${chs.map(([k, l], i)=> { const n = WRAP.slides.filter(s=> s.chapter === k).length; return `<button type="button" role="menuitem" data-wr-chap="${k}"><i>${i + 1}</i>${l}<small>${n} ${n === 1 ? 'screen' : 'screens'}</small></button>`; }).join('')}<hr><button type="button" role="menuitem" data-wr-menu="1"><i>↩</i>Back to the start</button>`;
+  }
+  function wrRebuildSlides(){
+    const host = document.getElementById('wrappedHost'); if(!host || !WRAP.snapshot) return;
+    WRAP.allSlides = wrappedSlides(WRAP.snapshot, WRAP.all);
+    if(WRAP.menu || !WRAP.mode){ renderWrappedMenu(); return; }
+    const cur = WRAP.i;
+    WRAP.slides = wrModeSlides(WRAP.mode);
+    wrBuildChrome();
+    WRAP.i = Math.max(0, Math.min(cur, WRAP.slides.length - 1));
+    host.querySelectorAll('.wr-bar').forEach((b, k)=>{ b.classList.toggle('done', k < WRAP.i); b.classList.toggle('now', k === WRAP.i); });
+    const s = WRAP.slides[WRAP.i];
+    if(s) host.querySelectorAll('.wr-chapmenu [data-wr-chap]').forEach(b=> b.classList.toggle('on', b.getAttribute('data-wr-chap') === s.chapter));
+  }
+  // One saved entry per team: { title, awards: [up to 3], note }. Older saves ({ award, note }) still load.
+  function wrCerEntry(e){
+    if(!e || typeof e !== 'object') return { title: '', awards: [], note: '' };
+    const aw = Array.isArray(e.awards) ? e.awards : (e.award ? [e.award] : []);
+    return { title: String(e.title || '').trim(), awards: aw.map(x=> String(x || '').trim()).filter(Boolean).slice(0, 3), note: String(e.note || '').trim() };
+  }
+  function wrCerSplit(v){ return String(v || '').split(',').map(x=> x.trim()).filter(Boolean); }
+  function wrCerCount(i){
+    const ov = document.querySelector('#wrappedHost .wr-cerform'); if(!ov) return 0;
+    const on = ov.querySelectorAll(`[data-cer-pick="${i}"].on`).length;
+    const c = on + wrCerSplit((ov.querySelector(`[data-cer-award="${i}"]`) || {}).value).length;
+    const em = ov.querySelector(`[data-cer-count="${i}"]`);
+    if(em){ em.textContent = `${c} of 3 picked${c > 3 ? ' · only the first 3 are used' : ''}`; em.classList.toggle('over', c > 3); }
+    ov.querySelectorAll(`[data-cer-pick="${i}"]`).forEach(b=>{ b.disabled = c >= 3 && !b.classList.contains('on'); });
+    return c;
+  }
+  function wrCerPick(btn){
+    const i = btn.getAttribute('data-cer-pick');
+    if(btn.classList.contains('on')){ btn.classList.remove('on'); btn.removeAttribute('data-ord'); btn.setAttribute('aria-pressed', 'false'); }
+    else { if(wrCerCount(i) >= 3) return; btn.classList.add('on'); btn.setAttribute('data-ord', String(WRAP.cerOrdN = (WRAP.cerOrdN || 0) + 1)); btn.setAttribute('aria-pressed', 'true'); }
+    wrCerCount(i);
+  }
+  function openCeremonyForm(){
+    const host = document.getElementById('wrappedHost'); if(!host) return;
+    const esc = escapeHtml;
+    WRAP.cerFormOpen = true; WRAP.cerWasPaused = WRAP.paused;
+    if(!WRAP.menu) toggleWrappedPause(true);
+    let ov = host.querySelector('.wr-cerform');
+    if(!ov){ ov = document.createElement('div'); ov.className = 'wr-cerform'; host.querySelector('.wr-shell').appendChild(ov); }
+    const order = WRAP.cerOrder || [], sug = WRAP.cerSuggest || {}, info = WRAP.cerInfo || {}, cer = WRAP.cer || {};
+    ov.innerHTML = `<div class="wr-cerbox" role="dialog" aria-modal="true" aria-labelledby="wrCerTitle">
+      <h2 id="wrCerTitle">🏆 Award ceremony</h2>
+      <p>For each team, type a title (optional) and pick the 1 to 3 trophies they're being handed in real life. The ceremony plays right after the playoffs, last place to first, and waits for a tap before each presentation. Leave a team empty to skip it.</p>
+      <datalist id="wrCerAll">${(WRAP.cerAll || []).map(t=> `<option value="${esc(t)}"></option>`).join('')}</datalist>
+      <div class="wr-cerrows">${order.map((n, i)=>{
+        const e = wrCerEntry(cer[n]), own = sug[n] || [], ownL = own.map(t=> t.toLowerCase());
+        const other = e.awards.filter(a=> !ownL.includes(a.toLowerCase())).join(', ');
+        return `<div class="wr-cerrow" data-cer-row="${i}">
+        <div class="wr-cername"><b>${esc(n)}</b><span>${esc(info[n] || '')}</span></div>
+        <label class="wr-cerfield wr-cerwide"><span>Title (optional)</span><input type="text" data-cer-title="${i}" placeholder="e.g. Lord of the Rings" value="${esc(e.title)}" maxlength="60" autocomplete="off"></label>
+        <div class="wr-cerfield wr-cerwide"><span>Their trophies · tap up to 3 <em data-cer-count="${i}"></em></span>
+          <div class="wr-cerpicks">${own.length ? own.map(t=>{ const k = e.awards.findIndex(a=> a.toLowerCase() === t.toLowerCase()); return `<button type="button" class="wr-cerpick${k >= 0 ? ' on' : ''}" data-cer-pick="${i}" data-t="${esc(t)}"${k >= 0 ? ` data-ord="${k + 1}"` : ''} aria-pressed="${k >= 0}">${esc(t)}</button>`; }).join('') : '<small>No trophies on the wall for this team yet. Type one below.</small>'}</div></div>
+        <label class="wr-cerfield"><span>Other award (optional, separate with commas)</span><input type="text" data-cer-award="${i}" list="wrCerAll" placeholder="Any award, or your own" value="${esc(other)}" maxlength="160" autocomplete="off"></label>
+        <label class="wr-cerfield"><span>Note or inscription (optional)</span><input type="text" data-cer-note="${i}" placeholder="e.g. Presented by the commissioner" value="${esc(e.note)}" maxlength="120" autocomplete="off"></label>
+      </div>`; }).join('')}</div>
+      <div class="wr-cerbtns"><button type="button" class="wr-btn wr-btn-solid" data-cer-save="1">Save ceremony</button><button type="button" class="wr-btn" data-cer-clear="1">Clear all</button><button type="button" class="wr-btn" data-cer-cancel="1">Cancel</button></div>
+    </div>`;
+    ov.hidden = false;
+    WRAP.cerOrdN = 10;
+    order.forEach((_, i)=> wrCerCount(i));
+    const first = ov.querySelector('input'); if(first) first.focus({ preventScroll: true });
+  }
+  function closeCeremonyForm(){
+    const ov = document.querySelector('#wrappedHost .wr-cerform');
+    if(ov){ ov.hidden = true; ov.innerHTML = ''; }
+    if(WRAP.cerFormOpen){ WRAP.cerFormOpen = false; if(!WRAP.menu && !WRAP.cerWasPaused) toggleWrappedPause(false); }
+  }
+  async function saveCeremonyForm(){
+    const ov = document.querySelector('#wrappedHost .wr-cerform'); if(!ov) return;
+    const order = WRAP.cerOrder || [], out = {};
+    order.forEach((n, i)=>{
+      const val = sel=> ((ov.querySelector(sel) || {}).value || '').trim();
+      const picks = [...ov.querySelectorAll(`[data-cer-pick="${i}"].on`)].sort((a, b)=> (+a.getAttribute('data-ord') || 0) - (+b.getAttribute('data-ord') || 0)).map(b=> b.getAttribute('data-t'));
+      wrCerSplit(val(`[data-cer-award="${i}"]`)).forEach(t=>{ if(!picks.some(p=> p.toLowerCase() === t.toLowerCase())) picks.push(t); });
+      const title = val(`[data-cer-title="${i}"]`).slice(0, 60), note = val(`[data-cer-note="${i}"]`).slice(0, 120);
+      const awards = picks.slice(0, 3).map(t=> t.slice(0, 80));
+      if(title || awards.length) out[n] = { title, awards, note };
+    });
+    WRAP.cer = out;
+    try{ await storageSet(wrCerKey(), JSON.stringify(out), true); }catch(e){}
+    closeCeremonyForm();
+    wrRebuildSlides();
+  }
+  function wrMusicFade(v, secs){
+    if(!WRA.on || !WRA.ctx) return;
+    try{ if(WRA.music){ const now = WRA.ctx.currentTime; WRA.music.gain.cancelScheduledValues(now); WRA.music.gain.setTargetAtTime(.6 * v, now, Math.max(.05, secs / 3)); } }catch(e){}
+    if(WRA.el){
+      const el = WRA.el, from = el.volume, to = .85 * v, t0 = performance.now();
+      clearInterval(WRA.fadeT);
+      WRA.fadeT = setInterval(()=>{ const p = Math.min(1, (performance.now() - t0) / (secs * 1000)); el.volume = Math.max(0, Math.min(1, from + (to - from) * p)); if(p >= 1) clearInterval(WRA.fadeT); }, 50);
+    }
+  }
+  function wrMusicRestart(){
+    if(!WRA.on || !WRA.ctx) return;
+    if(WRA.seq){ WRA.step = 0; WRA.nextT = WRA.ctx.currentTime + .05; }
+    if(WRA.el){ try{ WRA.el.currentTime = 0; }catch(e){} }
+    wrMusicFade(1, .3);
   }
 
   function wallTeamCounts(awards){
@@ -12042,10 +12548,11 @@ body{padding-left:env(safe-area-inset-left);padding-right:env(safe-area-inset-ri
       const flipped = WALL.flipped === key;
       const winners = a.winners.map(w=> `<div class="tw-win"><div class="tw-win-team">${escapeHtml(w.team)}</div><div class="tw-win-stat">${escapeHtml(w.stat)}</div>${w.detail ? `<div class="tw-win-detail">${escapeHtml(w.detail)}</div>` : ''}</div>`).join('');
       const runners = (a.runners || []).length ? `<div class="tw-label">Runners-up</div><ol class="tw-runners" start="2">${a.runners.map(r=> `<li><span>${escapeHtml(r.team)}</span><em>${escapeHtml(r.stat)}</em></li>`).join('')}</ol>` : '';
-      return `<div class="tw-slot${flipped ? ' open' : ''}">
+      const tier = wallTier(a);
+      return `<div class="tw-slot t-${tier}${flipped ? ' open' : ''}">
         <div class="tw-card${flipped ? ' flipped' : ''}" role="button" tabindex="0" data-tw-flip="${escapeHtml(key)}" aria-pressed="${flipped}" aria-label="${escapeHtml(a.title)} trophy — ${flipped ? 'showing details, tap to turn back' : 'tap for the winner'}" title="${escapeHtml(a.title)}">
           <span class="tw-inner">
-            <span class="tw-front">${trophySvg(a)}</span>
+            <span class="tw-front">${trophySvg(a, tier)}</span>
             <span class="tw-back">
               <span class="tw-back-head"><span class="tw-back-icon">${a.icon || '🏆'}</span><span class="tw-back-title">${escapeHtml(a.title)}</span></span>
               <span class="tw-blurb">${escapeHtml(a.blurb || '')}</span>
