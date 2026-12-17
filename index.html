@@ -2950,6 +2950,22 @@ body{padding-left:env(safe-area-inset-left);padding-right:env(safe-area-inset-ri
 @media (prefers-reduced-motion: reduce){
   .wr-stage *,.wr-stage *::before,.wr-stage *::after{animation-duration:.01ms !important;animation-delay:0s !important;animation-iteration-count:1 !important;transition-duration:.01ms !important;transition-delay:0s !important;}
 }
+
+/* Wrapped: team MVP */
+.wr-mvp{position:relative;width:min(42vw,190px);height:min(42vw,190px);margin:6px auto 16px;}
+.wr-mvpring{position:absolute;inset:-10px;border-radius:50%;background:conic-gradient(#FFE27A,#FF6A1A,#FF8FB1,#9FB4FF,#7CF3D0,#FFE27A);-webkit-mask:radial-gradient(circle,transparent 63%,#000 64%);mask:radial-gradient(circle,transparent 63%,#000 64%);animation:wrSpinA 3s linear infinite;}
+.wr-mvpinit,.wr-mvpimg{position:absolute;inset:0;width:100%;height:100%;border-radius:50%;}
+.wr-mvpinit{display:grid;place-items:center;font:900 clamp(44px,12vw,72px) var(--font-display);background:rgba(255,255,255,.12);}
+.wr-mvpimg{object-fit:cover;object-position:50% 20%;background:linear-gradient(180deg,#3a3550,#1a1726);}
+.wr-mvpimg.def{object-fit:contain;padding:18%;background:#fff;}
+.wr-mvpimg.err{visibility:hidden;}
+.wr-cutx.on .wr-mvpimg,.wr-cutx.on .wr-mvpinit{animation:wrMvpIn .6s cubic-bezier(.2,1.4,.4,1) both;}
+@keyframes wrMvpIn{from{transform:scale(.2) rotate(-20deg);opacity:0;}to{transform:none;opacity:1;}}
+.wr-mvpstamp{position:absolute;right:-16px;bottom:4px;font:900 22px var(--font-display);font-style:italic;background:#FFD45A;color:#3a2600;padding:4px 12px;border-radius:8px;transform:rotate(-10deg) scale(0);box-shadow:0 6px 16px rgba(0,0,0,.35);}
+.wr-cutx.on .wr-mvpstamp{animation:wrStampIn .35s cubic-bezier(.2,1.6,.4,1) .6s both;}
+@keyframes wrStampIn{from{transform:rotate(-10deg) scale(0);}to{transform:rotate(-10deg) scale(1);}}
+.wr-mvpname{font:900 clamp(30px,8vw,60px) var(--font-display);font-style:italic;text-transform:uppercase;line-height:.95;transform:skewX(-8deg);overflow-wrap:anywhere;}
+.wr-cutx.on .wr-mvpname{animation:wrNameSlam .55s cubic-bezier(.2,1.3,.4,1) .3s both;}
 </style>
 </head>
 <body>
@@ -7569,7 +7585,7 @@ body{padding-left:env(safe-area-inset-left);padding-right:env(safe-area-inset-ri
     awards: {
       title: 'Season Awards',
       plain: 'Over 140 awards for the season so far, each labelled good, funny or bad, all calculated from your league\'s real results: every matchup, every trade and waiver move, the draft board, and each player\'s weekly stats scored with your league\'s own scoring. Runners-up are listed under each winner; ties share the award.',
-      science: 'Win/loss awards use regular-season head-to-head games only; The Juggernaut also counts playoff weeks. Close game = decided by under 5 pts; blowout = 30+. Luck (Most Unlucky / Fraud Alert) = actual wins minus expected wins, where expected wins come from the all-play record (your score vs every other team each week). Phoenix = second-half win % minus first-half win %. Cool Under Pressure = won after trailing by 10+ with starters still to play, using real NFL kickoff times from ESPN. Perfectionist = average of actual ÷ optimal lineup points. Waiver Wizard, Best Free Agent and Worst Trade use starting-lineup points scored after the move. Draft awards compare drafted QB/RB/WR/TE by draft slot vs season finish (league scoring); early = first 3 rounds. Walking Wounded = weeks a player who started 2+ times for that team did not play while his NFL team did (byes excluded), so it cannot tell an injury from a healthy scratch or suspension. Lineup swaps = starters not in the previous week\'s lineup. Ghost start = a QB/RB/WR/TE starter with 0 pts who has no game played that week. Monday Night Miracle = behind before the week\'s final kickoff slot with starters still to play, then won. Consistency = standard deviation of weekly scores. Nemesis = the biggest total point margin between two teams across their games. Buyer\'s Remorse = dropped within 2 weeks of the add. Catch and Release = starting-lineup points a dropped player scored for another team afterward. Rookies = Sleeper years_exp of 0. Ages and the Homer count use current Sleeper player data. Most Improved compares win % with the previous season of this league. Sunday Scaries = the biggest lead a losing team held at any kickoff checkpoint while its opponent still had starters to play. Lights Out = the loser had nobody left before the final kickoff and was already behind. Night Owl / Last-Minute Larry use the Eastern time Sleeper stamped on each free-agent move (waiver claims run overnight automatically, so they are excluded). Spoiler Alert = wins in the last 3 regular-season weeks over teams that missed the playoffs by one win or less. Crowd Favorite only appears for you and uses your own followed leagues. Other Sports\' Rules: Premier League = 3 pts a win, 1 a draw (decided by under 2 pts), bottom 15% relegated; NHL = 2 a win, 1 for losing by under 5; F1 = 25-18-15-12-10-8-6-4-2-1 by weekly score rank; medal table = weekly top three; NBA roto = summed ranks in six stat categories from starters. Passport Stamps uses ESPN venue countries; Headline Grabbers counts name mentions in ESPN\'s latest 50 NFL stories when the awards were generated. Superlatives: any team that did not win a good, funny or bad award gets one for the stat where it ranks highest in that category (e.g. 3rd in the league for lineup efficiency). Recomputed every Tuesday; Regenerate refreshes now.'
+      science: 'Win/loss awards use regular-season head-to-head games only; The Juggernaut also counts playoff weeks. Close game = decided by under 5 pts; blowout = 30+. Luck (Most Unlucky / Fraud Alert) = actual wins minus expected wins, where expected wins come from the all-play record (your score vs every other team each week). Phoenix = second-half win % minus first-half win %. Cool Under Pressure = won after trailing by 10+ with starters still to play, using real NFL kickoff times from ESPN. Perfectionist = average of actual ÷ optimal lineup points. Waiver Wizard, Best Free Agent and Worst Trade use starting-lineup points scored after the move. Draft awards compare drafted QB/RB/WR/TE by draft slot vs season finish (league scoring); early = first 3 rounds. Walking Wounded = weeks a player who started 2+ times for that team did not play while his NFL team did (byes excluded), so it cannot tell an injury from a healthy scratch or suspension. Lineup swaps = starters not in the previous week\'s lineup. Ghost start = a QB/RB/WR/TE starter with 0 pts who has no game played that week. Monday Night Miracle = behind before the week\'s final kickoff slot with starters still to play, then won. Consistency = standard deviation of weekly scores. Nemesis = the biggest total point margin between two teams across their games. Buyer\'s Remorse = dropped within 2 weeks of the add. Catch and Release = starting-lineup points a dropped player scored for another team afterward. Rookies = Sleeper years_exp of 0. Ages and the Homer count use current Sleeper player data. Most Improved compares win % with the previous season of this league. Sunday Scaries = the biggest lead a losing team held at any kickoff checkpoint while its opponent still had starters to play. Lights Out = the loser had nobody left before the final kickoff and was already behind. Night Owl / Last-Minute Larry use the Eastern time Sleeper stamped on each free-agent move (waiver claims run overnight automatically, so they are excluded). Spoiler Alert = wins in the last 3 regular-season weeks over teams that missed the playoffs by one win or less. Crowd Favorite only appears for you and uses your own followed leagues. Other Sports\' Rules: Premier League = 3 pts a win, 1 a draw (decided by under 2 pts), bottom 15% relegated; NHL = 2 a win, 1 for losing by under 5; F1 = 25-18-15-12-10-8-6-4-2-1 by weekly score rank; medal table = weekly top three; NBA roto = summed ranks in six stat categories from starters. Passport Stamps uses ESPN venue countries; Headline Grabbers counts name mentions in ESPN\'s latest 50 NFL stories when the awards were generated. Best Coach / Bad Bartender compare final standing with roster talent (season total of best-possible lineup points). Luck vs. Efficiency = luck z-score minus lineup-efficiency z-score. Out of Luck counts playoff losses plus losses in the last 3 regular-season weeks while within 2 spots of the playoff line. Happy Little Accident = the playoff team with the fewest wins in the last 4 regular-season weeks. Projection Crusher / All Hype / Biggest Flop use Sleeper\'s weekly projections scored with this league\'s settings (Biggest Flop needs a projection of 8+). Holiday Spirit = Thanksgiving, Black Friday, Christmas Eve/Day and New Year\'s Eve/Day games (Eastern time). Rain and indoor use ESPN\'s game weather and venue data; Civil War counts pairs of a team\'s starters on opposite sides of the same NFL game. Team MVP in Wrapped = most starting-lineup points for that team. Ted Lasso = Best Coach among bottom-half rosters. Buzzer Beater = the biggest deficit erased in the week\'s final kickoff slot. Playoff awards use Sleeper\'s winners bracket (placement games excluded); a bye = a playoff team with no round-1 game. Heartbreak Double = lost the matchup and finished under 2 pts below that week\'s median. All-Boom, No-Floor = standard deviation ÷ median of every RB/WR starter score (10+ starts). Vultures Only = a waiver or free-agent add of a player another team dropped in the previous 72 hours. Draft capital = (last pick number − pick number + 1) per QB/RB/WR/TE pick. Undrafted Gem counts QB/RB/WR/TE starters never picked in this league\'s draft. Superlatives: any team that did not win a good, funny or bad award gets one for the stat where it ranks highest in that category (e.g. 3rd in the league for lineup efficiency). Recomputed every Tuesday; Regenerate refreshes now.'
     },
     leaguetable: {
       title: 'League Table',
@@ -8298,14 +8314,16 @@ body{padding-left:env(safe-area-inset-left);padding-right:env(safe-area-inset-ri
   // top playoff_teams by record (points-for as tiebreak, matching Sleeper's own default).
   async function loadPlayoffRosterIds(){
     const ids = new Set();
+    let kept = [];
     try{
       const bracket = await fetchJSON(`${SLEEPER}/league/${state.leagueId}/winners_bracket`, true);
+      kept = Array.isArray(bracket) ? bracket : [];
       (bracket || []).forEach(m=>{
         if(typeof m.t1 === 'number') ids.add(m.t1);
         if(typeof m.t2 === 'number') ids.add(m.t2);
       });
     }catch(e){}
-    return { ids, source: ids.size ? 'bracket' : 'none' };
+    return { ids, source: ids.size ? 'bracket' : 'none', bracket: kept };
   }
 
   function awardFmt(n, d){ return (Math.round(n * Math.pow(10, d == null ? 1 : d)) / Math.pow(10, d == null ? 1 : d)).toFixed(d == null ? 1 : d); }
@@ -8326,6 +8344,29 @@ body{padding-left:env(safe-area-inset-left);padding-right:env(safe-area-inset-ri
       winners: winners.slice(0, 3).map(x=> ({ team: x.r.team || x.r.name, stat: statFn(x.r), detail: detailFn ? detailFn(x.r) : '' })),
       runners: runners.map(x=> ({ team: x.r.team || x.r.name, stat: statFn(x.r) }))
     };
+  }
+
+  // Projected points (league scoring) for every player who started in this league, per week.
+  // Cached league-wide so the weekly projection pulls only happen once per week.
+  async function loadSeasonStarterProjections(weeks, hist){
+    const key = `season-proj-v1:${state.leagueId}:${state.season}`;
+    let cache = { weeks: {} };
+    try{ const r = await storageGet(key, true); if(r && r.value) cache = JSON.parse(r.value) || { weeks: {} }; }catch(e){ cache = { weeks: {} }; }
+    cache.weeks = cache.weeks || {};
+    const missing = weeks.filter(w=> !cache.weeks[w]);
+    if(missing.length){
+      const scoring = leagueScoring();
+      const got = await Promise.all(missing.map(w=> fetchWeekProjections(w).then(map=> ({ w, map })).catch(()=> ({ w, map: {} }))));
+      let changed = false;
+      got.forEach(({ w, map })=>{
+        if(!map || !Object.keys(map).length) return;
+        const out = {};
+        (hist.weekly[w] || []).forEach(m=> (m.starters || []).forEach(pid=>{ if(pid && pid !== '0' && map[pid]) out[pid] = Math.round(projectedPointsFromStatLine(map[pid], scoring) * 100) / 100; }));
+        cache.weeks[w] = out; changed = true;
+      });
+      if(changed){ try{ await storageSet(key, JSON.stringify(cache), true); }catch(e){} }
+    }
+    return cache.weeks;
   }
 
   async function computeSeasonAwards(){
@@ -8704,23 +8745,23 @@ body{padding-left:env(safe-area-inset-left);padding-right:env(safe-area-inset-ri
     add('shame', buildAward({ id:'unlucky', icon:'🌧️', title:'Most Unlucky Manager', blurb:'Fewest wins compared with how they actually scored (all-play record), plus the close and high-scoring losses to prove it.' },
       teams, t=> t.luck, t=> `${awardFmt(t.luck)} wins vs expected`,
       t=> [`${t.rec} but scored like a ${awardFmt(t.expW)}-win team`, t.closeLosses ? P(t.closeLosses, 'close loss') : '', t.topLosses ? `${P(t.topLosses, 'loss')} with a top-3 weekly score` : ''].filter(Boolean).join(' · '), { desc: false, filter: t=> t.luck < 0 }));
-    add('shame', buildAward({ id:'cantcatch', icon:'🪤', title:"Can't Catch a Break", blurb:'Most points scored against them all season — every opponent showed up.' },
+    add('shame', buildAward({ id:'cantcatch', icon:'🪤', title:'The Toby Flenderson Award', blurb:'Most points scored against them all season. Nobody knows why it always happens to them.' },
       teams, t=> t.pa, t=> `${awardFmt(t.pa)} pts against`, t=> `${awardFmt(t.pa / t.regGames)} per game`));
     {
       const rows = games.filter(x=> x.winner != null).map(x=>{
         const ls = x.loser === x.a.roster_id ? x.sa : x.sb;
         return { team: T[x.loser].team, score: ls, txt: `Lost ${awardFmt(ls)}–${awardFmt(x.loser === x.a.roster_id ? x.sb : x.sa)} to ${T[x.winner].team}, Week ${x.week}` };
       }).sort((a,b)=> b.score - a.score).slice(0, 3);
-      add('shame', buildAward({ id:'bridesmaid', icon:'💐', title:'The Bridesmaid Award', blurb:'Highest score in a losing effort. Always the bridesmaid…' },
+      add('shame', buildAward({ id:'bridesmaid', icon:'💐', title:'The "So Close, Yet So Far" Award', blurb:'Highest single-week score in a losing effort.' },
         rows, r=> r.score, r=> `${awardFmt(r.score)} pts in a loss`, r=> r.txt));
     }
     add('shame', buildAward({ id:'roughness', icon:'🚑', title:'Unnecessary Roughness', blurb:`Most losses by ${AWARD_BLOWOUT_MARGIN}+ points.` },
       teams, t=> t.blowLosses + t.blowSum / 100000, t=> P(t.blowLosses, 'blowout loss'), t=> t.blowLosses ? `Lost those by ${awardFmt(t.blowSum / t.blowLosses)} on average` : '',
       { filter: t=> t.blowLosses > 0, emptyText: `No one lost by ${AWARD_BLOWOUT_MARGIN}+ this season.` }));
-    add('shame', buildAward({ id:'fraud', icon:'🚨', title:'Fraud Alert', blurb:'Ranked higher in the standings than their scoring deserved, with the most wins above expectation.' },
+    add('shame', buildAward({ id:'fraud', icon:'🚨', title:'The "Fraud Watch" Award', blurb:'Ranked higher in the standings than their scoring deserved, with the most wins above expectation.' },
       teams, t=> t.luck, t=> `+${awardFmt(t.luck)} wins vs expected`,
       t=> `${ordinal(standRank[t.rid])} in the standings (${t.rec}) on only the ${ordinal(pfRank[t.rid])}-most points${playoff.ids.has(t.rid) ? ' · made the playoffs' : ''}`, { filter: t=> t.luck > 0 && standRank[t.rid] < pfRank[t.rid], emptyText: 'Every team finished about where their scoring said they should.' }));
-    add('shame', buildAward({ id:'bestworst', icon:'🥉', title:'Best Worst Team', blurb:'Most points scored by a team that missed the playoffs.' },
+    add('shame', buildAward({ id:'bestworst', icon:'🥉', title:'The "Here for the Wrong Reasons" Award', blurb:'Most points scored by a team that somehow missed the playoffs.' },
       teams.filter(t=> playoff.ids.size && !playoff.ids.has(t.rid)), t=> t.pf, t=> `${awardFmt(t.pf)} pts for`,
       t=> `${t.rec} · ${ordinal(pfRank[t.rid])} in scoring${playoff.source === 'standings' ? (lastDone >= playoffStart - 1 ? ' (missed the cut in the final standings)' : ' (projected from current standings)') : ''}`, { emptyText: 'Playoff field not set yet.' }));
     add('shame', buildAward({ id:'benchmill', icon:'💰', title:'Bench Points Millionaire', blurb:'Most points scored on the bench all season.' },
@@ -8738,11 +8779,11 @@ body{padding-left:env(safe-area-inset-left);padding-right:env(safe-area-inset-ri
 
     // Front office
     const moves = t=> t.waivers + t.fas;
-    add('office', buildAward({ id:'shopping', icon:'🛍️', title:'The Shopping Addict', blurb:'Most total moves: trades + waiver claims + free-agent adds.' },
+    add('office', buildAward({ id:'shopping', icon:'🛍️', title:'The Dr. Frankenstein Award', blurb:'Most total moves (trades, waiver claims and free-agent adds) stitching a roster together.' },
       teams, t=> t.trades + moves(t), t=> P(t.trades + moves(t), 'move'), t=> `${P(t.trades,'trade')} · ${P(t.waivers,'waiver claim')} · ${P(t.fas,'free-agent add')}`, { filter: t=> t.trades + moves(t) > 0 }));
     add('office', buildAward({ id:'wolf', icon:'🐺', title:'Wolf of Wall Street', blurb:'Most waiver-wire moves (waiver claims + free-agent adds).' },
       teams, t=> moves(t), t=> P(moves(t), 'pickup'), t=> `${P(t.waivers,'waiver claim')} · ${P(t.fas,'free-agent add')}`, { filter: t=> moves(t) > 0 }));
-    add('office', buildAward({ id:'usedcar', icon:'🚗', title:'Used Car Salesman', blurb:'Most trades made this season.' },
+    add('office', buildAward({ id:'usedcar', icon:'🚗', title:'The Littlefinger Award', blurb:'Most trades made across the league.' },
       teams, t=> t.trades, t=> P(t.trades, 'trade'), null, { filter: t=> t.trades > 0, emptyText: 'No trades this season.' }));
     add('office', buildAward({ id:'dream', icon:'😴', title:'Dream Machine', blurb:'Fewest waiver-wire moves all season. Set it and forget it.' },
       teams, t=> moves(t), t=> P(moves(t), 'pickup'), t=> `${awardFmt(t.pf)} pts for · ${t.rec}`, { desc: false }));
@@ -8793,7 +8834,7 @@ body{padding-left:env(safe-area-inset-left);padding-right:env(safe-area-inset-ri
       lineup, r=> r.changes, r=> P(r.changes, 'lineup swap'), r=> `${awardFmt(r.changes / r.weeks)} changes a week`, { desc: false }));
     add('lineup', buildAward({ id:'benchboom', icon:'💣', title:'Benched the Boom', blurb:'The single biggest game anyone left on their bench.', tone: R },
       lineup.filter(r=> r.boom && r.boom.pts > 0), r=> r.boom.pts, r=> `${awardName(r.boom.pid)} · ${awardFmt(r.boom.pts)} on the bench`, r=> `Week ${r.boom.w}`));
-    add('lineup', buildAward({ id:'ghost', icon:'👻', title:'Started a Ghost', blurb:'Most starts by a QB/RB/WR/TE who never took the field (bye, inactive or injured) and scored 0.', tone: R },
+    add('lineup', buildAward({ id:'ghost', icon:'👻', title:'The "Casper" Award', blurb:'Most starts by a QB/RB/WR/TE who never took the field (bye, inactive or injured) and scored 0.', tone: R },
       lineup, r=> r.ghosts, r=> P(r.ghosts, 'ghost start'), r=> r.ghostEx ? `First one: ${r.ghostEx}` : '', { filter: r=> r.ghosts > 0, emptyText: 'Nobody started a player who sat out. Impressive.' }));
     add('lineup', buildAward({ id:'mnfmiracle', icon:'🌙', title:'Monday Night Miracle', blurb:'Most wins where they were behind going into the week\'s last game slot — and won it there.' },
       teams, t=> t.lastSlot + (t.lastSlotEx ? t.lastSlotEx.deficit / 1000 : 0), t=> P(t.lastSlot, 'last-slot win'),
@@ -8829,7 +8870,7 @@ body{padding-left:env(safe-area-inset-left);padding-right:env(safe-area-inset-ri
     games.forEach(g=>{ if(g.winner == null) return; const ws = g.winner === g.a.roster_id ? g.sa : g.sb; if(ws < weekAvg[g.week]) grind[g.winner] = (grind[g.winner] || 0) + 1; });
     add('patterns', buildAward({ id:'grinder', icon:'⚙️', title:'The Grinder', blurb:'Most wins with a below-average score for that week. Ugly wins still count.' },
       teams, t=> grind[t.rid] || 0, t=> P(grind[t.rid] || 0, 'ugly win'), t=> t.rec, { filter: t=> (grind[t.rid] || 0) > 0 }));
-    add('patterns', buildAward({ id:'collapse', icon:'🧊', title:'Second Half Collapse', blurb:'Biggest drop in win % from the first half of the season to the second.', tone: R },
+    add('patterns', buildAward({ id:'collapse', icon:'🧊', title:'The "Fumbled the Bag" Award', blurb:'Biggest drop in win % from the first half of the season to the second.', tone: R },
       teams, t=> t.turn, t=> `win rate ${awardFmt(t.turn * 100, 0)}%`, t=> t.turnText, { desc: false, filter: t=> t.turn != null && t.turn < 0, emptyText: 'Nobody fell off in the second half.' }));
     add('patterns', buildAward({ id:'kicker', icon:'🦵', title:'The Kicker Whisperer', blurb:'Biggest share of their points from the kicker and defense slots.' },
       pattern.filter(r=> r.kd > 0), r=> r.kdShare, r=> `${awardFmt(r.kdShare * 100)}% from K + DEF`, r=> `${awardFmt(r.kd)} pts from K and DEF`));
@@ -8896,7 +8937,7 @@ body{padding-left:env(safe-area-inset-left);padding-right:env(safe-area-inset-ri
       const now = new Set(((rosterForId(t.rid) || {}).players) || []);
       return { team: t.team, kept: mine.filter(pid=> now.has(pid)).length, of: mine.length };
     }).filter(r=> r.of > 0);
-    add('office', buildAward({ id:'loyalty', icon:'🤝', title:'Loyalty Award', blurb:'Most of their own draft picks still on the roster.' },
+    add('office', buildAward({ id:'loyalty', icon:'🤝', title:'The "Day One" Couple Award', blurb:'Most of their own draft picks still on the roster.' },
       loyal, r=> r.kept + r.kept / (r.of * 1000), r=> `${r.kept} of ${r.of} draftees kept`, null, { emptyText: draftNote || 'No draft board found.' }));
     const sold = {};
     txns.forEach(tx=>{ if(tx.type === 'trade') (tx.dp || []).forEach(d=>{ if(d.from != null && d.from !== d.to) sold[d.from] = (sold[d.from] || 0) + 1; }); });
@@ -8927,13 +8968,13 @@ body{padding-left:env(safe-area-inset-left);padding-right:env(safe-area-inset-ri
       });
       return { team: t.team, homerTeam: top[0], homer: top[1], rookies, age: ageN ? ageSum / ageN : null, tds };
     });
-    add('roster', buildAward({ id:'homer', icon:'🏟️', title:'Homer Award', blurb:'Most players on the roster from a single NFL team.' },
+    add('roster', buildAward({ id:'homer', icon:'🏟️', title:'The "Season Ticket Holder" Award', blurb:'Most players on the roster from a single NFL team.' },
       dna.filter(r=> r.homerTeam), r=> r.homer.length, r=> `${r.homer.length} ${r.homerTeam} player${r.homer.length === 1 ? '' : 's'}`, r=> r.homer.slice(0, 4).map(x=> playerDisplayName(x.p)).join(', ')));
     add('roster', buildAward({ id:'rookies', icon:'🍼', title:'Rookie Fever', blurb:'Most rookies on the roster right now.' },
       dna, r=> r.rookies.length, r=> P(r.rookies.length, 'rookie'), r=> r.rookies.slice(0, 4).map(x=> playerDisplayName(x.p)).join(', '), { filter: r=> r.rookies.length > 0, emptyText: 'No rookies rostered.' }));
-    add('roster', buildAward({ id:'oldest', icon:'👴', title:'Age Before Beauty', blurb:'Oldest average starting lineup across the season.' },
+    add('roster', buildAward({ id:'oldest', icon:'👴', title:'The Golden Bachelor Award', blurb:'Oldest average starting lineup across the season.' },
       dna.filter(r=> r.age != null), r=> r.age, r=> `${awardFmt(r.age)} years old on average`, null));
-    add('roster', buildAward({ id:'daycare', icon:'🧸', title:'Daycare', blurb:'Youngest average starting lineup across the season.' },
+    add('roster', buildAward({ id:'daycare', icon:'🧸', title:'The "ID Check" Award', blurb:'Youngest average starting lineup across the season.' },
       dna.filter(r=> r.age != null), r=> r.age, r=> `${awardFmt(r.age)} years old on average`, null, { desc: false }));
     add('roster', buildAward({ id:'tdvulture', icon:'🦅', title:'Touchdown Vulture', blurb:'Most rushing + receiving touchdowns scored by their starters.' },
       dna, r=> r.tds, r=> P(r.tds, 'touchdown'), null, { filter: r=> haveStats && r.tds > 0, emptyText: statsNote || 'No touchdowns recorded yet.' }));
@@ -9024,7 +9065,7 @@ body{padding-left:env(safe-area-inset-left);padding-right:env(safe-area-inset-ri
     });
     add('players', buildAward({ id:'carried', icon:'🏋️', title:'Carried the Team', blurb:'Highest share of a team\'s starting points from one player.' },
       playerSeason.filter(r=> r.carry), r=> r.carry.share, r=> `${awardName(r.carry.pid)} · ${awardFmt(r.carry.share * 100)}% of the offense`, r=> `${awardFmt(r.carry.pts)} of ${awardFmt(r.total)} starting pts`));
-    add('players', buildAward({ id:'dweller', icon:'🪑', title:'Deep Bench Dweller', blurb:'Kept a player on the roster every single week and never started him once.', tone: R },
+    add('players', buildAward({ id:'dweller', icon:'🪑', title:'The Mascot Award', blurb:'Kept a player on the roster every single week and never started him once.', tone: R },
       playerSeason, r=> r.dwellers.length, r=> P(r.dwellers.length, 'permanent benchwarmer'), r=> r.dwellers.slice(0, 3).map(awardName).join(', '),
       { filter: r=> r.dwellers.length > 0, emptyText: 'Everyone gave their bench a shot.' }));
     {
@@ -9152,7 +9193,7 @@ body{padding-left:env(safe-area-inset-left);padding-right:env(safe-area-inset-ri
       skillPicks.filter(p=> p.draftRank <= earlyCut), p=> p.finishRank - p.draftRank, p=> `${p.name} (${p.pos})`,
       p=> `Pick ${p.pickNo} (Rd ${p.round}) → finished ${ordinal(p.finishRank)} · ${awardFmt(p.pts, 0)} pts${p.missed ? ` · missed ${P(p.missed,'game')}` : ''}`,
       { filter: p=> haveStats && p.finishRank - p.draftRank > 0, emptyText: draftNote || 'Every early pick delivered.' }));
-    add('draft', buildAward({ id:'draftdisaster', icon:'🌋', title:'Draft Day Disaster', blurb:'Fewest combined points from their first three picks — the draft started badly and went downhill.' },
+    add('draft', buildAward({ id:'draftdisaster', icon:'🌋', title:'The Scott\'s Tots Award', blurb:'Fewest combined points from their first three picks — the draft started badly and went downhill.' },
       draftTeams.filter(d=> d.first3.length === 3), d=> d.first3Pts, d=> `${awardFmt(d.first3Pts, 0)} pts from top 3 picks`,
       d=> d.first3.map(p=> `${p.name} (${awardFmt(p.pts, 0)})`).join(', ') + (d.first3Missed ? ` · ${P(d.first3Missed,'game')} missed` : ''),
       { desc: false, filter: ()=> haveStats, emptyText: draftNote || 'No draft data.' }));
@@ -9183,7 +9224,7 @@ body{padding-left:env(safe-area-inset-left);padding-right:env(safe-area-inset-ri
     add('arc', buildAward({ id:'sleeperagent', icon:'🕶️', title:'Sleeper Agent', blurb:'Scored the most above their regular-season average once the playoffs started.' },
       arc.filter(r=> r.poDiff != null), r=> r.poDiff, r=> `+${awardFmt(r.poDiff)} pts/week in the playoffs`, r=> `${awardFmt(r.poAvg)} in ${P(r.poN, 'playoff week')} vs ${awardFmt(r.avg)} before`,
       { filter: r=> r.poDiff > 0, emptyText: 'No playoff weeks played yet.' }));
-    add('arc', buildAward({ id:'choke', icon:'😶‍🌫️', title:'Choke Artist', blurb:'Biggest drop from their regular-season average once the playoffs started.' },
+    add('arc', buildAward({ id:'choke', icon:'😶‍🌫️', title:'The Red Wedding Award', blurb:'Biggest drop from their regular-season average once the playoffs started.' },
       arc.filter(r=> r.poDiff != null), r=> r.poDiff, r=> `${awardFmt(r.poDiff)} pts/week in the playoffs`, r=> `${awardFmt(r.poAvg)} in ${P(r.poN, 'playoff week')} vs ${awardFmt(r.avg)} before`,
       { desc: false, filter: r=> r.poDiff < 0, emptyText: 'No playoff weeks played yet.' }));
     add('arc', buildAward({ id:'faststart', icon:'🏁', title:'Fast Starter', blurb:'Best record over the first four weeks (points as the tiebreak).' },
@@ -9237,7 +9278,7 @@ body{padding-left:env(safe-area-inset-left);padding-right:env(safe-area-inset-ri
       teams.filter(t=> W(t).low), t=> W(t).low.s, t=> `${awardFmt(W(t).low.s)} pts`, t=> `Week ${W(t).low.w}`, { desc: false }));
     add('weekly', buildAward({ id:'robbery', icon:'🦹', title:'Daylight Robbery', blurb:'The lowest score that still won a game.' },
       robbery ? [robbery] : [], r=> r.s, r=> `won with ${awardFmt(r.s)}`, r=> `${awardFmt(r.s)}–${awardFmt(r.os)} over ${r.opp}, Week ${r.w}`));
-    add('weekly', buildAward({ id:'easystreet', icon:'🛣️', title:'Easy Street', blurb:'Fewest points scored against them all season.' },
+    add('weekly', buildAward({ id:'easystreet', icon:'🛣️', title:'The Mickey Mouse Schedule Award', blurb:'Fewest points scored against them all season.' },
       teams, t=> t.pa, t=> `${awardFmt(t.pa)} pts against`, t=> `${awardFmt(t.pa / Math.max(t.regGames, 1))} per game`, { desc: false }));
     add('weekly', buildAward({ id:'allplay', icon:'🧮', title:'All-Play Champion', blurb:'Best record if every team played every other team every week.' },
       teams.filter(t=> t.apG), t=> t.apW / t.apG, t=> `${awardFmt(t.apW, 0)}-${awardFmt(t.apG - t.apW, 0)} all-play`, t=> `${awardFmt(t.apW / t.apG * 100, 0)}% vs the whole league`));
@@ -9313,7 +9354,7 @@ body{padding-left:env(safe-area-inset-left);padding-right:env(safe-area-inset-ri
         regWeeks.forEach(w=>{ const v = (playerWeeks[w] && playerWeeks[w].pts[d.pid]) || 0; if(v > best){ best = v; bw = w; } });
         if(bw != null && bw > d.week && bw - d.week <= 3 && T[d.rid]) fw.push({ team: T[d.rid].team, pid: d.pid, best, bw, dw: d.week });
       });
-      add('office', buildAward({ id:'fairweather', icon:'🌦️', title:'Fair-Weather Fan', blurb:'Dropped a player within three weeks of his best game of the season.' },
+      add('office', buildAward({ id:'fairweather', icon:'🌦️', title:'The Casa Amor Award', blurb:'Dropped a player within three weeks of his best game of the season.' },
         fw, r=> r.best, r=> `${awardName(r.pid)} · ${awardFmt(r.best)} pts`, r=> `Dropped Week ${r.dw}, exploded Week ${r.bw}`, { emptyText: 'No regrettable drops yet.' }));
       const best = tradeSides.filter(s=> s.net > 0);
       add('office', buildAward({ id:'tradewinner', icon:'🏆', title:'Trade Winner', blurb:'The trade that paid off the most (starting-lineup points gained since).' },
@@ -9402,7 +9443,7 @@ body{padding-left:env(safe-area-inset-left);padding-right:env(safe-area-inset-ri
     add('whatif', buildAward({ id:'medianvictim', icon:'🥀', title:'Median Victim', blurb:`Dropped the most places once the median games are counted.` },
       medRows, r=> -r.move, r=> `${would}dropped ${P(-r.move, 'spot')}`, r=> `${ordinal(r.h2h)} on head-to-head alone → ${ordinal(r.comb)} with the median`,
       { filter: r=> r.move < 0, emptyText: 'The median didn\'t change anyone\'s place.' }));
-    add('whatif', buildAward({ id:'splitpersonality', icon:'☯️', title:'Split Personality', blurb:'Most weeks where the matchup and the median went opposite ways (won below the median, or lost above it).' },
+    add('whatif', buildAward({ id:'splitpersonality', icon:'☯️', title:'The "Schrödinger\'s Roster" Award', blurb:'Most weeks where the matchup and the median went opposite ways (won below the median, or lost above it).' },
       medRows, r=> r.split, r=> P(r.split, 'split week'), null, { filter: r=> r.split > 0 }));
 
     // ---- Perfect world: everyone starts their best possible lineup every week ----
@@ -9441,12 +9482,12 @@ body{padding-left:env(safe-area-inset-left);padding-right:env(safe-area-inset-ri
       WR.guillotine = { out: out.map(o=> ({ name: T[o.rid].team, w: o.w, s: o.s })), survivors: survivors.map(rid=> T[rid].team) };
       const lastOut = out.slice(-2).reverse();
       const rows = survivors.map(rid=> ({ team: T[rid].team, rid, survivor: true }));
-      const surv = buildAward({ id:'guillotine', icon:'🪓', title:'Guillotine Survivor', blurb:'Last team standing if the lowest score were eliminated every week.' },
+      const surv = buildAward({ id:'guillotine', icon:'🪓', title:'The Sole Survivor Award', blurb:'Last team standing if the lowest score were eliminated every week.' },
         rows, ()=> 1, ()=> survivors.length === 1 ? 'last team standing' : `still alive after ${regWeeks.length} weeks`,
         ()=> survivors.length > 1 ? `${survivors.length} teams would still be alive` : (out.length ? `Outlasted ${out.length} teams` : ''));
       if(!surv.empty) surv.runners = lastOut.map(o=> ({ team: T[o.rid].team, stat: `cut Week ${o.w} (${awardFmt(o.s)})` }));
       add('whatif', surv);
-      add('whatif', buildAward({ id:'firstguillotine', icon:'⚰️', title:'First to the Guillotine', blurb:'The first team eliminated in a guillotine league: the lowest score of Week 1.' },
+      add('whatif', buildAward({ id:'firstguillotine', icon:'⚰️', title:'The First Boot', blurb:'The first team eliminated in a guillotine league: the lowest score of Week 1.' },
         out.slice(0, 1).map(o=> ({ team: T[o.rid].team, s: o.s, w: o.w })), r=> 1, r=> `cut in Week ${r.w}`, r=> `${awardFmt(r.s)} pts`));
     }
 
@@ -9505,6 +9546,337 @@ body{padding-left:env(safe-area-inset-left);padding-right:env(safe-area-inset-ri
       add('league', buildAward({ id:'passport', icon:'🌍', title:'Passport Stamps', blurb:'Most starters who played in international games (London, Munich, Mexico City and the rest).' },
         intl, r=> r.n + r.pts / 1e4, r=> `${P(r.n, 'international start')}`, r=> `${awardFmt(r.pts)} pts · ${[...r.cities].join(', ')}`,
         { filter: r=> r.n > 0, emptyText: anyIntl ? 'Nobody started a player in an international game.' : 'No international games found in ESPN\'s schedule data.' }));
+    }
+
+    // ================= Round 14: luck, coaching, projections, game conditions, MVPs =================
+    {
+      const abbrOf = pid=>{ const p = state.players[pid]; return p ? normAbbr(p.position === 'DEF' ? pid : p.team) : null; };
+      const By = {}; teams.forEach(t=> By[t.rid] = t);
+      const rankBy = (arr, fn, desc)=>{ const out = {}; arr.slice().sort((a, b)=> desc ? fn(b) - fn(a) : fn(a) - fn(b)).forEach((t, i)=> out[t.rid] = i + 1); return out; };
+
+      // ---- Game conditions: indoor, rain, holidays, and which NFL teams met (all weeks incl. playoffs) ----
+      const etParts = ms=>{ const d = new Date(ms); const f = new Intl.DateTimeFormat('en-US', { timeZone: 'America/New_York', month: 'numeric', day: 'numeric', weekday: 'short' }).formatToParts(d); const g = k=> (f.find(x=> x.type === k) || {}).value; return { m: +g('month'), d: +g('day'), wd: g('weekday') }; };
+      const holidayOf = ms=>{
+        if(isNaN(ms)) return null; const { m, d, wd } = etParts(ms);
+        if(m === 11 && wd === 'Thu' && d >= 22 && d <= 28) return 'Thanksgiving';
+        if(m === 11 && wd === 'Fri' && d >= 23 && d <= 29) return 'Black Friday';
+        if(m === 12 && d === 24) return 'Christmas Eve';
+        if(m === 12 && d === 25) return 'Christmas';
+        if(m === 12 && d === 31) return 'New Year\'s Eve';
+        if(m === 1 && d === 1) return 'New Year\'s Day';
+        return null;
+      };
+      const extraSb = await Promise.all(allWeeks.filter(w=> w >= playoffStart).map(w=> fetchScoreboardForWeek(w).then(sb=> ({ w, sb })).catch(()=> ({ w, sb: null }))));
+      const gameInfo = {}; // w -> abbr -> { key, opp, indoor, rain, holiday }
+      let anyIndoorFlag = false, anyWeather = false, anyHoliday = false;
+      scoreboards.concat(extraSb).forEach(({ w, sb })=>{
+        if(!sb || !sb.events) return;
+        const m = {};
+        sb.events.forEach(ev=>{
+          const comp = ev.competitions && ev.competitions[0]; if(!comp) return;
+          const abs = (comp.competitors || []).map(c=> normAbbr(c.team && c.team.abbreviation)).filter(Boolean);
+          if(abs.length !== 2) return;
+          const venue = comp.venue || {};
+          if(typeof venue.indoor === 'boolean') anyIndoorFlag = true;
+          const wx = ev.weather || comp.weather || null;
+          const wxText = wx ? String(wx.displayValue || wx.conditionDescription || '') : '';
+          if(wxText) anyWeather = true;
+          const info = { key: abs.slice().sort().join('-'), indoor: venue.indoor === true, rain: !venue.indoor && /rain|shower|drizzle|storm|thunder/i.test(wxText), holiday: holidayOf(Date.parse(ev.date)) };
+          if(info.holiday) anyHoliday = true;
+          m[abs[0]] = { ...info, opp: abs[1] }; m[abs[1]] = { ...info, opp: abs[0] };
+        });
+        gameInfo[w] = m;
+      });
+      const cond = teams.map(t=> ({ rid: t.rid, team: t.team, indoor: 0, rain: 0, rainPts: 0, holiday: 0, holidays: new Set(), holidayPts: 0, civil: 0, civilEx: null, starts: 0 }));
+      const CB = {}; cond.forEach(c=> CB[c.rid] = c);
+      allWeeks.forEach(w=>{
+        const gi = gameInfo[w]; if(!gi) return;
+        (hist.weekly[w] || []).forEach(m=>{
+          const c = CB[m.roster_id]; if(!c) return;
+          const sides = {}; // game key -> abbr -> [pid]
+          realStarters(m).forEach(pid=>{
+            const ab = abbrOf(pid), g = ab && gi[ab]; if(!g) return;
+            const pts = (m.players_points && m.players_points[pid]) || 0;
+            c.starts++;
+            if(g.indoor) c.indoor++;
+            if(g.rain){ c.rain++; c.rainPts += pts; }
+            if(g.holiday){ c.holiday++; c.holidays.add(g.holiday); c.holidayPts += pts; }
+            ((sides[g.key] = sides[g.key] || {})[ab] = sides[g.key][ab] || []).push(pid);
+          });
+          Object.values(sides).forEach(s=>{
+            const ks = Object.keys(s); if(ks.length !== 2) return;
+            const pairs = s[ks[0]].length * s[ks[1]].length;
+            c.civil += pairs;
+            if(!c.civilEx || pairs > c.civilEx.pairs) c.civilEx = { pairs, w, a: awardName(s[ks[0]][0]), b: awardName(s[ks[1]][0]) };
+          });
+        });
+      });
+      add('league', buildAward({ id:'holiday', icon:'🦃', title:'Holiday Spirit', blurb:'Most starters who played on Thanksgiving, Black Friday, Christmas or New Year\'s.' },
+        cond, c=> c.holiday + c.holidayPts / 1e4, c=> P(c.holiday, 'holiday start'), c=> `${awardFmt(c.holidayPts)} pts · ${[...c.holidays].join(', ')}`,
+        { filter: c=> c.holiday > 0, emptyText: anyHoliday ? 'Nobody started a player in a holiday game.' : 'No holiday games in the weeks played so far.' }));
+      add('league', buildAward({ id:'rainman', icon:'☔', title:'Singin\' in the Rain', blurb:'Most starters who played in the rain.' },
+        cond, c=> c.rain + c.rainPts / 1e4, c=> P(c.rain, 'rainy start'), c=> `${awardFmt(c.rainPts)} pts scored in the wet`,
+        { filter: c=> c.rain > 0, emptyText: anyWeather ? 'No starters played in the rain.' : 'ESPN didn\'t report game-day weather for these weeks.' }));
+      add('league', buildAward({ id:'domesweet', icon:'🏟️', title:'Dome Sweet Dome', blurb:'Most starters who played indoors, under a roof.' },
+        cond, c=> c.indoor + (c.starts ? c.indoor / c.starts : 0) / 100, c=> P(c.indoor, 'indoor start'), c=> c.starts ? `${Math.round(c.indoor / c.starts * 100)}% of all their starts` : '',
+        { filter: c=> c.indoor > 0, emptyText: anyIndoorFlag ? 'No indoor starts found.' : 'ESPN didn\'t report which stadiums were indoors.' }));
+      add('league', buildAward({ id:'civilwar', icon:'⚔️', title:'Civil War', blurb:'Most times two of their own starters were playing against each other in the same NFL game.' },
+        cond, c=> c.civil, c=> P(c.civil, 'head-to-head pair'), c=> c.civilEx ? `e.g. Week ${c.civilEx.w}: ${c.civilEx.a} vs ${c.civilEx.b}` : '',
+        { filter: c=> c.civil > 0, emptyText: Object.keys(gameInfo).length ? 'No team ever had starters on opposite sides of a game.' : 'NFL schedule data was unavailable.' }));
+
+      // ---- Luck vs. efficiency ----
+      const effTeams = teams.filter(t=> t.eff != null);
+      if(effTeams.length > 2){
+        const z = (arr, fn)=>{ const v = arr.map(fn), mu = v.reduce((s, x)=> s + x, 0) / v.length, sd = Math.sqrt(v.reduce((s, x)=> s + (x - mu) ** 2, 0) / v.length) || 1; const out = {}; arr.forEach((t, i)=> out[t.rid] = (v[i] - mu) / sd); return out; };
+        const zl = z(effTeams, t=> t.luck), ze = z(effTeams, t=> t.eff);
+        add('patterns', buildAward({ id:'luckeff', icon:'🎲', title:'Luck vs. Efficiency', blurb:'Biggest gap between luck and lineup skill: the most wins handed to them compared with how well they actually set their lineup.' },
+          effTeams, t=> zl[t.rid] - ze[t.rid], t=> `${t.luck >= 0 ? '+' : ''}${t.luck.toFixed(1)} lucky wins · ${Math.round(t.eff * 100)}% efficiency`, t=> `${t.rec} · luck ${ordinal(rankBy(effTeams, x=> x.luck, true)[t.rid])}, efficiency ${ordinal(rankBy(effTeams, x=> x.eff, true)[t.rid])}`, { filter: t=> t.luck > 0, emptyText: 'Nobody won more than their scoring deserved.' }));
+      }
+
+      // ---- Best Coach / The Bad Bartender: results vs. the talent on the roster ----
+      const talent = {}; teams.forEach(t=> talent[t.rid] = regWeeks.reduce((s, w)=> s + ((optByWeek[w] || {})[t.rid] || 0), 0));
+      const talentRank = rankBy(teams, t=> talent[t.rid], true);
+      const coachRows = teams.filter(t=> talent[t.rid] > 0);
+      if(coachRows.length > 2){
+        add('glory', buildAward({ id:'bestcoach', icon:'📋', title:'Best Coach', blurb:'Got the most out of their roster: finished highest in the standings compared with how much talent they had (best possible lineup points).' },
+          coachRows, t=> (talentRank[t.rid] - standRank[t.rid]) + (t.eff || 0) / 10, t=> `Finished ${ordinal(standRank[t.rid])} with the ${ordinal(talentRank[t.rid])}-best roster`, t=> `${t.rec} · ${t.eff != null ? Math.round(t.eff * 100) + '% lineup efficiency' : ''}`,
+          { filter: t=> talentRank[t.rid] - standRank[t.rid] > 0 }));
+        add('shame', buildAward({ id:'bartender', icon:'🍸', title:'The Bad Bartender', blurb:'Had the best ingredients and still poured the worst drinks: the biggest drop from roster talent to finish.' },
+          coachRows, t=> (standRank[t.rid] - talentRank[t.rid]) - talentRank[t.rid] / 100, t=> `${ordinal(talentRank[t.rid])}-best roster, finished ${ordinal(standRank[t.rid])}`, t=> `${t.rec} · ${awardFmt(talent[t.rid] - t.pf)} pts left on the table`,
+          { filter: t=> standRank[t.rid] - talentRank[t.rid] > 0 && talentRank[t.rid] <= Math.ceil(coachRows.length / 2) }));
+      }
+
+      // ---- Golden Yo-Yo: won one, lost one ----
+      add('arc', buildAward({ id:'yoyo', icon:'🪀', title:'Golden Yo-Yo', blurb:'Won one, lost one, won one… the most flips between a win and a loss from one week to the next.' },
+        teams, t=>{ let f = 0; for(let i = 1; i < t.results.length; i++) if(t.results[i].r !== t.results[i - 1].r) f++; t.flips = f; return f; },
+        t=> `${t.flips} flips in ${Math.max(0, t.results.length - 1)} weeks`, t=> t.results.map(x=> x.r).join(' '), { filter: t=> t.results.length > 2 }));
+
+      // ---- Out of Luck: lost when it counted ----
+      const cut = settings.playoff_teams || 6;
+      const big = teams.map(t=> ({ rid: t.rid, team: t.team, losses: 0, games: 0, weeks: [] }));
+      const BB = {}; big.forEach(b=> BB[b.rid] = b);
+      const recBefore = {}; teams.forEach(t=> recBefore[t.rid] = 0);
+      const lateWeeks = regWeeks.slice(-3);
+      regWeeks.forEach(w=>{
+        if(lateWeeks.includes(w)){
+          const order = teams.slice().sort((a, b)=> (recBefore[b.rid] - recBefore[a.rid]) || (b.pf - a.pf));
+          const pos = {}; order.forEach((t, i)=> pos[t.rid] = i + 1);
+          games.filter(g=> g.week === w && g.winner != null).forEach(g=>{
+            [g.a.roster_id, g.b.roster_id].forEach(rid=>{
+              const b = BB[rid]; if(!b || Math.abs(pos[rid] - cut) > 2) return; // on the playoff bubble
+              b.games++; if(g.loser === rid){ b.losses++; b.weeks.push(`Wk ${w}`); }
+            });
+          });
+        }
+        games.filter(g=> g.week === w).forEach(g=>{ [[g.a.roster_id, g.sa, g.sb], [g.b.roster_id, g.sb, g.sa]].forEach(([rid, me, them])=>{ if(recBefore[rid] != null) recBefore[rid] += me > them ? 1 : me === them ? .5 : 0; }); });
+      });
+      allWeeks.filter(w=> w >= playoffStart).forEach(w=>{
+        const byM = {};
+        (hist.weekly[w] || []).forEach(m=>{ if(m.matchup_id != null) (byM[m.matchup_id] = byM[m.matchup_id] || []).push(m); });
+        Object.values(byM).forEach(pair=>{
+          if(pair.length !== 2 || !pair.every(m=> playoff.ids.has(m.roster_id))) return;
+          const [a, b] = pair, sa = weekStartersTotal(a), sb = weekStartersTotal(b);
+          if(!sa && !sb) return;
+          [[a, sa, sb], [b, sb, sa]].forEach(([m, me, them])=>{ const r = BB[m.roster_id]; if(!r) return; r.games++; if(me < them){ r.losses++; r.weeks.push(`Playoffs wk ${w}`); } });
+        });
+      });
+      add('shame', buildAward({ id:'outofluck', icon:'🎰', title:'Out of Luck', blurb:'Lost when it counted most: losses in playoff games and in the last three regular-season weeks while on the playoff bubble.' },
+        big, b=> b.losses + (b.games ? b.losses / b.games : 0) / 10, b=> `${b.losses} of ${b.games} big games lost`, b=> b.weeks.join(', '),
+        { filter: b=> b.losses > 0, emptyText: 'Nobody lost a big game yet.' }));
+
+      // ---- Happy Little Accident (Bob Ross Award): limped into the playoffs ----
+      const last4 = regWeeks.slice(-4);
+      const limp = teams.filter(t=> playoff.ids.has(t.rid)).map(t=>{ const r = t.results.filter(x=> last4.includes(x.w)); const w = r.filter(x=> x.r === 'W').length; return { rid: t.rid, team: t.team, lw: w, ll: r.filter(x=> x.r === 'L').length, pf: t.pf, rec: t.rec }; });
+      add('arc', buildAward({ id:'happyaccident', icon:'🎨', title:'Happy Little Accident', blurb:'The Bob Ross Award: limped into the playoffs anyway. Worst finish down the stretch among playoff teams.' },
+        limp, r=> r.lw * 1000 + pfRank[r.rid], r=> `Went ${r.lw}-${r.ll} down the stretch`, r=> `${r.rec} · ${ordinal(pfRank[r.rid])} in points · still made it`,
+        { desc: false, emptyText: 'No playoff field yet.' }));
+
+      // ---- Projections vs. actual ----
+      const proj = await loadSeasonStarterProjections(regWeeks, hist).catch(()=> ({}));
+      const pv = teams.map(t=> ({ rid: t.rid, team: t.team, proj: 0, act: 0, beat: 0, wk: 0 }));
+      const PV = {}; pv.forEach(r=> PV[r.rid] = r);
+      let flop = null; const flopBy = {};
+      regWeeks.forEach(w=>{
+        const pw = proj[w]; if(!pw || !Object.keys(pw).length) return;
+        (hist.weekly[w] || []).forEach(m=>{
+          const r = PV[m.roster_id]; if(!r) return;
+          let p = 0, a = 0, n = 0;
+          realStarters(m).forEach(pid=>{
+            if(pw[pid] == null) return;
+            const act = (m.players_points && m.players_points[pid]) || 0;
+            p += pw[pid]; a += act; n++;
+            const miss = pw[pid] - act;
+            if(pw[pid] >= 8 && (!flopBy[m.roster_id] || miss > flopBy[m.roster_id].miss)) flopBy[m.roster_id] = { miss, pid, w, proj: pw[pid], act };
+          });
+          if(!n) return;
+          r.proj += p; r.act += a; r.wk++; if(a > p) r.beat++;
+        });
+      });
+      const pvRows = pv.filter(r=> r.wk > 0);
+      const anyProj = pvRows.length > 0;
+      add('lineup', buildAward({ id:'projcrusher', icon:'📈', title:'Projection Crusher', blurb:'Beat their starters\' projections by the most over the season.' },
+        pvRows, r=> r.act - r.proj, r=> `${r.act - r.proj >= 0 ? '+' : ''}${awardFmt(r.act - r.proj)} pts vs projected`, r=> `Beat the projection in ${r.beat} of ${r.wk} weeks`,
+        { filter: r=> r.act > r.proj, emptyText: anyProj ? 'Nobody beat their projections.' : 'Sleeper projections were unavailable.' }));
+      add('lineup', buildAward({ id:'overhyped', icon:'📉', title:'All Hype', blurb:'Fell short of their starters\' projections by the most over the season.' },
+        pvRows, r=> r.proj - r.act, r=> `${awardFmt(r.proj - r.act)} pts below projected`, r=> `Missed the projection in ${r.wk - r.beat} of ${r.wk} weeks`,
+        { filter: r=> r.proj > r.act, emptyText: anyProj ? 'Everybody beat their projections.' : 'Sleeper projections were unavailable.' }));
+      const flops = Object.keys(flopBy).map(rid=> ({ rid, team: (By[rid] || {}).team, ...flopBy[rid] })).filter(r=> r.team);
+      add('players', buildAward({ id:'flop', icon:'🐟', title:'Biggest Flop', blurb:'The single starter who fell furthest below his projection in one week.' },
+        flops, r=> r.miss, r=> `${awardName(r.pid)}: ${awardFmt(r.act)} pts (proj ${awardFmt(r.proj)})`, r=> `Week ${r.w} · ${awardFmt(r.miss)} short`,
+        { filter: r=> r.miss > 0, emptyText: anyProj ? 'No big flops.' : 'Sleeper projections were unavailable.' }));
+
+      // ================= Round 15: playoff drama, coaching, trade and draft-capital awards =================
+      // The Ted Lasso Award: a bottom-half roster that finished well above its talent
+      if(coachRows.length > 2){
+        const halfT = Math.ceil(coachRows.length / 2);
+        add('glory', buildAward({ id:'tedlasso', icon:'🧔', title:'The Ted Lasso Award', blurb:'Took a bottom-half roster and made it a winner: the biggest climb from roster talent to finish among teams with less talent than most (the opposite of The Bad Bartender).' },
+          coachRows.filter(t=> talentRank[t.rid] > halfT), t=> (talentRank[t.rid] - standRank[t.rid]) + (t.eff || 0) / 10, t=> `${ordinal(talentRank[t.rid])}-best roster, finished ${ordinal(standRank[t.rid])}`, t=> t.rec,
+          { filter: t=> talentRank[t.rid] - standRank[t.rid] > 0, emptyText: 'No bottom-half roster finished above its talent.' }));
+      }
+
+      // The Buzzer Beater: biggest deficit overcome in the week's final game slot
+      add('glory', buildAward({ id:'buzzer', icon:'⏱️', title:'The Buzzer Beater Award', blurb:'Looked dead in the water and pulled off a miracle win with the last players of the week: the biggest deficit overcome in the final game slot.' },
+        teams, t=> t.lastSlotEx ? t.lastSlotEx.deficit : null, t=> `Down ${awardFmt(t.lastSlotEx.deficit)}, won by ${awardFmt(t.lastSlotEx.margin)}`, t=> `Week ${t.lastSlotEx.week} · came back in the ${t.lastSlotEx.when} game(s)`,
+        { filter: t=> !!t.lastSlotEx, emptyText: Object.keys(kickByWeek).length ? 'No last-slot comebacks this season.' : 'NFL kickoff times were unavailable.' }));
+
+      // ---- Playoffs: byes, Cinderella runs, the consolation bracket ----
+      const bracket = (playoff.bracket || []).filter(m=> m && typeof m.r === 'number' && (!m.p || m.p === 1));
+      const poWeeks = allWeeks.filter(w=> w >= playoffStart);
+      const roundWeek = r=> playoffStart + r - 1;
+      const seedOf = {}; teams.filter(t=> playoff.ids.has(t.rid)).sort((a, b)=> standRank[a.rid] - standRank[b.rid]).forEach((t, i)=> seedOf[t.rid] = i + 1);
+      const playedR1 = new Set(bracket.filter(m=> m.r === 1).flatMap(m=> [m.t1, m.t2]).filter(x=> typeof x === 'number'));
+      const byeTeams = bracket.length ? teams.filter(t=> playoff.ids.has(t.rid) && !playedR1.has(t.rid)) : [];
+      const peak = byeTeams.map(t=>{
+        const wk = roundWeek(1), sc = (scoreByWeek[wk] || {})[t.rid];
+        const lostR2 = bracket.some(m=> m.r === 2 && m.l === t.rid);
+        const rank = sc == null ? null : Object.values(scoreByWeek[wk] || {}).filter(v=> v > sc).length + 1;
+        return { rid: t.rid, team: t.team, sc, lostR2, rank, wk };
+      });
+      add('drama', buildAward({ id:'peaked', icon:'⏳', title:'The "Peaked Too Early" Award', blurb:'Bye-Week Blues: put up a huge score during their playoff bye week, then lost the very next round.' },
+        peak, r=> r.sc, r=> `${awardFmt(r.sc)} pts on the bye, then out`, r=> `${ordinal(r.rank)}-highest score in Week ${r.wk} · lost in round 2`,
+        { filter: r=> r.sc != null && r.lostR2, emptyText: !bracket.length ? 'The playoff bracket isn\'t set yet.' : byeTeams.length ? 'No bye team has lost in round 2 (yet).' : 'Nobody had a first-round bye.' }));
+      const cindy = teams.filter(t=> playoff.ids.has(t.rid)).map(t=> ({ rid: t.rid, team: t.team, seed: seedOf[t.rid], wins: bracket.filter(m=> m.w === t.rid).length }));
+      add('drama', buildAward({ id:'darkhorse', icon:'🐎', title:'The "Dark Horse" Award', blurb:'Cinderella: the lowest-seeded playoff team to win at least one playoff game.' },
+        cindy, r=> r.seed * 10 + r.wins, r=> `${ordinal(r.seed)} seed · ${P(r.wins, 'playoff win')}`, r=> `${ordinal(pfRank[r.rid])} in regular-season points`,
+        { filter: r=> r.wins > 0 && r.seed != null, emptyText: bracket.length ? 'No playoff games have been won yet.' : 'The playoff bracket isn\'t set yet.' }));
+      const consol = teams.filter(t=> !playoff.ids.has(t.rid)).map(t=>{
+        const s = poWeeks.map(w=> (scoreByWeek[w] || {})[t.rid]).filter(v=> v != null && v > 0);
+        return { rid: t.rid, team: t.team, n: s.length, avgC: s.length ? s.reduce((a, b)=> a + b, 0) / s.length : null, avgR: t.avg };
+      });
+      add('drama', buildAward({ id:'consolation', icon:'🚽', title:'The "Consolation Bracket Merchant" Award', blurb:'Scored more per week in the consolation / toilet bowl bracket than they ever did in the regular season.' },
+        consol, r=> r.avgC == null ? null : r.avgC - r.avgR, r=> `+${awardFmt(r.avgC - r.avgR)} pts per week after elimination`, r=> `${awardFmt(r.avgC)} a week in ${P(r.n, 'consolation week')} vs ${awardFmt(r.avgR)} in the regular season`,
+        { filter: r=> r.avgC != null && r.avgC > r.avgR, emptyText: poWeeks.length ? 'Nobody got hot in the consolation bracket.' : 'The consolation bracket hasn\'t started yet.' }));
+
+      // The Heartbreak Double: lost the game AND missed the median by under 2 in the same week
+      const hd = {}; teams.forEach(t=> hd[t.rid] = { rid: t.rid, team: t.team, n: 0, weeks: [] });
+      regWeeks.forEach(w=>{
+        const vals = Object.values(scoreByWeek[w] || {}).sort((a, b)=> a - b); if(!vals.length) return;
+        const med = vals.length % 2 ? vals[(vals.length - 1) / 2] : (vals[vals.length / 2 - 1] + vals[vals.length / 2]) / 2;
+        games.filter(g=> g.week === w && g.loser != null).forEach(g=>{
+          const s = scoreByWeek[w][g.loser];
+          if(s < med && med - s < 2 && hd[g.loser]){ hd[g.loser].n++; hd[g.loser].weeks.push(`Wk ${w} (${awardFmt(med - s)} short)`); }
+        });
+      });
+      add('drama', buildAward({ id:'heartbreakdouble', icon:'💘', title:'The "Heartbreak Double" Award', blurb:'Lost their matchup AND missed the league median by under 2 points in the same week. Twice the pain.' },
+        Object.values(hd), r=> r.n, r=> P(r.n, 'double heartbreak'), r=> r.weeks.join(', '), { filter: r=> r.n > 0, emptyText: 'Nobody suffered a heartbreak double.' }));
+
+      // The Glass Ceiling: top-half weeks that still came in under 130
+      const gc = {}; teams.forEach(t=> gc[t.rid] = { rid: t.rid, team: t.team, n: 0 });
+      regWeeks.forEach(w=>{
+        const sc = scoreByWeek[w] || {}, ids = Object.keys(sc).sort((a, b)=> sc[b] - sc[a]), half = Math.ceil(ids.length / 2);
+        ids.forEach((rid, i)=>{ if(i < half && sc[rid] < 130 && gc[rid]) gc[rid].n++; });
+      });
+      add('lineup', buildAward({ id:'glassceiling', icon:'🧱', title:'The "Glass Ceiling" Award', blurb:'Most weeks in the top half of the league that still came in under 130 points. Good enough, never great.' },
+        Object.values(gc), r=> r.n + (T[r.rid] ? T[r.rid].pf / 1e6 : 0), r=> P(r.n, 'top-half week') + ' under 130', null, { filter: r=> r.n > 0, emptyText: 'Every top-half score cleared 130.' }));
+
+      // All-Boom, No-Floor: the wildest RB/WR starters
+      const boom = teams.map(t=>{
+        const v = [];
+        regWeeks.forEach(w=>{ const m = (hist.weekly[w] || []).find(x=> x.roster_id === t.rid); if(!m) return; realStarters(m).forEach(pid=>{ const p = state.players[pid]; if(p && (p.position === 'RB' || p.position === 'WR')) v.push((m.players_points && m.players_points[pid]) || 0); }); });
+        const s = v.slice().sort((a, b)=> a - b), med = s.length ? (s.length % 2 ? s[(s.length - 1) / 2] : (s[s.length / 2 - 1] + s[s.length / 2]) / 2) : 0;
+        const mu = v.length ? v.reduce((a, b)=> a + b, 0) / v.length : 0, sd = v.length ? Math.sqrt(v.reduce((a, b)=> a + (b - mu) ** 2, 0) / v.length) : 0;
+        return { rid: t.rid, team: t.team, n: v.length, med, sd, ratio: med > 0 ? sd / med : null };
+      });
+      add('lineup', buildAward({ id:'allboom', icon:'🪙', title:'The "All-Boom, No-Floor" Award', blurb:'The wildest running backs and receivers: highest swing in their weekly scores relative to the median.' },
+        boom, r=> r.ratio, r=> `${awardFmt(r.ratio, 2)}× swing vs median`, r=> `${P(r.n, 'RB/WR start')} · median ${awardFmt(r.med)} pts, std dev ${awardFmt(r.sd)}`,
+        { filter: r=> r.ratio != null && r.n >= 10 }));
+
+      // ---- Front office ----
+      // Vultures Only: picked up players another manager had dropped in the last 72 hours
+      const dropsAt = [];
+      txns.forEach(tx=>{ if(tx.type !== 'trade' && tx.ts) Object.keys(tx.drops || {}).forEach(pid=> dropsAt.push({ pid, rid: tx.drops[pid], ts: tx.ts })); });
+      const vult = {}; teams.forEach(t=> vult[t.rid] = { rid: t.rid, team: t.team, n: 0, ex: [] });
+      txns.forEach(tx=>{
+        if((tx.type !== 'waiver' && tx.type !== 'free_agent') || !tx.ts) return;
+        Object.keys(tx.adds || {}).forEach(pid=>{
+          const rid = tx.adds[pid], v = vult[rid]; if(!v) return;
+          const d = dropsAt.find(x=> x.pid === pid && x.rid !== rid && x.ts <= tx.ts && tx.ts - x.ts <= 72 * 3600 * 1000);
+          if(d){ v.n++; if(v.ex.length < 2) v.ex.push(`${awardName(pid)} (from ${T[d.rid] ? T[d.rid].team : 'another team'})`); }
+        });
+      });
+      const haveTs = txns.some(tx=> tx.ts);
+      add('office', buildAward({ id:'scavenger', icon:'🦝', title:'The "Vultures Only" Award', blurb:'The Scavenger: most pickups of players another manager had dropped in the previous 72 hours.' },
+        Object.values(vult), r=> r.n, r=> P(r.n, 'quick grab'), r=> r.ex.length ? `e.g. ${r.ex.join(', ')}` : '',
+        { filter: r=> r.n > 0, emptyText: haveTs ? 'Nobody swooped on a fresh drop.' : 'Transaction times were unavailable.' }));
+      // The Showmance: most trades with the same single league mate
+      const pairN = {};
+      txns.forEach(tx=>{ if(tx.type === 'trade') tx.rids.forEach(a=> tx.rids.forEach(b=>{ if(a !== b){ const k = a + '>' + b; pairN[k] = (pairN[k] || 0) + 1; } })); });
+      const show = teams.map(t=>{ let best = null; Object.keys(pairN).forEach(k=>{ const [a, b] = k.split('>'); if(String(a) === String(t.rid) && (!best || pairN[k] > best.n)) best = { n: pairN[k], partner: T[b] ? T[b].team : 'another team' }; }); return { rid: t.rid, team: t.team, n: best ? best.n : 0, partner: best ? best.partner : '', all: t.trades }; });
+      add('office', buildAward({ id:'showmance', icon:'💑', title:'The "Showmance" Award', blurb:'One-Way Ticket: the most trades made with the exact same league mate.' },
+        show, r=> r.n + (r.all ? r.n / r.all : 0) / 10, r=> `${P(r.n, 'trade')} with ${r.partner}`, r=> `${r.n} of their ${P(r.all, 'trade')} all season`,
+        { filter: r=> r.n >= 2, emptyText: 'Nobody traded with the same manager twice.' }));
+      // The Buyer's Market: starting points acquired by trade without giving up a round 1-3 pick
+      const earlyIds = new Set(picks.filter(p=> p.round && p.round <= 3).map(p=> p.pid));
+      const bm = {};
+      tradeSides.forEach(s=>{
+        if(s.gave.some(pid=> earlyIds.has(pid))) return;
+        const r = bm[s.team] = bm[s.team] || { team: s.team, pts: 0, n: 0, best: null };
+        r.pts += s.gotVal; r.n++;
+        if(!r.best || s.gotVal > r.best.v) r.best = { v: s.gotVal, names: s.got.map(awardName).join(', ') };
+      });
+      add('office', buildAward({ id:'buyersmarket', icon:'🏷️', title:'The "Buyer\'s Market" Award', blurb:'Acquired the most starting points through trades without giving up a single round 1–3 draft pick.' },
+        Object.values(bm), r=> r.pts, r=> `${awardFmt(r.pts)} starting pts acquired`, r=> `${P(r.n, 'trade')}${r.best && r.best.names ? ` · best haul: ${r.best.names}` : ''}`,
+        { filter: r=> r.pts > 0, emptyText: tradeSides.length ? 'No trade paid off without a top-3-round pick.' : 'No trades this season.' }));
+
+      // ---- Roster DNA ----
+      // The Zero RB / Hero RB Manifesto: draft capital poured into one position vs. the league
+      const POSL = ['QB', 'RB', 'WR', 'TE'];
+      const maxPick = picks.reduce((m, p)=> Math.max(m, p.pickNo || 0), 0);
+      const capBy = {}, capLeague = {}; let capAll = 0;
+      picks.forEach(p=>{ if(!POSL.includes(p.pos)) return; const v = maxPick - (p.pickNo || maxPick) + 1; const c = capBy[p.rid] = capBy[p.rid] || { tot: 0 }; c[p.pos] = (c[p.pos] || 0) + v; c.tot += v; capLeague[p.pos] = (capLeague[p.pos] || 0) + v; capAll += v; });
+      const mani = teams.filter(t=> capBy[t.rid] && capBy[t.rid].tot > 0).map(t=>{
+        const c = capBy[t.rid]; let best = null;
+        POSL.forEach(pos=>{ const share = (c[pos] || 0) / c.tot, avg = capAll ? (capLeague[pos] || 0) / capAll : 0; if(!best || share - avg > best.gap) best = { pos, share, avg, gap: share - avg }; });
+        return { rid: t.rid, team: t.team, ...best };
+      });
+      add('roster', buildAward({ id:'manifesto', icon:'📜', title:'The "Zero RB / Hero RB" Manifesto Award', blurb:'Went all-in on one position: the biggest share of draft capital spent on a single position compared with the league average.' },
+        mani, r=> r.gap, r=> `${Math.round(r.share * 100)}% of draft capital on ${r.pos}s`, r=> `League average: ${Math.round(r.avg * 100)}%`,
+        { filter: r=> r.gap > 0, emptyText: 'No draft data for this league.' }));
+      // The Undrafted Gem: starting points from players nobody drafted
+      const und = teams.map(t=>{
+        const by = {}; let pts = 0;
+        regWeeks.forEach(w=>{ const m = (hist.weekly[w] || []).find(x=> x.roster_id === t.rid); if(!m) return; realStarters(m).forEach(pid=>{ const p = state.players[pid]; if(!p || !AWARD_SKILL_POS.includes(p.position) || draftedSet.has(pid)) return; const v = (m.players_points && m.players_points[pid]) || 0; pts += v; by[pid] = (by[pid] || 0) + v; }); });
+        const top = Object.keys(by).sort((a, b)=> by[b] - by[a])[0];
+        return { rid: t.rid, team: t.team, pts, top: top ? `${awardName(top)} (${awardFmt(by[top])})` : '' };
+      });
+      add('roster', buildAward({ id:'undrafted', icon:'💎', title:'The "Undrafted Gem" Award', blurb:'Most starting points from QBs, RBs, WRs and TEs who went completely undrafted in this league.' },
+        und, r=> r.pts, r=> `${awardFmt(r.pts)} pts from undrafted players`, r=> r.top ? `Led by ${r.top}` : '',
+        { filter: r=> r.pts > 0, emptyText: draftedSet.size ? 'Nobody started an undrafted player.' : 'No draft data for this league.' }));
+
+      // ---- Season MVP for every team (used by the Wrapped highlight reels) ----
+      const mvp = {};
+      teams.forEach(t=>{
+        const tot = {}, starts = {}; let teamPts = 0;
+        allWeeks.forEach(w=> (hist.weekly[w] || []).forEach(m=>{
+          if(m.roster_id !== t.rid) return;
+          realStarters(m).forEach(pid=>{ const pts = (m.players_points && m.players_points[pid]) || 0; tot[pid] = (tot[pid] || 0) + pts; starts[pid] = (starts[pid] || 0) + 1; teamPts += pts; });
+        }));
+        const best = Object.keys(tot).sort((a, b)=> tot[b] - tot[a])[0];
+        if(!best) return;
+        const p = state.players[best] || {};
+        mvp[t.team] = { pid: best, name: awardName(best), pos: p.position || '', nfl: p.position === 'DEF' ? best : (p.team || 'FA'), pts: Math.round(tot[best] * 10) / 10, starts: starts[best], share: teamPts ? tot[best] / teamPts : 0, def: p.position === 'DEF' };
+      });
+      WR.mvp = mvp;
     }
 
     // ---- Headline grabbers: rostered players in ESPN's latest NFL headlines ----
@@ -9641,10 +10013,10 @@ body{padding-left:env(safe-area-inset-left);padding-right:env(safe-area-inset-ri
     }
 
     // ================= Tone: every award is good, funny or bad =================
-    const FUNNY = new Set(['setforget','grinder','loyalty','oldest','daycare','rookies','homer','carried','spoiler','mirror','shopping','wolf','usedcar','dream','kicker',
+    const FUNNY = new Set(['consolation','showmance','scavenger','manifesto','glassceiling','allboom','luckeff','yoyo','happyaccident','civilwar','rainman','domesweet','holiday','setforget','grinder','loyalty','oldest','daycare','rookies','homer','carried','spoiler','mirror','shopping','wolf','usedcar','dream','kicker',
       'robinhood','onehit','qbhoarder','rbhoarder','wrhoarder','overthinker','rollercoaster','glasscannon','remorse','firesale','faab','dweller','nightowl','lastminute','panic',
       'fraud','almostfamous','perfectlyaverage','robbery','easystreet','snakebit','qbcarousel','negnancy','whiffs','earlybird','fairweather','slowstart','runitback','crowd','medianmerchant','splitpersonality','passport','headlines']);
-    const BAD = new Set(['unlucky','cantcatch','bridesmaid','roughness','bestworst','benchmill','wounded','benchboom','ghost','collapse','punchingbag','schedule','catchrelease',
+    const BAD = new Set(['peaked','heartbreakdouble','bartender','outofluck','flop','overhyped','unlucky','cantcatch','bridesmaid','roughness','bestworst','benchmill','wounded','benchboom','ghost','collapse','punchingbag','schedule','catchrelease',
       'worsttrade','worstdraft','bust','draftdisaster','scaries','byebandit','windowshopper','icecold','choke','basement','rockbottom','heartbreak','teblackhole','kickercurse',
       'facepalm','mondaymeltdown','medianvictim','couldawoulda','firstguillotine','relegated']);
     A.forEach(a=>{ a.tone = FUNNY.has(a.id) ? 'funny' : BAD.has(a.id) ? 'bad' : 'good'; });
@@ -9740,9 +10112,9 @@ body{padding-left:env(safe-area-inset-left);padding-right:env(safe-area-inset-ri
     { key: 'sports',     title: '🌍 Other Sports\' Rules',   sub: 'Premier League, NHL, NBA roto, F1 and the Olympics' },
     { key: 'weekly',     title: '🧮 Weekly Leaderboard',     sub: 'Week by week, who was where' },
     { key: 'arc',        title: '🗓️ Season Arc',             sub: 'Hot streaks, cold spells and the playoffs' },
-    { key: 'drama',      title: '🎬 Game-Day Drama',         sub: 'Photo finishes and blown leads' },
+    { key: 'drama',      title: '🎬 Game-Day & Playoff Drama', sub: 'Photo finishes, blown leads and playoff twists' },
     { key: 'rivals',     title: '⚔️ Rivalries & Schedule',   sub: 'Who did it to whom' },
-    { key: 'lineup',     title: '🧠 Lineup Decisions',       sub: 'Who you started, who you sat' },
+    { key: 'lineup',     title: '🧠 Lineup Decisions & Coaching Analytics', sub: 'Who you started, who you sat, and how it played out' },
     { key: 'patterns',   title: '📈 Scoring Patterns',       sub: 'How the points came in' },
     { key: 'position',   title: '🏈 Position Room',          sub: 'Where the points came from' },
     { key: 'players',    title: '🌟 Player Stories',         sub: 'The players behind the season' },
@@ -9777,7 +10149,7 @@ body{padding-left:env(safe-area-inset-left);padding-right:env(safe-area-inset-ri
   }
 
   function recapsStorageKey(){ return 'league-recaps:' + state.leagueId; }
-  const RECAPS_SCHEMA_VERSION = 12;
+  const RECAPS_SCHEMA_VERSION = 14;
 
   async function ensureRecapsFresh(force){
     if(!state.leagueId || !state.matchups || !state.matchups.length) return;
@@ -9931,6 +10303,8 @@ body{padding-left:env(safe-area-inset-left);padding-right:env(safe-area-inset-ri
     juggernaut:'🦖', highweekly:'📊', streak:'🔥', perfectionist:'💎', houdini:'🎩', clutch:'🧊', phoenix:'🦅', blowout:'💥', improved:'🚀',
     unlucky:'🌧️', cantcatch:'🪤', bridesmaid:'💐', roughness:'🚑', fraud:'🤡', bestworst:'🥉', benchmill:'💰', wounded:'🩼',
     shopping:'🛒', wolf:'🐺', usedcar:'🚗', dream:'🛏️', wizard:'🧙', freeagent:'🎁', worsttrade:'🗑️', remorse:'🧾', catchrelease:'🎣',
+    tedlasso:'🧔', buzzer:'⏱️', peaked:'⏳', darkhorse:'🐎', consolation:'🚽', heartbreakdouble:'💘', glassceiling:'🧱', allboom:'🪙', scavenger:'🦝', showmance:'💑', buyersmarket:'🏷️', manifesto:'📜', undrafted:'💎',
+    bestcoach:'📋', bartender:'🍸', projcrusher:'📈', overhyped:'📉', flop:'🐟', luckeff:'🎲', yoyo:'🪀', outofluck:'🎰', happyaccident:'🎨', holiday:'🦃', rainman:'☔', domesweet:'🏟️', civilwar:'⚔️',
     loyalty:'🐶', firesale:'🔥', faab:'💸', tradewinner:'🤝', whiffs:'💨', fairweather:'🌦️',
     bestdraft:'🏗️', worstdraft:'🧨', sleeperpick:'⛏️', bust:'🗿', draftdisaster:'🌋', lateround:'🎰',
     overthinker:'🌀', setforget:'🛋️', benchboom:'💣', ghost:'👻', mnfmiracle:'🌙', facepalm:'🤦', calledit:'🔮', negnancy:'👎',
@@ -10611,6 +10985,13 @@ body{padding-left:env(safe-area-inset-left);padding-right:env(safe-area-inset-ri
         cuts.push({ cls: 'c-nums', dur: 2300, html: `<div class="wr-rtag">By the numbers</div><div class="wr-rnums">${nums.map(([v, l], i)=> `<div style="--d:${(i * .22).toFixed(2)}s"><b>${esc(v)}</b><span>${l}</span></div>`).join('')}</div>`,
           fx: st=> [0, 220, 440, 660].forEach(ms=> wrLater(()=> wrShake(st), ms + 200)) });
       }
+      const mvp = (W.mvp || {})[t.name];
+      if(mvp){
+        const img = mvp.def ? `https://sleepercdn.com/images/team_logos/nfl/${encodeURIComponent(String(mvp.pid).toLowerCase())}.png` : headshotUrl(mvp.pid);
+        const init = String(mvp.name || '?').split(/\s+/).map(x=> x[0] || '').join('').slice(0, 2).toUpperCase();
+        cuts.push({ cls: 'c-mvp', dur: 3200, html: `<div class="wr-rtag gold">Team MVP ⭐</div><div class="wr-mvp"><div class="wr-mvpring"></div><span class="wr-mvpinit">${esc(init)}</span><img class="wr-mvpimg${mvp.def ? ' def' : ''}" src="${esc(img)}" alt=""><span class="wr-mvpstamp">MVP</span></div><div class="wr-mvpname">${esc(mvp.name)}</div><div class="wr-rline">${esc(mvp.pos)} · ${esc(mvp.nfl)} · ${f1(mvp.pts)} pts in ${mvp.starts} ${mvp.starts === 1 ? 'start' : 'starts'}</div><div class="wr-rline dim">${Math.round(mvp.share * 100)}% of the team's starting points</div>`,
+          fx: (st, el)=>{ wrLater(()=>{ wrShake(st, true); wrFlash(st, '#FFE27A', 300); wrBurst(st, { from: el.querySelector('.wr-mvp'), items: ['⭐', '✨', '#FFE27A', '#fff'], n: 26, speed: 520, gravity: 600, life: 1.3 }); }, 650); } });
+      }
       if(hw.length) cuts.push({ cls: 'c-hw', dur: 400 + hw.length * 2000, html: `<div class="wr-rtag gold">The hardware 🏆</div><div class="wr-hwstack">${hw.map(a=> `<div class="wr-hw"><div class="wr-hwt">${trophySvg(a)}</div><b>${esc(a.title)}</b><em>${esc(statOf(a))}</em></div>`).join('')}</div>`,
         fx: (st, el)=>{ const items = el.querySelectorAll('.wr-hw'); items.forEach((h, k)=> wrLater(()=>{ items.forEach(x=> x.classList.remove('on')); h.classList.add('on'); wrFlash(st, '#FFE27A', 250); wrShake(st); wrBurst(st, { from: h.querySelector('.wr-hwt'), items: [sculptFor(hw[k]), '✨', '#FFE27A', '#fff'], n: 20, speed: 480, gravity: 600, life: 1.2 }); }, 150 + k * 2000)); } });
       if(won.length){
@@ -10618,13 +10999,14 @@ body{padding-left:env(safe-area-inset-left);padding-right:env(safe-area-inset-ri
         cuts.push({ cls: 'c-case', dur: 3200, html: `<div class="wr-count"><b>0</b> ${won.length === 1 ? 'trophy' : 'trophies'}</div><div class="wr-case">${shown.map((a, i)=> `<div class="wr-case-item" style="animation-delay:${(.2 + i * .12).toFixed(2)}s" title="${esc(a.title)}">${trophySvg(a)}</div>`).join('')}</div>${won.length > shown.length ? `<div class="wr-detail">+ ${won.length - shown.length} more on the trophy wall</div>` : ''}`,
           fx: (st, el)=>{ wrCount(el.querySelector('.wr-count b'), won.length, 900, 0); wrLater(()=> wrFireworks(st, 3, 300), 500 + shown.length * 120); } });
       }
-      const tick = [s.rec, s.pf != null ? `${Math.round(s.pf).toLocaleString('en-US')} PF` : '', s.avg != null ? `${f1(s.avg)} PPG` : '', s.apPct != null ? `${Math.round(s.apPct * 100)}% all-play` : '', s.streak ? `${s.streak}-game win streak` : '', `${won.length} ${won.length === 1 ? 'trophy' : 'trophies'}`].filter(Boolean).map(x=> `<span>★ ${esc(x)}</span>`).join('');
-      const READY = { 'c-open': 900, 'c-high': 1100, 'c-low': 1000, 'c-nums': 1300, 'c-case': 1800 };
+      const tick = [s.rec, s.pf != null ? `${Math.round(s.pf).toLocaleString('en-US')} PF` : '', s.avg != null ? `${f1(s.avg)} PPG` : '', s.apPct != null ? `${Math.round(s.apPct * 100)}% all-play` : '', s.streak ? `${s.streak}-game win streak` : '', `${won.length} ${won.length === 1 ? 'trophy' : 'trophies'}`, mvp ? `MVP ${mvp.name}` : ''].filter(Boolean).map(x=> `<span>★ ${esc(x)}</span>`).join('');
+      const READY = { 'c-mvp': 1300, 'c-open': 900, 'c-high': 1100, 'c-low': 1000, 'c-nums': 1300, 'c-case': 1800 };
       cuts.forEach(c=>{ if(c.cls !== 'c-hw') c.dur = Math.max(c.dur, (READY[c.cls] || 900) + readMs(c.html) - 400); });
       const total = cuts.reduce((n, c)=> n + c.dur, 0);
       slides.push({ ms: total + 300, auto: false, bg: REEL_BG[ti % REEL_BG.length], html: `<div class="wr-reel"><div class="wr-speed"></div>${cuts.map(c=> `<div class="wr-cutx ${c.cls}">${c.html}</div>`).join('')}<div class="wr-ticker"><div>${tick}${tick}${tick}${tick}</div></div></div>`,
         mount: st=>{
           const reel = st.querySelector('.wr-reel'), els = st.querySelectorAll('.wr-cutx');
+          st.querySelectorAll('img.wr-mvpimg').forEach(im=>{ const bad = ()=> im.classList.add('err'); if(im.complete && !im.naturalWidth) bad(); else im.addEventListener('error', bad); });
           let at = 0;
           cuts.forEach((c, k)=>{ wrLater(()=>{ els.forEach(e=> e.classList.remove('on')); els[k].classList.add('on'); reel.classList.toggle('cold', !!c.cold); wrFlash(st, c.cold ? '#8090a8' : '#fff', 180); if(c.fx) c.fx(st, els[k]); }, at); at += c.dur; });
         } });
