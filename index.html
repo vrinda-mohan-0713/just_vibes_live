@@ -1875,9 +1875,11 @@ button{
 .nf-persp{position:absolute;left:0;right:0;bottom:0;height:130px;perspective:620px;}
 .nf-field{width:100%;height:100%;transform:rotateX(42deg);transform-origin:50% 100%;border-radius:6px;overflow:hidden;box-shadow:0 8px 20px rgba(0,0,0,.45);}
 .nf-svg{width:100%;height:100%;display:block;}
-.nf-pin{position:absolute;top:0;transform:translateX(-50%);text-align:center;transition:left .8s ease;pointer-events:none;}
+.nf-pin{position:absolute;z-index:2;transform:translate(-50%,calc(-100% - 8px));display:flex;flex-direction:column-reverse;align-items:center;gap:2px;text-align:center;transition:left .8s ease,top .8s ease;pointer-events:none;}
+.nf-pin::after{content:'';position:absolute;bottom:-8px;left:50%;transform:translateX(-50%);border:6px solid transparent;border-top:8px solid var(--accent);}
+.nf-ball{position:absolute;z-index:1;width:14px;height:9px;border-radius:50%;background:#8B4A1F;border:2px solid #fff;transform:translate(-50%,-50%);box-shadow:0 0 0 4px rgba(255,214,10,.35),0 2px 6px rgba(0,0,0,.6);transition:left .8s ease,top .8s ease;}
 .nf-pin .hl-headshot{width:42px;height:42px;border-radius:50%;border:2px solid var(--accent);object-fit:cover;background:#1A222C;}
-.nf-pin .np-lab{display:block;margin-top:2px;font:800 11px var(--font-body);background:rgba(0,0,0,.65);border-radius:6px;padding:2px 6px;white-space:nowrap;}
+.nf-pin .np-lab{display:block;margin-bottom:2px;font:800 11px var(--font-body);background:rgba(0,0,0,.65);border-radius:6px;padding:2px 6px;white-space:nowrap;}
 .nf-drivebar{display:flex;gap:10px;align-items:center;margin:8px 14px 0;}
 .nf-drivebtn{background:var(--surface-2);border:1px solid var(--border);color:var(--text);border-radius:8px;padding:5px 12px;font:800 11px var(--font-body);cursor:pointer;}
 .nf-drivebtn.on{background:var(--accent);color:#04211C;border-color:var(--accent);}
@@ -3794,7 +3796,7 @@ body{padding-left:env(safe-area-inset-left);padding-right:env(safe-area-inset-ri
   // Bump this string every time you ship a change. The footer badge (bottom-left) always
   // shows whatever is loaded, so you can tell at a glance whether a given tab/device has
   // picked up the latest version.
-  const APP_VERSION = '2.4.0';
+  const APP_VERSION = '2.5.0';
 
   const MAX_FANTASY_FEED = 40; // cumulative TD/sack alerts can run higher across a full slate
   const MAX_PLAY_FEED = 12;    // recent-plays-across-live-games ticker stays short
@@ -13389,7 +13391,7 @@ body{padding-left:env(safe-area-inset-left);padding-right:env(safe-area-inset-ri
     idx: null, idxSize: -1
   };
   const NOW_REVEAL_MS = 2500;
-  const NOW_MAX_LAG = 12;
+  const NOW_MAX_LAG = 0; // show the newest play as soon as it arrives (no replay pacing)
 
   const NOW_WATCH = [
     [/prime|amazon/i, 'https://www.amazon.com/primevideo'],
@@ -13483,6 +13485,13 @@ body{padding-left:env(safe-area-inset-left);padding-right:env(safe-area-inset-ri
     return null;
   }
 
+  // Where a flat field point lands on the tilted field: f = 0..1 across (incl. end zones), d = 0 (near edge) .. 1 (far edge).
+  // Matches .nf-fieldwrap (190px tall) / .nf-persp (bottom 130px, perspective 620px) / .nf-field (rotateX 42deg).
+  function nowProject(f, d){
+    const H = 130, A = 42 * Math.PI / 180, Pp = 620, top0 = 60;
+    const Y = H - d * H * Math.cos(A), Z = -d * H * Math.sin(A), k = Pp / (Pp - Z);
+    return { left: 50 + (f * 100 - 50) * k, top: top0 + H / 2 + (Y - H / 2) * k };
+  }
   function nowFieldSvg(awayAb, homeAb, geo){
     const W = 1200, H = 240, X = y=> (y + 10) * 10;
     const ac = TEAM_COLORS[awayAb] || '#333', hc = TEAM_COLORS[homeAb] || '#333';
@@ -13509,6 +13518,10 @@ body{padding-left:env(safe-area-inset-left);padding-right:env(safe-area-inset-ri
         s += `<line x1="${X(geo.driveStart)}" y1="${yMid}" x2="${X(geo.los)}" y2="${yMid}" stroke="#3FD6B8" stroke-width="12" stroke-linecap="round" stroke-opacity=".9"/>`;
       }
       if(geo.fd != null && geo.fd >= 0 && geo.fd <= 100) s += `<line x1="${X(geo.fd)}" y1="0" x2="${X(geo.fd)}" y2="${H}" stroke="#3FA9FF" stroke-width="6"/>`;
+      if(geo.playStart != null && geo.los != null){ // last play: dotted path from the snap to where it ended
+        s += `<line x1="${X(geo.playStart)}" y1="${yMid}" x2="${X(geo.los)}" y2="${yMid}" stroke="#fff" stroke-width="7" stroke-dasharray="4 14" stroke-linecap="round"/>`;
+        s += `<circle cx="${X(geo.playStart)}" cy="${yMid}" r="10" fill="#fff" fill-opacity=".85"/>`;
+      }
       if(geo.los != null) s += `<line x1="${X(geo.los)}" y1="0" x2="${X(geo.los)}" y2="${H}" stroke="#FFD60A" stroke-width="6"/>`;
     }
     return s + '</svg>';
@@ -13541,17 +13554,23 @@ body{padding-left:env(safe-area-inset-left);padding-right:env(safe-area-inset-ri
 
   async function nowLoadSummaries(){
     if(NOW.loading) return;
-    NOW.loading = true;
+    if(Date.now() - (NOW.lastLoad || 0) < 4000){ renderNowTab(); return; } // the fast poll and the main refresh can land together
+    NOW.loading = true; NOW.lastLoad = Date.now();
     try{
       const evs = nowActiveEvents();
       await Promise.all(evs.map(async ev=>{
         try{
           const data = await fetchJSON(`https://site.api.espn.com/apis/site/v2/sports/football/nfl/summary?event=${encodeURIComponent(ev.id)}`, true);
-          const plays = [];
+          const plays = [], seen = new Set();
           const d = data && data.drives;
           if(d){
             (d.previous || []).concat(d.current ? [d.current] : []).forEach(dr=>{
-              (dr.plays || []).forEach(pl=>{ if(pl && pl.text) plays.push({ play: pl, drive: dr }); });
+              (dr.plays || []).forEach(pl=>{
+                if(!pl || !pl.text) return;
+                const key = pl.id != null ? 'i' + pl.id : 't' + pl.text + '|' + ((pl.clock && pl.clock.displayValue) || '');
+                if(seen.has(key)) return; seen.add(key);
+                plays.push({ play: pl, drive: dr });
+              });
             });
           }
           const id = String(ev.id);
@@ -13565,7 +13584,21 @@ body{padding-left:env(safe-area-inset-left);padding-right:env(safe-area-inset-ri
     renderNowTab();
   }
 
+  function nowFastStart(){
+    if(NOW.fast) return;
+    NOW.fast = makeTicker(8000, async ()=>{
+      if(state.activeView !== 'now' || !nowLiveEvents().length){ stopTicker(NOW.fast); NOW.fast = null; return; }
+      if(NOW.fastBusy) return;
+      NOW.fastBusy = true;
+      try{
+        const sb = await fetchJSON(ESPN_SCOREBOARD, true).catch(()=> null);
+        if(sb && Array.isArray(sb.events)) state.scoreboardEvents = sb.events;
+        await nowLoadSummaries();
+      }finally{ NOW.fastBusy = false; }
+    });
+  }
   function nowStartTicker(){
+    nowFastStart();
     if(NOW.ticker) return;
     NOW.ticker = setInterval(()=>{
       if(state.activeView !== 'now'){ clearInterval(NOW.ticker); NOW.ticker = null; return; }
@@ -13582,9 +13615,17 @@ body{padding-left:env(safe-area-inset-left);padding-right:env(safe-area-inset-ri
     const { c, home, away, homeAb, awayAb } = nowTeams(ev);
     const id = String(ev.id);
     const sum = NOW.sums[id];
-    const plays = sum ? sum.plays : [];
+    let plays = sum ? sum.plays : [];
+    // ESPN's scoreboard often has the newest snap before the play-by-play feed does: if so, show it now.
+    const sitLP = (c.situation || {}).lastPlay;
+    if(sitLP && sitLP.text && !plays.some(x=> (sitLP.id != null && String(x.play.id) === String(sitLP.id)) || x.play.text === sitLP.text)){
+      const s0 = c.situation || {}, st0 = c.status || {}, prev = plays[plays.length - 1];
+      plays = plays.concat([{ drive: prev ? prev.drive : null, play: { id: sitLP.id, text: sitLP.text, type: sitLP.type, statYardage: sitLP.statYardage,
+        period: { number: st0.period }, clock: { displayValue: st0.displayClock }, start: null,
+        end: { possessionText: s0.possessionText, distance: s0.distance, downDistanceText: s0.downDistanceText, shortDownDistanceText: s0.shortDownDistanceText } } }]);
+    }
     const total = plays.length;
-    const k = sum ? Math.min(NOW.shown[id] == null ? total : NOW.shown[id], total) : 0;
+    const k = total; // always show through the newest play
     const curIdx = k - 1;
     const cur = curIdx >= 0 ? plays[curIdx] : null;
     const pl = cur && cur.play;
@@ -13599,25 +13640,27 @@ body{padding-left:env(safe-area-inset-left);padding-right:env(safe-area-inset-ri
     if(!offAb && sit.possession) offAb = idToAb[String(sit.possession)] || '';
 
     // score / clock at the revealed play (falls back to the live scoreboard)
-    const aScore = pl && typeof pl.awayScore === 'number' ? pl.awayScore : (away.score != null ? away.score : '–');
-    const hScore = pl && typeof pl.homeScore === 'number' ? pl.homeScore : (home.score != null ? home.score : '–');
+    // header always shows the live scoreboard (fresher than the play feed); plays are only a fallback
+    const aScore = away.score != null ? away.score : (pl && typeof pl.awayScore === 'number' ? pl.awayScore : '–');
+    const hScore = home.score != null ? home.score : (pl && typeof pl.homeScore === 'number' ? pl.homeScore : '–');
     const st = c.status || {};
-    const qtr = pl && pl.period && pl.period.number ? pl.period.number : (st.period || '');
-    const clk = pl && pl.clock && pl.clock.displayValue ? pl.clock.displayValue : (st.displayClock || '');
+    const qtr = st.period || (pl && pl.period && pl.period.number) || '';
+    const clk = st.displayClock || (pl && pl.clock && pl.clock.displayValue) || '';
     const qLab = qtr ? (qtr > 4 ? 'OT' : 'Q' + qtr) : '';
 
     const endPt = pl && pl.end ? pl.end : null;
-    const dd = (endPt && (endPt.shortDownDistanceText || endPt.downDistanceText)) || (behind === 0 ? (sit.shortDownDistanceText || sit.downDistanceText || '') : '');
-    const posTxt = (endPt && endPt.possessionText) || (behind === 0 ? (sit.possessionText || '') : '');
+    const dd = sit.shortDownDistanceText || sit.downDistanceText || (endPt && (endPt.shortDownDistanceText || endPt.downDistanceText)) || '';
+    const posTxt = sit.possessionText || (endPt && endPt.possessionText) || '';
     const ddLine = [dd, posTxt].filter(Boolean).join(' • ');
 
     // field geometry
     const dir = offAb === awayAb ? 1 : -1;
     const toX = pos=> pos == null ? null : (dir === 1 ? pos : 100 - pos);
-    let los = null, fd = null, driveStart = null, playerPin = null;
+    let los = null, fd = null, driveStart = null, playerPin = null, playStart = null;
     if(pl){
       const endPos = nowPos(pl.end, offAb);
       const startPos = nowPos(pl.start, offAb);
+      if(startPos != null && endPos != null && startPos !== endPos) playStart = toX(startPos);
       const dist = endPt && typeof endPt.distance === 'number' ? endPt.distance : null;
       los = toX(endPos != null ? endPos : startPos);
       if(endPos != null && dist != null) fd = toX(Math.min(100, endPos + dist));
@@ -13632,7 +13675,8 @@ body{padding-left:env(safe-area-inset-left);padding-right:env(safe-area-inset-ri
     }else if(offAb && sit.possessionText){
       los = toX(nowPos({ possessionText: sit.possessionText }, offAb));
     }
-    const pinLeft = los == null ? null : ((los + 10) / 120 * 100);
+    // the field is tilted in 3D (CSS perspective), so project the ball spot onto it instead of using a flat %
+    const pinAt = los == null ? null : nowProject((los + 10) / 120, .5);
 
     const driveText = cur ? nowDriveSummary(plays, k, curIdx) : '';
     const driveOn = !!NOW.driveOnly[id];
@@ -13659,8 +13703,9 @@ body{padding-left:env(safe-area-inset-left);padding-right:env(safe-area-inset-ri
 
     const fieldHtml = `
       <div class="nf-fieldwrap">
-        ${playerPin && pinLeft != null ? `<div class="nf-pin" style="left:${pinLeft.toFixed(1)}%">${headshotHtml(playerPin.pid, 42)}<span class="np-lab">${escapeHtml(playerPin.label)}</span></div>` : ''}
-        <div class="nf-persp"><div class="nf-field">${nowFieldSvg(awayAb, homeAb, { los, fd, driveStart })}</div></div>
+        <div class="nf-persp"><div class="nf-field">${nowFieldSvg(awayAb, homeAb, { los, fd, driveStart, playStart })}</div></div>
+        ${pinAt ? `<div class="nf-ball" style="left:${pinAt.left.toFixed(2)}%;top:${pinAt.top.toFixed(1)}px"></div>` : ''}
+        ${playerPin && pinAt ? `<div class="nf-pin" style="left:${pinAt.left.toFixed(2)}%;top:${pinAt.top.toFixed(1)}px">${headshotHtml(playerPin.pid, 42)}<span class="np-lab">${escapeHtml(playerPin.label)}</span></div>` : ''}
       </div>`;
 
     const playsHtml = list.map(({play})=>{
@@ -13680,7 +13725,7 @@ body{padding-left:env(safe-area-inset-left);padding-right:env(safe-area-inset-ri
       ${fieldHtml}
       <div class="nf-drivebar"><button class="nf-drivebtn${driveOn ? ' on' : ''}" data-drive="${escapeHtml(id)}">DRIVE</button><span class="nf-drivesum">${escapeHtml(driveText)}</span></div>
       <div class="nf-plays">${playsHtml}</div>
-      <div class="nf-foot"><span class="nf-note">Play-by-play runs a few plays behind live</span><a class="nf-watch" href="${escapeHtml(safeUrl(nowWatchLink(net)))}" target="_blank" rel="noopener noreferrer">▶ Watch${net ? ' on ' + escapeHtml(net) : ''}</a></div>
+      <div class="nf-foot"><span class="nf-note">Live from ESPN · updates every few seconds</span><a class="nf-watch" href="${escapeHtml(safeUrl(nowWatchLink(net)))}" target="_blank" rel="noopener noreferrer">▶ Watch${net ? ' on ' + escapeHtml(net) : ''}</a></div>
     </div>`;
   }
 
