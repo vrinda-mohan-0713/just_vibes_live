@@ -3,6 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta http-equiv="Content-Security-Policy" content="object-src 'none'; base-uri 'none'; form-action 'none'">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;600;700;800&family=Archivo+Expanded:wght@700;800&family=Roboto+Mono:wght@500;700&display=swap">
@@ -2385,11 +2386,14 @@ body{padding-left:env(safe-area-inset-left);padding-right:env(safe-area-inset-ri
 .tw-slot{align-items:flex-end;}
 .tw-slot.t-xl:not(.open) .tw-svg{filter:drop-shadow(0 6px 10px rgba(0,0,0,.65)) drop-shadow(0 0 14px rgba(255,226,140,.28));}
 .wr-launch{display:inline-flex;align-items:center;gap:10px;border:none;border-radius:999px;padding:12px 22px;min-height:48px;cursor:pointer;color:#fff;
-  font:800 15px var(--font-body);background:linear-gradient(120deg,#7b2ff7,#f107a3,#ff8a00);background-size:200% 200%;animation:wrShift 6s ease infinite;box-shadow:0 8px 24px rgba(241,7,163,.35);}
+  font:800 15px var(--font-body);background:linear-gradient(120deg,#7b2ff7,#f107a3,#ff8a00);background-size:200% 200%;animation:wrShift 6s ease 3;box-shadow:0 8px 24px rgba(241,7,163,.35);}
 .wr-launch:hover{filter:brightness(1.08);}
 @keyframes wrShift{0%{background-position:0% 50%;}50%{background-position:100% 50%;}100%{background-position:0% 50%;}}
 .tw-export{min-height:34px;padding:5px 12px;font-size:12px;margin-left:auto;opacity:.8;}
 .tw-export:hover{opacity:1;}
+@media (max-width:600px){ .tw-export{min-height:40px;} }
+#wrappedHost button:focus-visible,#wrappedHost input:focus-visible,.tw-team:focus-visible,.tw-cat:focus-visible,.tw-export:focus-visible,.wr-launch:focus-visible,.tw-sec-toggle:focus-visible{outline:3px solid #00CEB8;outline-offset:2px;}
+@media (prefers-reduced-motion: reduce){ #wrappedHost *,#wrappedHost *::before,#wrappedHost *::after{animation-duration:.01ms !important;animation-iteration-count:1 !important;transition-duration:.01ms !important;} }
 
 /* ---------- Season Wrapped overlay ---------- */
 #wrappedHost{display:none;position:fixed;inset:0;z-index:960;}
@@ -3419,7 +3423,7 @@ body{padding-left:env(safe-area-inset-left);padding-right:env(safe-area-inset-ri
      username + repo name) before publishing — leaving the placeholder risks your count mixing
      with anyone else who forgot to customize theirs too. -->
 <div id="visitCounterBadge" title="Total site visits">
-  <img src="https://visitor-badge.laobi.icu/badge?page_id=CHANGE-ME-yourusername-sleeper-live&left_color=1f2430&right_color=2dd4bf" alt="Site visits" loading="lazy" onerror="this.parentNode.style.display='none';" />
+  <img referrerpolicy="no-referrer" src="https://visitor-badge.laobi.icu/badge?page_id=CHANGE-ME-yourusername-sleeper-live&left_color=1f2430&right_color=2dd4bf" alt="Site visits" loading="lazy" onerror="this.parentNode.style.display='none';" />
 </div>
 
 <!-- Version badge — bump APP_VERSION below each time you ship changes, so you can always
@@ -3782,7 +3786,7 @@ body{padding-left:env(safe-area-inset-left);padding-right:env(safe-area-inset-ri
   // fetch is handled gracefully rather than breaking the page.
   const ESPN_NEWS = 'https://site.api.espn.com/apis/site/v2/sports/football/nfl/news?limit=12';
   const NEWS_TTL_MS = 10 * 60 * 1000; // refetch at most every 10 minutes
-  const REFRESH_MS_LIVE = 30000;   // fastest safe polling rate while games are live
+  const REFRESH_MS_LIVE = 15000;   // while games are live (2-3 small requests per poll, far under Sleeper's rate limit)
   const REFRESH_MS_IDLE = 3600000; // 1 hour when no teams are playing — nothing to poll for
   const DEFAULT_LEAGUE_ID = '1323163164086390784';
   const TD_FIELDS = ['pass_td','rush_td','rec_td','pass_2pt','rush_2pt','rec_2pt'];
@@ -3990,6 +3994,26 @@ body{padding-left:env(safe-area-inset-left);padding-right:env(safe-area-inset-ri
   }
 
   // ---------- Fetch helpers ----------
+  // Browsers throttle timers in a background tab to roughly once a minute (Chrome's "intensive
+  // throttling"), which made live scores lag ~60s whenever this tab wasn't in front, e.g. while
+  // watching the game or using the floating score window. Timers inside a Web Worker aren't
+  // throttled that way, so the live poll and the floating-window redraw tick from a tiny worker.
+  // Falls back to a normal interval if workers aren't allowed.
+  function makeTicker(ms, fn){
+    let w = null, id = null, stopped = false;
+    const fallback = ()=>{ if(stopped || id) return; if(w){ try{ w.terminate(); }catch(e){} w = null; } id = setInterval(fn, ms); };
+    try{
+      const url = URL.createObjectURL(new Blob(['let t=null;onmessage=e=>{clearInterval(t);if(e.data>0)t=setInterval(()=>postMessage(0),e.data);};'], { type: 'text/javascript' }));
+      w = new Worker(url);
+      w.onmessage = ()=>{ if(!stopped) fn(); };
+      w.onerror = fallback;
+      w.postMessage(ms);
+      setTimeout(()=> URL.revokeObjectURL(url), 10000);
+    }catch(e){ fallback(); }
+    return { stop(){ stopped = true; if(w){ try{ w.terminate(); }catch(e){} w = null; } if(id){ clearInterval(id); id = null; } } };
+  }
+  function stopTicker(t){ if(t && t.stop) t.stop(); }
+
   async function fetchJSON(url, noCache){
     // Bust any browser/CDN caching on live-data calls: a stale cached response
     // is the most common reason scores look "frozen" between polls.
@@ -6038,8 +6062,8 @@ body{padding-left:env(safe-area-inset-left);padding-right:env(safe-area-inset-ri
       if(document.pictureInPictureElement !== video){
         await video.requestPictureInPicture();
       }
-      if(state.pipTimer) clearInterval(state.pipTimer);
-      state.pipTimer = setInterval(drawPipFrame, 5000);
+      stopTicker(state.pipTimer);
+      state.pipTimer = makeTicker(5000, drawPipFrame);
       video.addEventListener('leavepictureinpicture', stopPip, { once:true });
       updatePipButtons();
     }catch(e){
@@ -6050,7 +6074,7 @@ body{padding-left:env(safe-area-inset-left);padding-right:env(safe-area-inset-ri
   }
   function stopPip(){
     state.pipActive = false;
-    if(state.pipTimer){ clearInterval(state.pipTimer); state.pipTimer = null; }
+    if(state.pipTimer){ stopTicker(state.pipTimer); state.pipTimer = null; }
     if(state.pipFlashTimer){ clearTimeout(state.pipFlashTimer); state.pipFlashTimer = null; }
     state.pipFlashEvent = null;
     const video = $('#pipVideo');
@@ -7643,7 +7667,7 @@ body{padding-left:env(safe-area-inset-left);padding-right:env(safe-area-inset-ri
     if(myBuyLows.length){
       const b = myBuyLows[0];
       const reason = b.overUnder ? `a ${b.overUnder.toFixed(1)} O/U game` : `being a solid favorite`;
-      return `Exploit Opportunity: ${b.name} (${escapeHtml(b.pos)}, ${escapeHtml(b.team||'')}) was downgraded this week despite ${reason} — buy low before the matchup panic fades.`;
+      return `Exploit Opportunity: ${b.name} (${b.pos || ''}, ${b.team || ''}) was downgraded this week despite ${reason} — buy low before the matchup panic fades.`;
     }
     const zs = t.zScores || {};
     let bestPos = null, bestZ = -Infinity, worstPos = null, worstZ = Infinity;
@@ -10885,6 +10909,10 @@ body{padding-left:env(safe-area-inset-left);padding-right:env(safe-area-inset-ri
       WALL.custom = r && r.value ? JSON.parse(r.value) : [];
     }catch(e){ WALL.custom = []; }
     if(!Array.isArray(WALL.custom)) WALL.custom = [];
+    const str = (v, n)=> (v == null || typeof v === 'object') ? '' : String(v).slice(0, n);
+    WALL.custom = WALL.custom.filter(c=> c && typeof c === 'object' && str(c.title, 40).trim() && str(c.winner, 80).trim()).map((c, i)=> ({
+      id: str(c.id, 60) || ('custom-' + i), title: str(c.title, 40), blurb: str(c.blurb, 140), winner: str(c.winner, 80), stat: str(c.stat, 60), detail: str(c.detail, 140),
+      sculpt: str(c.sculpt, 16) || '🏆', metal: ['gold', 'silver', 'bronze'].includes(c.metal) ? c.metal : 'gold' }));
   }
   function saveCustomAwards(){ storageSet(customAwardsKey(), JSON.stringify(WALL.custom || []), true).catch(()=>{}); }
   function customToAward(c){
@@ -12315,6 +12343,7 @@ body{padding-left:env(safe-area-inset-left);padding-right:env(safe-area-inset-ri
     if(!WRA.on || !WRA.ctx) return;
     WRA.muted = !WRA.muted;
     WRA.master.gain.setTargetAtTime(WRA.muted ? 0 : .85, WRA.ctx.currentTime, .05);
+    if(!WRA.muted && WRA.seq) WRA.nextT = Math.max(WRA.nextT, WRA.ctx.currentTime + .05);
     if(WRA.el) WRA.el.muted = WRA.muted;
     const b = document.querySelector('#wrappedHost .wr-mute');
     if(b){ b.textContent = WRA.muted ? '🔇' : '🔊'; b.setAttribute('aria-label', WRA.muted ? 'Unmute' : 'Mute'); }
@@ -12349,7 +12378,7 @@ body{padding-left:env(safe-area-inset-left);padding-right:env(safe-area-inset-ri
   }
   function wrSeqTick(){
     const c = WRA.ctx; if(!c || c.state !== 'running') return;
-    try{ while(WRA.nextT < c.currentTime + .12){ (WRA.style === 'dance' ? wrPlayStep : wrPlayStadium)(WRA.step, WRA.nextT); WRA.nextT += WR_16; WRA.step++; } }catch(e){}
+    try{ while(WRA.nextT < c.currentTime + .12){ if(!WRA.muted) (WRA.style === 'dance' ? wrPlayStep : wrPlayStadium)(WRA.step, WRA.nextT); WRA.nextT += WR_16; WRA.step++; } }catch(e){}
   }
   function wrPlayStep(step, t){
     const L = WRA.level, s = step % 16, bar = Math.floor(step / 16), [root, chord] = WR_PROG[bar % 4];
@@ -14687,9 +14716,12 @@ body{padding-left:env(safe-area-inset-left);padding-right:env(safe-area-inset-ri
   }
 
   async function refresh(showLoading){
+    if(state.refreshing) return; // a slow response must not stack a second poll on top of it
+    state.refreshing = true;
     try{
       setStatus('Updating…', false);
       await loadLiveData();
+      state.lastRefreshAt = Date.now();
       pruneStaleFeedEntries(); // now that state.gamePeriodByTeam is fresh, safe to check what's actually final
       renderSidebar();
       updatePipButtons();
@@ -14707,6 +14739,8 @@ body{padding-left:env(safe-area-inset-left);padding-right:env(safe-area-inset-ri
     }catch(e){
       console.error(e);
       setStatus('Update failed — retrying', false);
+    }finally{
+      state.refreshing = false;
     }
   }
 
@@ -14715,27 +14749,42 @@ body{padding-left:env(safe-area-inset-left);padding-right:env(safe-area-inset-ri
   // live so idle time between games doesn't burn API calls for no reason. The cadence caption
   // next to the refresh timestamp always says which mode is active.
   function currentRefreshMs(){
-    return (state.liveTeams && state.liveTeams.size) ? REFRESH_MS_LIVE : REFRESH_MS_IDLE;
+    if(state.liveTeams && state.liveTeams.size) return REFRESH_MS_LIVE;
+    const now = Date.now();
+    const kicks = (state.scoreboardEvents || []).filter(ev=>{ const st = ev.competitions && ev.competitions[0] && ev.competitions[0].status && ev.competitions[0].status.type; return st && st.state === 'pre'; })
+      .map(ev=> Date.parse(ev.date)).filter(t=> isFinite(t));
+    if(!kicks.length) return REFRESH_MS_IDLE;
+    const next = Math.min(...kicks);
+    if(next <= now + 60000) return 60000; // kickoff any minute now (or running late): check every minute
+    return Math.min(REFRESH_MS_IDLE, Math.max(60000, next - now + 15000));
   }
 
   function applyRefreshCadence(){
     const ms = currentRefreshMs();
     const cadenceEl = $('#refreshCadence');
     if(cadenceEl){
+      const at = new Date(Date.now() + ms).toLocaleTimeString([], { hour: 'numeric', minute: '2-digit' });
       cadenceEl.textContent = ms === REFRESH_MS_LIVE
         ? `(will update every ${Math.round(REFRESH_MS_LIVE/1000)} seconds)`
+        : ms < REFRESH_MS_IDLE ? `(no games live — next check ${ms <= 60000 ? 'in a minute' : 'at ' + at}, around kickoff)`
         : '(Less frequent updates due to no games being played)';
     }
     if(state.currentPollMs !== ms){
       state.currentPollMs = ms;
-      if(state.timer) clearInterval(state.timer);
-      state.timer = setInterval(()=> refresh(false), ms);
+      stopTicker(state.timer);
+      state.timer = makeTicker(ms, ()=> refresh(false));
     }
   }
 
   function startPolling(){
     applyRefreshCadence();
   }
+  // Coming back to the tab: catch up right away instead of waiting for the next tick.
+  document.addEventListener('visibilitychange', ()=>{
+    if(document.hidden || !state.timer || !state.leagueId) return;
+    const age = Date.now() - (state.lastRefreshAt || 0);
+    if(age > ((state.liveTeams && state.liveTeams.size) ? 5000 : 60000)) refresh(false);
+  });
 
   // ---------- Boot ----------
   async function connect(leagueId, opts){
@@ -14857,7 +14906,7 @@ body{padding-left:env(safe-area-inset-left);padding-right:env(safe-area-inset-ri
     if(ev) replayEvent(ev);
   });
   $('#changeLeagueBtn').addEventListener('click', ()=>{
-    if(state.timer) clearInterval(state.timer);
+    stopTicker(state.timer); state.timer = null; state.currentPollMs = null;
     $('#bootLoader').style.display = 'none';
     $('#topbar').style.display = 'none';
     $('#viewTabs').style.display = 'none';
